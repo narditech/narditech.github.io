@@ -1,0 +1,31 @@
+# GitHub Pages (Jekyll) config for narditech.com.
+# The homepage and other existing files have no front matter, so Jekyll
+# copies them unchanged. Articles are the collection below.
+#
+# Add the next part as _articles/trade-recon-<n>-<topic>.md
+# with title, date, summary, series, and part. The /articles/ index
+# lists it on the next build. The URL is /articles/<filename>/.
+
+title: Nardi Tech
+url: https://narditech.com
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  smart_quotes: apos,apos,quot,quot
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    block:
+      line_numbers: false
+
+collections:
+  articles:
+    output: true
+    permalink: /articles/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: articles
+    values:
+      layout: article

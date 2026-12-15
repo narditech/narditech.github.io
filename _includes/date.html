@@ -1,0 +1,7 @@
+{%- comment -%}
+  English date, independent of the build locale. "15 Dec 2026".
+  Usage: {% include date.html date=page.date %}
+{%- endcomment -%}
+{%- assign months = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec" | split: "|" -%}
+{%- assign month_index = include.date | date: "%m" | plus: 0 | minus: 1 -%}
+{{- include.date | date: "%d" | plus: 0 }} {{ months[month_index] }} {{ include.date | date: "%Y" -}}
