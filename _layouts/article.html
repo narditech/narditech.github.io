@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ page.title }} | Nardi Tech</title>
+<meta name="description" content="{{ page.summary }}">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nardi Tech">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.summary }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/articles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}",
+  "author": {"@type": "Person", "name": "Francisco José Nardi Filho", "url": "https://narditech.com/"},
+  "publisher": {"@type": "Organization", "name": "Nardi Tech", "url": "https://narditech.com/"},
+  "mainEntityOfPage": "{{ page.url | absolute_url }}"
+}
+</script>
+</head>
+<body>
+{% include header.html %}
+<main>
+<div class="w prose">
+<p class="kicker">
+<a href="/articles/">Articles</a>
+<span aria-hidden="true">/</span>
+{%- if page.part %} Part {{ page.part }}{% endif %}
+<span aria-hidden="true">·</span>
+<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include date.html date=page.date %}</time>
+{%- if page.repo %}
+<span aria-hidden="true">·</span>
+<a href="{{ page.repo }}">{{ page.series }}</a>
+{%- endif %}
+</p>
+{{ content }}
+{%- assign series = site.articles | where: "series", page.series | sort: "part" -%}
+{%- if series.size > 1 -%}
+<nav class="series" aria-label="In this series">
+{%- for item in series -%}
+{%- if item.url == page.url -%}
+<span aria-current="page">Part {{ item.part }}</span>
+{%- else -%}
+<a href="{{ item.url }}">Part {{ item.part }}: {{ item.title }}</a>
+{%- endif -%}
+{%- endfor -%}
+</nav>
+{%- endif -%}
+<p class="back"><a href="/articles/">All articles</a></p>
+</div>
+</main>
+{% include footer.html %}
+<script>
+document.querySelectorAll(".prose table").forEach(function(table){
+  if(table.parentElement.classList.contains("table-wrap")) return;
+  var wrap=document.createElement("div");
+  wrap.className="table-wrap";
+  table.parentNode.insertBefore(wrap, table);
+  wrap.appendChild(table);
+});
+</script>
+</body>
+</html>

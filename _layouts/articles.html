@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Articles | Nardi Tech</title>
+<meta name="description" content="Articles from Nardi Tech.">
+<meta name="theme-color" content="#07111f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nardi Tech">
+<meta property="og:title" content="Articles | Nardi Tech">
+<meta property="og:description" content="Articles from Nardi Tech.">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/articles.css">
+</head>
+<body>
+{% include header.html %}
+<main>
+<div class="w narrow">
+<p class="tag">Writing</p>
+<h1>Articles</h1>
+<ul class="index">
+{%- assign posts = site.articles | sort: "date" | reverse -%}
+{%- for article in posts -%}
+<li>
+<a class="item" href="{{ article.url }}">
+<span class="meta"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{% include date.html date=article.date %}</time>{% if article.part %} · Part {{ article.part }}{% endif %}</span>
+<strong>{{ article.title }}</strong>
+{%- if article.summary -%}<span class="sum">{{ article.summary }}</span>{%- endif -%}
+</a>
+</li>
+{%- endfor -%}
+</ul>
+</div>
+</main>
+{% include footer.html %}
+</body>
+</html>
