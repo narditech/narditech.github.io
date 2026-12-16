@@ -2,12 +2,17 @@
 # The homepage and other existing files have no front matter, so Jekyll
 # copies them unchanged. Articles are the collection below.
 #
-# Add the next part as _articles/trade-recon-<n>-<topic>.md
+# Add the next part as _articles/<series>-<n>-<topic>.md
 # with title, date, summary, series, and part. The /articles/ index
-# lists it on the next build. The URL is /articles/<filename>/.
+# lists it on the next build, grouped by series then part.
+# The URL is /articles/<filename>/.
+#
+# future: true publishes articles whose date is still ahead, so a
+# LinkedIn post can link the URL on the day it is scheduled.
 
 title: Nardi Tech
 url: https://narditech.com
+future: true
 markdown: kramdown
 highlighter: rouge
 kramdown:
