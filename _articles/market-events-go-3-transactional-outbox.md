@@ -1,0 +1,152 @@
+---
+title: "market-events-go, part 3: the transactional outbox and the price of not losing events"
+slug: market-events-go-3-transactional-outbox
+date: 2026-12-18
+summary: "There is no transaction that spans PostgreSQL and S3."
+series: market-events-go
+part: 3
+repo: https://github.com/narditech/market-events-go
+---
+# The transactional outbox and the price of not losing events
+
+Every accepted event in [market-events-go](https://github.com/narditech/market-events-go) has to end up in two places: PostgreSQL, where the audit trail and positions live, and an S3 archive that a Lambda summarizes. This part is about the decision that shapes how those two writes relate, and about what that decision costs.
+
+## The dual-write problem
+
+The obvious implementation is to commit the database transaction and then upload to S3, inside the message handler:
+
+1. Commit the event and the new position in PostgreSQL.
+2. Upload the event to S3.
+3. Commit the Kafka offset.
+
+Consider the failures:
+
+- **Step 2 fails after step 1 succeeded.** The database has the event, the archive does not. If the handler returns an error, the message is redelivered, but the database now rejects it as a duplicate, so the upload never happens. If the handler swallows the error, the event is simply missing from the archive.
+- **Reverse the order** (upload first, then commit). Now a failed commit leaves an archived event that the database never accepted.
+
+There is no transaction that spans PostgreSQL and S3. Any design that writes to both in the same step has a window in which one succeeded and the other did not.
+
+## The outbox
+
+The fix is to turn the second write into a row in the first system. In `Store.Record`, after the audit row and the position change, the archive line is inserted into an `archive_outbox` table, in the same transaction:
+
+```go
+line := archive.Line{
+	Event:       e,
+	Position:    view,
+	ProcessedAt: time.Now().UTC(),
+}
+linePayload, err := json.Marshal(line)
+if err != nil {
+	return Result{}, fmt.Errorf("marshal archive line: %w", err)
+}
+if _, err := tx.Exec(ctx, `
+	INSERT INTO archive_outbox (event_id, payload)
+	VALUES ($1, $2::jsonb)
+`, e.ID, linePayload); err != nil {
+	return Result{}, fmt.Errorf("insert archive outbox: %w", err)
+}
+if err := tx.Commit(ctx); err != nil {
+	return Result{}, fmt.Errorf("commit event: %w", err)
+}
+```
+
+(`internal/store/store.go`)
+
+Now "the event was accepted" and "the event must be archived" are the same fact, committed atomically. The archive line also carries the position after the change, so the archive is self-describing.
+
+Deliveries are tracked in a second table rather than by updating the outbox row:
+
+```sql
+CREATE TABLE archive_outbox (
+    id         BIGSERIAL PRIMARY KEY,
+    event_id   TEXT NOT NULL UNIQUE,
+    payload    JSONB NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE archive_deliveries (
+    outbox_id    BIGINT PRIMARY KEY REFERENCES archive_outbox (id),
+    object_key   TEXT NOT NULL,
+    delivered_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+```
+
+That keeps both tables append-only and records which S3 object each event went to.
+
+## The relay
+
+A flusher, running as its own goroutine in the consumer process, moves rows from the outbox to S3:
+
+```go
+func (f *Flusher) flushDay(ctx context.Context, day string, batch []Pending) error {
+	...
+	key := fmt.Sprintf("archives/%04d/%02d/%02d/outbox-%d-%d.jsonl",
+		stamp.Year(), stamp.Month(), stamp.Day(), batch[0].ID, batch[len(batch)-1].ID)
+	if err := f.Upload.Upload(ctx, key, body); err != nil {
+		return err
+	}
+	if err := f.Store.MarkDelivered(ctx, ids, key); err != nil {
+		return err
+	}
+	...
+}
+```
+
+(`internal/archive/flusher.go`)
+
+Pending rows are the ones without a delivery record, read oldest first:
+
+```sql
+SELECT o.id, o.event_id, o.payload, o.created_at
+FROM archive_outbox o
+LEFT JOIN archive_deliveries d ON d.outbox_id = o.id
+WHERE d.outbox_id IS NULL
+ORDER BY o.id
+LIMIT $1
+```
+
+If the upload fails, the function returns before `MarkDelivered`, the rows remain pending and the next tick tries again. `MarkDelivered` uses `ON CONFLICT (outbox_id) DO NOTHING`, so recording the same delivery twice is harmless. A unit test pins the most important property:
+
+```go
+func TestFlushUploadErrorDoesNotMarkDelivered(t *testing.T) {
+	...
+	upload := &memUpload{err: errors.New("localstack down")}
+	f := &Flusher{Store: store, Upload: upload, BatchSize: 10, Log: discardLog()}
+	if err := f.Flush(context.Background()); err == nil {
+		t.Fatal("expected upload error")
+	}
+	if len(store.marked) != 0 {
+		t.Fatalf("marked = %#v", store.marked)
+	}
+	...
+}
+```
+
+And the integration test (part 4) runs the full path against real PostgreSQL: after a flush, the pending count is zero, every event appears exactly once in the uploaded object, and a second flush writes nothing.
+
+## The Kafka side
+
+The outbox handles the database-to-S3 gap. The Kafka-to-database gap is handled by ordering and idempotency: the offset is committed only after the transaction commits, and a redelivered message is rejected by the unique `event_id` (part 1). Together that gives each accepted event exactly one effect in PostgreSQL, even though both Kafka and S3 deliveries are at-least-once.
+
+## What it costs
+
+I think a design is only explained once its costs are, so here they are.
+
+**Latency.** The archive is eventually consistent. With the default `BATCH_INTERVAL` of 5 seconds, an accepted event reaches S3 within roughly one interval, or later if S3 is unavailable or more than `BATCH_SIZE` rows are waiting.
+
+**At-least-once into S3.** The order is upload, then mark. If the process dies after the upload and before the delivery record, those rows are still pending and will be uploaded again. When the retried batch contains exactly the same rows, the object key is the same (it is built from the first and last outbox ids) and S3 simply overwrites the object. When more rows have arrived in the meantime, the retried batch is larger, the key changes, and the same events now exist in two objects. The summary Lambda does not deduplicate across objects, so in that case a daily summary would count those events twice. Anything that consumes the archive should deduplicate by `event.id`, which every line carries.
+
+**More moving parts.** Two extra tables, a relay to run and monitor (there are counters for archive batches, archived events and archive errors), and outbox rows that grow forever in this lab. A production version would need retention for delivered rows.
+
+**One relay.** `Pending` does not lock rows. With several consumer replicas, two flushers could pick the same rows. `SELECT ... FOR UPDATE SKIP LOCKED` inside a transaction, or a single dedicated relay, would fix that.
+
+## Alternatives, and why the outbox fits here
+
+- **Upload inside the handler, with retries.** Shrinks the failure window but never closes it.
+- **Change data capture** (for example Debezium reading the PostgreSQL write-ahead log into Kafka, then a sink to S3). Robust and common at scale, but it adds a Kafka Connect cluster to a lab whose point is the pattern itself.
+- **Archive straight from Kafka** with a separate consumer group. Simple, but the archive would contain events the database rejected (duplicates, invalid ones), and the lines could not include the resulting position.
+
+The outbox keeps the archive faithful to what the database accepted, with the position attached, using nothing but the database that is already there.
+
+In part 4: how this is tested against real PostgreSQL, Kafka and LocalStack.

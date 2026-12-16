@@ -67,7 +67,9 @@ main{padding:clamp(2.2rem,6vw,4rem) 0 clamp(3.5rem,8vw,5.5rem);background:radial
 .series{display:flex;flex-direction:column;gap:.4rem;margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.95rem}
 .series span[aria-current="page"]{color:var(--mut)}
 .back{margin:1.6rem 0 0;font:600 .85rem "JetBrains Mono",monospace}
-.index{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+.series-label{font:600 .78rem "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ac);margin:1.8rem 0 .15rem}
+.series-label:first-of-type{margin-top:0}
+.index{list-style:none;margin:0 0 .4rem;padding:0;display:grid;gap:1rem}
 .item{display:flex;flex-direction:column;gap:.4rem;background:linear-gradient(145deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:clamp(1.15rem,3vw,1.5rem);color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
 .item:hover{transform:translateY(-3px);border-color:var(--ac);text-decoration:none;color:inherit}
 .item .meta{font:600 .78rem "JetBrains Mono",monospace;letter-spacing:.02em;color:var(--ac)}

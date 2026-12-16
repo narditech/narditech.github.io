@@ -23,9 +23,12 @@
 <div class="w narrow">
 <p class="tag">Writing</p>
 <h1>Articles</h1>
+{%- assign series_names = site.articles | map: "series" | uniq | sort -%}
+{%- for series_name in series_names -%}
+<h2 class="series-label">{{ series_name }}</h2>
 <ul class="index">
-{%- assign posts = site.articles | sort: "date" | reverse -%}
-{%- for article in posts -%}
+{%- assign parts = site.articles | where: "series", series_name | sort: "part" -%}
+{%- for article in parts -%}
 <li>
 <a class="item" href="{{ article.url }}">
 <span class="meta"><time datetime="{{ article.date | date: '%Y-%m-%d' }}">{% include date.html date=article.date %}</time>{% if article.part %} · Part {{ article.part }}{% endif %}</span>
@@ -35,6 +38,7 @@
 </li>
 {%- endfor -%}
 </ul>
+{%- endfor -%}
 </div>
 </main>
 {% include footer.html %}
