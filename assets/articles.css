@@ -60,8 +60,8 @@ main{padding:clamp(2.2rem,6vw,4rem) 0 clamp(3.5rem,8vw,5.5rem);background:radial
 .prose .table-wrap table{margin:0;width:100%}
 .prose th,.prose td{text-align:left;vertical-align:top;padding:.7rem .85rem;border-bottom:1px solid var(--line)}
 .prose th{font:600 .72rem "JetBrains Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ac);background:rgba(105,224,208,.06);white-space:nowrap}
-.prose td:first-child{white-space:nowrap}
-.prose td :not(pre)>code,.prose th :not(pre)>code{white-space:nowrap;word-break:normal}
+.prose td:first-child{white-space:normal}
+.prose td code,.prose th code{white-space:nowrap;word-break:normal}
 .prose tr:last-child td{border-bottom:0}
 .prose tbody tr:nth-child(even) td{background:rgba(174,198,220,.04)}
 .series{display:flex;flex-direction:column;gap:.4rem;margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.95rem}
