@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 1: the bottleneck moved to the answer"
 slug: ai-book-discovery-1-discovery-bottleneck
-date: 2026-12-23
+date: 2026-12-22
 summary: "Readers increasingly ask an AI what to read next. Either your book is in that answer, or it does not exist."
 series: ai-book-discovery
 part: 1

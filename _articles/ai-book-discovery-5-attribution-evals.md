@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 5: attribution and evals"
 slug: ai-book-discovery-5-attribution-evals
-date: 2026-12-27
+date: 2026-12-26
 summary: "If AI discovery cannot be measured, it cannot be improved or defended in a budget meeting. Attribution links and golden-set evals fix that."
 series: ai-book-discovery
 part: 5

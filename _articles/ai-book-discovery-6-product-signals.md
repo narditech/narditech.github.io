@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 6: product signals and the recurring reader"
 slug: ai-book-discovery-6-product-signals
-date: 2026-12-28
+date: 2026-12-27
 summary: "Audiobook demand that does not exist yet, print running low by region, and a reader who comes back: signals a discovery loop surfaces for free."
 series: ai-book-discovery
 part: 6

@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 4: an MCP tool for the catalog"
 slug: ai-book-discovery-4-mcp-catalog-tool
-date: 2026-12-26
+date: 2026-12-25
 summary: "MCP is the USB-C port for AI tools. A catalog MCP server lets assistants query real books instead of hallucinating them."
 series: ai-book-discovery
 part: 4

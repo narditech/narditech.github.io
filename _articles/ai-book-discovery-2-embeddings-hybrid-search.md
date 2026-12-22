@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 2: embeddings, keywords, and hybrid search"
 slug: ai-book-discovery-2-embeddings-hybrid-search
-date: 2026-12-24
+date: 2026-12-23
 summary: "Semantic search finds meaning; BM25 finds exact terms. A catalog needs both, plus filters that respect rights and stock."
 series: ai-book-discovery
 part: 2

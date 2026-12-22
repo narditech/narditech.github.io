@@ -1,7 +1,7 @@
 ---
 title: "ai-book-discovery, part 3: grounded RAG, or never invent a book"
 slug: ai-book-discovery-3-grounded-rag
-date: 2026-12-25
+date: 2026-12-24
 summary: "A recommendation engine that invents a title destroys trust in one answer. Grounding and validation prevent it."
 series: ai-book-discovery
 part: 3
