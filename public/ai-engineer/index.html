@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Os 15 conceitos de entrevista de AI Engineer | Nardi Tech</title>
+<meta name="description" content="Guia em português: os 15 conceitos mais cobrados em entrevistas de AI Engineer, com respostas e como praticar cada um com o Claude.">
+<meta name="theme-color" content="#f4f1ea">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nardi Tech">
+<meta property="og:title" content="Os 15 conceitos de entrevista de AI Engineer">
+<meta property="og:description" content="Respostas prontas para entrevista e como praticar cada um com o Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07111f;--bg2:#0a1727;--card:#0f2236;--card2:#0c1c2e;--line:rgba(174,198,220,.15);--tx:#edf4fb;--mut:#a8b7c8;--ac:#69e0d0;--ac2:#83b7ff;--warm:#f5c06b;--hd:rgba(7,17,31,.86);--codebg:#050d18}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f5f8fb;--bg2:#eaf0f6;--card:#fff;--card2:#f7fafc;--line:rgba(11,26,44,.13);--tx:#0b1a2c;--mut:#4a5b6e;--ac:#0a7f73;--ac2:#1d5fd0;--warm:#a8650a;--hd:rgba(245,248,251,.9);--codebg:#0b1a2c}}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 1rem/1.7 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:var(--ac2);text-decoration:none} a:hover{text-decoration:underline}
+code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.86em;background:rgba(105,224,208,.1);color:var(--ac);padding:.08em .35em;border-radius:5px;word-break:break-word}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
+.w{max-width:1200px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.top{position:sticky;top:0;z-index:40;background:var(--hd);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--tx);font-weight:700}
+.brand:hover{text-decoration:none}
+.logo{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:800;color:#06121f;background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.btn{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1rem;border-radius:10px;font-weight:600;font-size:.92rem;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#06121f;border:0;cursor:pointer}
+.btn:hover{text-decoration:none;filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
+.hero{position:relative;padding:clamp(3rem,8vw,6rem) 0 3rem;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-30% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(105,224,208,.18),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto auto -40% -15%;width:60vw;height:60vw;max-width:800px;max-height:800px;background:radial-gradient(closest-side,rgba(131,183,255,.14),transparent 70%);pointer-events:none}
+.eyebrow{font:600 .78rem "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac)}
+h1{font-size:clamp(2.1rem,5.5vw,3.9rem);line-height:1.06;letter-spacing:-.035em;margin:.7rem 0 1rem;max-width:16ch}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--mut);max-width:60ch;margin:0 0 1.8rem}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.verdict{position:relative;margin-top:2.5rem;display:grid;grid-template-columns:auto 1fr;gap:1.3rem;padding:1.6rem;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,var(--card),var(--card2))}
+.badge{width:56px;height:56px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem;background:rgba(105,224,208,.14);color:var(--ac)}
+.verdict h3{margin:0 0 .3rem;font-size:1.25rem}
+.verdict p{margin:.2rem 0 .8rem;color:var(--mut)}
+.verdict ul{margin:0;padding-left:1.1rem;color:var(--mut)} .verdict li{margin:.45rem 0} .verdict li b{color:var(--tx)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:2.5rem;padding:2rem 0 4rem}
+.side{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:.4rem}
+.side input{width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:.9rem;margin-bottom:.8rem}
+.chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.9rem}
+.chip{font-size:.75rem;padding:.3rem .6rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;font-family:inherit}
+.chip[aria-pressed="true"]{background:var(--ac);color:#06121f;border-color:var(--ac);font-weight:600}
+.side nav a{display:block;padding:.38rem .6rem;border-radius:8px;color:var(--mut);font-size:.88rem;line-height:1.35}
+.side nav a b{font:600 .75rem "JetBrains Mono",monospace;color:var(--ac);margin-right:.3rem}
+.side nav a:hover,.side nav a.on{background:var(--card);color:var(--tx);text-decoration:none}
+.concept{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:clamp(1.2rem,3vw,2rem);margin-bottom:1.6rem}
+.chead{display:flex;gap:1.1rem;align-items:flex-start;margin-bottom:1.2rem}
+.num{flex:none;font:700 1.9rem/1 "JetBrains Mono",monospace;background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;padding-top:.2rem}
+.chead h2{margin:0;font-size:clamp(1.35rem,2.6vw,1.75rem);letter-spacing:-.02em;line-height:1.2}
+.tagline{margin:.3rem 0 .6rem;color:var(--mut)}
+.lvl{display:inline-block;font:600 .7rem "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .55rem;border-radius:6px}
+.lvl-core{background:rgba(105,224,208,.14);color:var(--ac)} .lvl-app{background:rgba(131,183,255,.15);color:var(--ac2)} .lvl-deep{background:rgba(245,192,107,.15);color:var(--warm)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1.6rem}
+.layout>*,.cgrid>*{min-width:0}
+h4{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:1.2rem 0 .5rem}
+.col>h4:first-child{margin-top:0}
+.qs{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:.4rem}
+.qs li{font-size:.86rem;padding:.35rem .65rem;border-radius:8px;background:var(--bg2);border:1px solid var(--line)}
+.ans p{margin:.55rem 0} .ans b{color:var(--tx)}
+.pit{margin:0;padding-left:1.1rem;color:var(--mut)} .pit li{margin:.3rem 0} .pit li::marker{content:"⚠  ";color:var(--warm)}
+.claude{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.claude>h4{color:var(--tx);margin-top:0;font-size:.82rem}
+.spark{color:var(--ac)}
+.how{padding:.75rem 0;border-top:1px solid var(--line)} .how:first-of-type{border-top:0;padding-top:.2rem}
+.how h5{margin:0 0 .25rem;font-size:.95rem} .how p{margin:0;color:var(--mut);font-size:.92rem}
+.code{margin-top:.9rem;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--codebg)}
+.codebar{display:flex;justify-content:space-between;align-items:center;padding:.35rem .7rem;font:600 .72rem "JetBrains Mono",monospace;color:#a8b7c8;border-bottom:1px solid rgba(174,198,220,.15)}
+.code pre{margin:0;padding:.9rem;overflow:auto;font:400 .78rem/1.55 "JetBrains Mono",monospace;color:#dbe7f3}
+.code pre code{background:none;color:inherit;padding:0;font-size:inherit;word-break:normal}
+.copy{font:600 .72rem Inter,sans-serif;padding:.25rem .6rem;border-radius:6px;border:1px solid rgba(174,198,220,.3);background:transparent;color:inherit;cursor:pointer}
+.mock{margin-top:.9rem;border-top:1px solid var(--line);padding-top:.7rem}
+.mock summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--ac)}
+.mockp{font-size:.86rem;color:var(--mut);background:var(--bg2);border-radius:10px;padding:.7rem .8rem;margin:.6rem 0}
+.mock .copy{color:var(--tx)}
+.block{padding:3.5rem 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.02em;margin:.4rem 0 1.4rem}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:1.3rem}
+.card h4{margin:0 0 .4rem;color:var(--tx);text-transform:none;letter-spacing:0;font-size:1.02rem} .card p{margin:0;color:var(--mut);font-size:.94rem}
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem}
+.week{border:1px solid var(--line);border-radius:14px;padding:1rem;background:var(--card)}
+.week span{font:600 .72rem "JetBrains Mono",monospace;color:var(--ac);text-transform:uppercase}
+.week h4{margin:.3rem 0;color:var(--tx);text-transform:none;letter-spacing:0;font-size:1rem} .week p{margin:0;font-size:.88rem;color:var(--mut)}
+.sources{columns:2;gap:2rem;padding-left:1.1rem} .sources li{margin:.3rem 0;break-inside:avoid}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--mut);font-size:.88rem}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+.empty{display:none;color:var(--mut);padding:2rem;text-align:center;border:1px dashed var(--line);border-radius:16px}
+.print-only{display:none}
+@media(max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}.side{position:static;max-height:none}.side nav{display:none}.cgrid{grid-template-columns:minmax(0,1fr)}.weeks{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.grid4,.weeks{grid-template-columns:1fr}.sources{columns:1}.verdict{grid-template-columns:1fr}.top .btn span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- PDF ---------- */
+@page{size:A4;margin:10mm 13mm 10mm 13mm}
+@media print{
+:root{color-scheme:light;--bg:#fff;--bg2:#f1f5f9;--card:#fff;--card2:#f6f9fc;--line:#d8e0ea;--tx:#0b1a2c;--mut:#3e4f62;--ac:#0a7f73;--ac2:#1d5fd0;--warm:#9a5b06;--codebg:#0b1a2c}
+html{font-size:9pt} body{background:#fff;line-height:1.45}
+.num,h1 em{background:none!important;-webkit-text-fill-color:var(--ac)!important;color:var(--ac)!important}
+h4{margin:3mm 0 1.5mm} .ans p{margin:1.4mm 0} .chead{margin-bottom:3mm} .claude{padding:3mm 4mm} .how{padding:1.8mm 0}
+.top,.side,.actions,.mock,.copy,.hero::before,.hero::after,footer .links{display:none!important}
+.print-only{display:block}
+.hero{padding:0;min-height:255mm;display:flex;flex-direction:column;justify-content:center;break-after:page}
+h1{font-size:30pt;max-width:none}
+.lead{font-size:13pt}
+.verdict{break-inside:avoid;margin-top:8mm}
+.ptoc{columns:2;padding:0;list-style:none;margin:6mm 0 0;font-size:10pt} .ptoc li{margin:1.2mm 0} .ptoc span{font-family:"JetBrains Mono",monospace;color:var(--ac);font-weight:600;margin-right:2mm}
+.layout{display:block;padding:0}
+.concept{break-before:page;border:0;padding:0;border-radius:0;margin:0}
+.cgrid{grid-template-columns:1fr;gap:4mm}
+.claude{break-inside:auto}
+.how,.pit li,.ans p{break-inside:avoid}
+.code pre{white-space:pre-wrap;font-size:7pt;line-height:1.38;padding:2.2mm 3mm}
+.qs li{font-size:8.6pt}
+.block{break-before:page;padding:0;border:0}
+.grid4{grid-template-columns:1fr 1fr} .weeks{grid-template-columns:1fr}
+.card,.week{break-inside:avoid}
+a{color:var(--ac2)}
+footer{border:0;padding:6mm 0 0}
+}
+</style>
+<style>
+/* Nardi Tech editorial identity override — presentation only, content verbatim */
+:root{color-scheme:light;--bg:#f4f1ea;--bg2:#ece7db;--card:#faf7f0;--card2:#f0ebdf;--line:rgba(22,19,14,.18);--tx:#16130e;--mut:#554e40;--ac:#8a4d16;--ac2:#8a4d16;--warm:#8a4d16;--hd:rgba(244,241,234,.92);--codebg:#1c1812}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#171410;--bg2:#1e1a15;--card:#211c16;--card2:#262019;--line:rgba(244,241,234,.18);--tx:#f0ead d;--tx:#f0eadd;--mut:#b8ae9c;--ac:#d99a55;--ac2:#d99a55;--warm:#d99a55;--hd:rgba(23,20,16,.92);--codebg:#100d0a}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.logo,.btn{background:var(--tx)!important;color:var(--bg)!important;border-radius:2px!important}
+.card,[class*=card]{border-radius:2px!important;box-shadow:none!important}
+</style>
+</head>
+<body>
+<div class="top"><div class="w">
+  <a class="brand" href="https://narditech.com/"><span class="logo">N</span>Nardi Tech</a>
+  <a class="btn" href="Guia-AI-Engineer-Entrevista.pdf" download>⤓ <span>Baixar PDF</span></a>
+</div></div>
+
+<div class="w">
+<section class="hero">
+  <span class="eyebrow">Guia de estudo · AI Engineering · dezembro de 2026</span>
+  <h1>Os 15 conceitos de <em>entrevista de AI Engineer</em></h1>
+  <p class="lead">Respostas prontas para entrevista, pegadinhas comuns e como praticar cada conceito com o Claude: API, Claude Code e Agent SDK.</p>
+  <div class="actions">
+    <a class="btn" href="#transformers">Começar pelo 01 →</a>
+    <a class="btn ghost" href="Guia-AI-Engineer-Entrevista.pdf" download>Baixar em PDF</a>
+  </div>
+  <div class="verdict">
+    <div class="badge">✓</div>
+    <div>
+      <span class="eyebrow">Veredito sobre a lista viral</span>
+      <h3>A lista procede, com três ressalvas.</h3>
+      <p>Os 15 temas do post cobrem bem o que se pergunta hoje em entrevistas de AI Engineer: fundamentos de LLM, RAG, agentes, ferramentas/MCP, avaliação e produção. Nenhum item está errado ou fora de lugar.</p>
+      <ul><li><b>O “90%” é retórica, não dado.</b> Não há estudo por trás do número. Trate a lista como mapa de estudo, não como garantia.</li><li><b>O peso varia com a vaga.</b> Em vagas de <b>aplicação</b> (a maioria: integrar LLMs a produtos), dominam os itens 3–8, 12, 14 e 15. Os itens 9–11 (fine-tuning, alinhamento, quantização) pesam mais em vagas de <b>ML/pesquisa</b> ou de plataforma de inferência; nas outras, basta saber explicar e quando usar.</li><li><b>Faltam temas que costumam cair.</b> System design de um app com LLM de ponta a ponta; código (Python, async, APIs, testes); custo e latência na prática (cache de prompt, batch, roteamento); e qualidade de dados. Esses quatro aparecem no fim do guia como bônus.</li></ul>
+    </div>
+  </div>
+  <div class="print-only">
+    <ol class="ptoc"><li><span>01</span> Transformers e fundamentos de LLM</li><li><span>02</span> Tokenização e embeddings</li><li><span>03</span> Prompt engineering</li><li><span>04</span> RAG (Retrieval-Augmented Generation)</li><li><span>05</span> Bancos vetoriais e busca</li><li><span>06</span> Function calling, tool calling e MCP</li><li><span>07</span> Agentes e fluxos agênticos</li><li><span>08</span> Memória e sistemas multiagentes</li><li><span>09</span> Fine-tuning</li><li><span>10</span> Alinhamento e destilação</li><li><span>11</span> Quantização e compressão de modelos</li><li><span>12</span> Inferência e serving</li><li><span>13</span> IA multimodal e modelos visão-linguagem</li><li><span>14</span> Avaliações e detecção de alucinação</li><li><span>15</span> Segurança, observabilidade e produção</li><li><span>+</span> Bônus, plano de estudo e fontes</li></ol>
+    <p style="margin-top:8mm;color:var(--mut);font-size:9pt">Francisco Nardi · Nardi Tech · narditech.com/ai-engineer/</p>
+  </div>
+</section>
+
+<div class="layout">
+  <aside class="side" aria-label="Conceitos">
+    <input id="q" type="search" placeholder="Buscar conceito ou termo…" aria-label="Buscar">
+    <div class="chips" role="group" aria-label="Filtrar por peso">
+      <button class="chip" type="button" data-f="all" aria-pressed="true">Todos</button>
+      <button class="chip" type="button" data-f="core" aria-pressed="false">Essenciais</button>
+      <button class="chip" type="button" data-f="app" aria-pressed="false">Aplicação</button>
+      <button class="chip" type="button" data-f="deep" aria-pressed="false">ML/plataforma</button>
+    </div>
+    <nav><a href="#transformers" data-level="core"><b>01</b> Transformers e fundamentos de LLM</a><a href="#tokens" data-level="core"><b>02</b> Tokenização e embeddings</a><a href="#prompting" data-level="core"><b>03</b> Prompt engineering</a><a href="#rag" data-level="app"><b>04</b> RAG (Retrieval-Augmented Generation)</a><a href="#vectordb" data-level="app"><b>05</b> Bancos vetoriais e busca</a><a href="#tools" data-level="app"><b>06</b> Function calling, tool calling e MCP</a><a href="#agents" data-level="app"><b>07</b> Agentes e fluxos agênticos</a><a href="#memory" data-level="app"><b>08</b> Memória e sistemas multiagentes</a><a href="#finetuning" data-level="deep"><b>09</b> Fine-tuning</a><a href="#alignment" data-level="deep"><b>10</b> Alinhamento e destilação</a><a href="#quantization" data-level="deep"><b>11</b> Quantização e compressão de modelos</a><a href="#inference" data-level="app"><b>12</b> Inferência e serving</a><a href="#multimodal" data-level="app"><b>13</b> IA multimodal e modelos visão-linguagem</a><a href="#evals" data-level="core"><b>14</b> Avaliações e detecção de alucinação</a><a href="#production" data-level="core"><b>15</b> Segurança, observabilidade e produção</a></nav>
+  </aside>
+  <main>
+<section class="concept" id="transformers" data-level="core">
+  <header class="chead">
+    <span class="num">01</span>
+    <div><h2>Transformers e fundamentos de LLM</h2><p class="tagline">Próximo token, self-attention, multi-head, posição e por que o RNN perdeu.</p>
+    <span class="lvl lvl-core">Essencial em qualquer vaga</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Como um LLM gera texto?</li><li>Explique self-attention com Q, K e V.</li><li>Para que serve multi-head attention?</li><li>Por que o Transformer precisa de positional encoding?</li><li>Por que Transformers substituíram RNNs/LSTMs?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Geração.</b> Um LLM decoder-only recebe tokens, calcula uma distribuição de probabilidade sobre o vocabulário para o <i>próximo</i> token, escolhe um (greedy, temperature, top-k, top-p), anexa à sequência e repete. Uma máscara causal impede que cada posição veja o futuro. É autorregressivo: o modelo só “sabe” prever o próximo token; instruções, raciocínio e ferramentas emergem disso e do pós-treino.</p><p><b>Self-attention.</b> Cada token vira três vetores: <i>query</i>, <i>key</i> e <i>value</i>. A atenção é <code>softmax(QKᵀ/√dₖ)·V</code>: o produto Q·K mede quanto cada token deve olhar para os outros, a divisão por √dₖ evita softmax saturado e o resultado é uma média ponderada dos V. Assim cada token passa a carregar o contexto relevante da frase inteira.</p><p><b>Multi-head.</b> Em vez de uma atenção, rodam-se várias em paralelo com projeções diferentes; cada cabeça pode capturar uma relação (sintaxe, correferência, posição). As saídas são concatenadas e projetadas.</p><p><b>Posição.</b> Atenção é invariante à ordem, então a posição precisa ser injetada: senoidal (artigo original), embeddings aprendidos, ou as formas relativas modernas como <b>RoPE</b> (rotação de Q e K) e ALiBi, que generalizam melhor para contextos longos.</p><p><b>Por que venceu o RNN.</b> O RNN processa um token por vez (não paraleliza no treino) e sofre para manter dependências longas (gradiente que some). O Transformer processa a sequência inteira em paralelo e liga quaisquer duas posições em um passo. O custo é atenção O(n²) no tamanho do contexto, o que motiva FlashAttention, KV cache e atenção esparsa.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Confundir encoder-only (BERT, bom para embeddings/classificação) com decoder-only (GPT, Claude, gera texto).</li><li>Dizer que temperature 0 garante saída idêntica sempre: reduz muito a variação, mas não é garantia em todo serviço.</li><li>Esquecer o custo quadrático da atenção ao falar de contextos longos.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Estude a teoria com o Claude como tutor</h5><p>Peça: “Explique self-attention com uma matriz 3×3 de números reais e calcule passo a passo.” Depois peça para ele te fazer 5 perguntas de entrevista sobre o tema e corrigir suas respostas.</p></div><div class="how"><h5>Implemente um mini-Transformer no Claude Code</h5><p>Peça um <code>attention.py</code> em NumPy/PyTorch com testes que conferem as dimensões e a máscara causal. Escrever e rodar o código fixa mais que ler.</p></div><div class="how"><h5>Veja o próximo token na prática</h5><p>Na API, compare respostas com e sem <code>temperature</code> baixa e use <code>stop_sequences</code> e <code>max_tokens</code> para enxergar a geração token a token (com <code>stream=True</code>).</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Transformers e fundamentos de LLM, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Transformers e fundamentos de LLM, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="tokens" data-level="core">
+  <header class="chead">
+    <span class="num">02</span>
+    <div><h2>Tokenização e embeddings</h2><p class="tagline">BPE, como texto vira token e como vetores capturam significado.</p>
+    <span class="lvl lvl-core">Essencial em qualquer vaga</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O que é um token? Por que não usar palavras?</li><li>Como funciona o BPE?</li><li>Qual a diferença entre o embedding de token e o embedding de frase?</li><li>Cosseno, produto escalar ou distância euclidiana?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Token</b> é a unidade que o modelo lê: pedaços de palavra, palavras inteiras, pontuação ou bytes. Usar subpalavras resolve o vocabulário aberto (nomes, erros de digitação, código) com um vocabulário fixo de dezenas a centenas de milhares de itens.</p><p><b>BPE (Byte-Pair Encoding)</b>: começa com caracteres (ou bytes, no byte-level BPE) e funde repetidamente o par adjacente mais frequente no corpus de treino até atingir o tamanho de vocabulário desejado. Alternativas: WordPiece (BERT) e Unigram/SentencePiece. Consequência prática: idiomas e domínios pouco presentes no treino do tokenizador gastam mais tokens por palavra, e o custo e o limite de contexto são medidos em tokens, não em palavras.</p><p><b>Embeddings.</b> A primeira camada do LLM mapeia cada token para um vetor aprendido. Já um <b>modelo de embeddings</b> (bi-encoder) transforma um texto inteiro em um único vetor, treinado de forma contrastiva para que textos de significado parecido fiquem próximos. É isso que se usa em busca semântica e RAG.</p><p><b>Similaridade.</b> Com vetores normalizados (norma 1), cosseno e produto escalar dão o mesmo ranking, e o produto escalar é mais barato. Dimensão maior tende a ter mais qualidade e mais custo de armazenamento; modelos “Matryoshka” permitem truncar o vetor e renormalizar.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Comparar vetores de modelos de embedding diferentes (espaços incompatíveis).</li><li>Esquecer que trocar o modelo de embedding exige reindexar tudo.</li><li>Estimar custo por palavras em vez de contar tokens.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Conte tokens antes de enviar</h5><p>A API tem o endpoint de contagem (<code>client.messages.count_tokens(...)</code>), útil para custo e para saber se o prompt cabe no contexto. Os modelos atuais têm janela de 1M tokens.</p></div><div class="how"><h5>Embeddings: a Anthropic indica a Voyage AI</h5><p>A Anthropic não tem modelo próprio de embeddings; a documentação usa a Voyage AI (MongoDB). Para uso geral: <code>voyage-4</code> (equilíbrio), <code>voyage-4-large</code> (qualidade), <code>voyage-4-lite</code> (custo). Há modelos para código (<code>voyage-code-4</code>), finanças e direito.</p></div><div class="how"><h5>Peça ao Claude para visualizar</h5><p>No Claude Code, peça um notebook que gera embeddings de 50 frases, reduz com PCA/UMAP e plota os grupos. Ótimo para explicar “vetores capturam significado” com um gráfico seu.</p></div>
+      <div class="code"><div class="codebar"><span>python</span><button class="copy" type="button" data-copy>Copiar</button></div><pre><code>import voyageai, numpy as np
+vo = voyageai.Client()  # usa VOYAGE_API_KEY
+docs = [&quot;Reembolso em até 7 dias&quot;, &quot;Horário: 9h às 18h&quot;]
+D = vo.embed(docs, model=&quot;voyage-4&quot;, input_type=&quot;document&quot;).embeddings
+q = vo.embed([&quot;Quando recebo meu dinheiro de volta?&quot;],
+             model=&quot;voyage-4&quot;, input_type=&quot;query&quot;).embeddings[0]
+print(docs[int(np.argmax(np.dot(D, q)))])  # vetores normalizados: dot = cosseno</code></pre></div>
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Tokenização e embeddings, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Tokenização e embeddings, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="prompting" data-level="core">
+  <header class="chead">
+    <span class="num">03</span>
+    <div><h2>Prompt engineering</h2><p class="tagline">System prompt, few-shot, chain-of-thought e saída estruturada (JSON/schema).</p>
+    <span class="lvl lvl-core">Essencial em qualquer vaga</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O que vai no system prompt e o que vai na mensagem do usuário?</li><li>Quando usar few-shot?</li><li>Chain-of-thought ainda faz sentido com modelos que “pensam”?</li><li>Como garantir JSON válido?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>System prompt</b> define papel, regras estáveis, formato e limites; a mensagem do usuário traz a tarefa e os dados da vez. Separar os dois facilita cache e reuso. Bons prompts são <b>específicos</b>: contexto, objetivo, critérios de sucesso, formato de saída e o que fazer quando faltar informação.</p><p><b>Few-shot</b>: 2–5 exemplos de entrada→saída mostram o formato e o critério melhor que descrições longas. Exemplos devem ser variados (para o modelo não copiar um só padrão) e cobrir casos de borda.</p><p><b>Chain-of-thought</b>: pedir raciocínio antes da resposta melhora tarefas de várias etapas. Nos modelos atuais com raciocínio embutido (no Claude, o <i>adaptive thinking</i>), isso já acontece por padrão; você controla a profundidade pelo nível de esforço, em vez de escrever “pense passo a passo”.</p><p><b>Saída estruturada</b>: o caminho robusto é a decodificação restrita a um JSON Schema (o modelo só pode gerar tokens que mantêm o JSON válido), e não apenas pedir “responda em JSON”. Mesmo assim, valide no código (Pydantic) porque schema válido não significa conteúdo correto.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Prompt vago (“seja útil”) e sem critério de sucesso: impossível avaliar.</li><li>Misturar instruções com dados não confiáveis sem delimitar (abre espaço para prompt injection).</li><li>Ajustar prompt sem um conjunto de testes: você melhora um caso e quebra outros.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Estruture com tags XML</h5><p>O Claude responde bem a seções delimitadas: <code>&lt;contexto&gt;</code>, <code>&lt;documento&gt;</code>, <code>&lt;exemplos&gt;</code>, <code>&lt;instrucoes&gt;</code>. Isso separa instrução de dado.</p></div><div class="how"><h5>Saída estruturada nativa</h5><p>Use <code>output_config.format</code> com <code>type: "json_schema"</code>, ou no SDK Python <code>client.messages.parse(..., output_format=MeuModeloPydantic)</code>. Para ferramentas, <code>strict: true</code> garante que os argumentos sigam o schema.</p></div><div class="how"><h5>Controle o raciocínio com effort</h5><p>Em vez de “pense passo a passo”, ajuste <code>output_config.effort</code> (<code>low</code>, <code>medium</code>, <code>high</code>, <code>xhigh</code>, <code>max</code>). No Claude Opus 5.5 o padrão é <code>medium</code>.</p></div><div class="how"><h5>Teste no Console</h5><p>O Console (platform.claude.com) serve para iterar o prompt e comparar versões antes de levar ao código.</p></div>
+      <div class="code"><div class="codebar"><span>python</span><button class="copy" type="button" data-copy>Copiar</button></div><pre><code>import anthropic
+from pydantic import BaseModel
+
+class Lead(BaseModel):
+    nome: str; email: str; quer_demo: bool
+
+r = anthropic.Anthropic().messages.parse(
+    model=&quot;claude-sonnet-5-5&quot;, max_tokens=1024,
+    system=&quot;Extraia dados de leads. Se faltar um campo, use string vazia.&quot;,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Oi, sou Ana (ana@x.com), quero ver uma demo.&quot;}],
+    output_format=Lead,
+)
+print(r.parsed_output)</code></pre></div>
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Prompt engineering, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Prompt engineering, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="rag" data-level="app">
+  <header class="chead">
+    <span class="num">04</span>
+    <div><h2>RAG (Retrieval-Augmented Generation)</h2><p class="tagline">Chunking, recuperação, injeção de contexto e por que RAG ganha do fine-tuning para dado novo.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Desenhe um pipeline de RAG.</li><li>Como você escolhe o tamanho do chunk?</li><li>Por que RAG e não fine-tuning para dados que mudam?</li><li>Com contexto de 1M tokens, RAG ainda faz sentido?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Pipeline.</b> Ingestão: extrair texto → dividir em chunks → gerar embeddings → indexar (vetorial e, de preferência, BM25) com metadados (fonte, data, permissões). Consulta: reescrever a pergunta se necessário → recuperar top-k → reranquear → montar o prompt com os trechos e instruções de citar a fonte → gerar → validar.</p><p><b>Chunking.</b> Tamanho fixo com sobreposição é o ponto de partida; melhor é respeitar a estrutura (títulos, seções, parágrafos, funções no código). Chunks pequenos aumentam a precisão e perdem contexto; grandes fazem o contrário. Uma técnica eficaz é prefixar cada chunk com um resumo curto do documento de onde ele veio (<i>Contextual Retrieval</i>, publicada pela Anthropic). A escolha se decide medindo recall no seu dataset.</p><p><b>RAG × fine-tuning.</b> Fine-tuning grava comportamento e estilo nos pesos; é caro de atualizar e não cita fonte. RAG troca o conhecimento só reindexando, respeita permissões por documento, permite citar a origem e reduz alucinação. Regra prática: <b>conhecimento → RAG; comportamento/formato → prompt, e só depois fine-tuning</b>.</p><p><b>Contexto longo.</b> Para poucos documentos, colocar tudo no prompt (com cache) pode ser mais simples e melhor. RAG continua valendo quando a base é grande, muda muito, tem controle de acesso ou quando custo e latência por consulta importam.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Avaliar só a resposta final: meça também a recuperação (recall@k, precisão do contexto).</li><li>Ignorar permissões: o retriever não pode devolver documento que o usuário não pode ver.</li><li>Encher o contexto com top-50 trechos: mais ruído, mais custo e o modelo se perde.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Citações nativas</h5><p>Envie os trechos como blocos <code>document</code> com <code>"citations": {"enabled": true}</code>; a resposta volta com as passagens exatas que sustentam cada afirmação. Há também blocos <code>search_result</code> para resultados do seu próprio buscador.</p></div><div class="how"><h5>Cache para documentos fixos</h5><p>Com base pequena, coloque os documentos no system prompt com <code>cache_control</code>: as leituras de cache custam uma fração do preço de entrada e reduzem latência.</p></div><div class="how"><h5>Construa o pipeline com o Claude Code</h5><p>Peça: “Crie um RAG em FastAPI com pgvector, embeddings da Voyage, BM25, reranker e um script de avaliação com 30 perguntas.” Revise o código e rode os testes; é um ótimo projeto de portfólio.</p></div>
+      <div class="code"><div class="codebar"><span>python</span><button class="copy" type="button" data-copy>Copiar</button></div><pre><code>r = client.messages.create(
+    model=&quot;claude-sonnet-5-5&quot;, max_tokens=1024,
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [
+        {&quot;type&quot;: &quot;document&quot;,
+         &quot;source&quot;: {&quot;type&quot;: &quot;text&quot;, &quot;media_type&quot;: &quot;text/plain&quot;,
+                    &quot;data&quot;: trecho_recuperado},
+         &quot;title&quot;: &quot;Política de reembolso&quot;,
+         &quot;citations&quot;: {&quot;enabled&quot;: True}},
+        {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Qual o prazo de reembolso?&quot;},
+    ]}],
+)</code></pre></div>
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre RAG (Retrieval-Augmented Generation), começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre RAG (Retrieval-Augmented Generation), começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="vectordb" data-level="app">
+  <header class="chead">
+    <span class="num">05</span>
+    <div><h2>Bancos vetoriais e busca</h2><p class="tagline">Busca semântica, busca híbrida, reranking e índice HNSW.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Como funciona um índice HNSW?</li><li>Busca híbrida: por quê e como combinar os resultados?</li><li>O que um reranker faz que o embedding não faz?</li><li>pgvector ou banco vetorial dedicado?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Busca vetorial</b> é vizinho mais próximo aproximado (ANN): exata seria O(n) por consulta. <b>HNSW</b> monta um grafo em camadas: as de cima têm poucos nós com ligações longas, as de baixo todos os nós com ligações curtas. A busca desce camada por camada de forma gulosa. Parâmetros: <code>M</code> (ligações por nó), <code>ef_construction</code> (qualidade do índice) e <code>ef_search</code> (recall × latência na consulta). Alternativas: IVF (clusters) e PQ (compressão dos vetores).</p><p><b>Híbrida.</b> Embeddings acertam sinônimos e paráfrases; BM25 acerta termos exatos (códigos, nomes, siglas, números de contrato). Rode as duas e combine com <b>Reciprocal Rank Fusion</b> (soma de 1/(k + posição)), que dispensa normalizar escalas diferentes.</p><p><b>Reranking.</b> O embedding (bi-encoder) codifica pergunta e documento separadamente. O reranker (cross-encoder) lê os dois juntos e pontua a relevância com muito mais precisão, mas é caro; por isso se recupera ~50–100 candidatos barato e reranqueia para ficar com 5–10.</p><p><b>Escolha.</b> Se você já tem Postgres e até alguns milhões de vetores, pgvector (com HNSW) costuma bastar e mantém transação e filtros SQL. Bancos dedicados (Qdrant, Weaviate, Pinecone, Milvus) ajudam em escala maior, multi-tenant e filtros pesados.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Filtrar por metadado depois da busca ANN e ficar com menos de k resultados.</li><li>Não medir recall do índice ANN contra a busca exata em uma amostra.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Reranker da Voyage</h5><p>A mesma família indicada pela Anthropic tem rerankers (<code>rerank-3</code> e <code>rerank-3-lite</code>).</p></div><div class="how"><h5>Claude como reranker ou juiz de relevância</h5><p>Para volumes pequenos, o Claude Haiku 5.5 pode pontuar relevância com saída estruturada; serve também para gerar o gabarito (pares pergunta→documento) do seu teste de recall.</p></div><div class="how"><h5>Benchmark guiado</h5><p>Peça ao Claude Code um script que compara busca vetorial, BM25 e híbrida (RRF) no mesmo dataset e gera uma tabela de recall@5 e MRR. Isso vira resposta concreta de entrevista: “medi e a híbrida ganhou X”.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Bancos vetoriais e busca, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Bancos vetoriais e busca, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="tools" data-level="app">
+  <header class="chead">
+    <span class="num">06</span>
+    <div><h2>Function calling, tool calling e MCP</h2><p class="tagline">Como o LLM aciona APIs, código e bancos, e o protocolo padrão para conectar tudo.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O modelo executa a função?</li><li>Descreva o ciclo de tool calling.</li><li>O que é MCP e que problema resolve? Como proteger ferramentas que escrevem?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>O modelo não executa nada.</b> Você descreve as ferramentas (nome, descrição, JSON Schema dos parâmetros). O modelo decide chamar e devolve um bloco estruturado com nome e argumentos. <b>Sua aplicação</b> executa, devolve o resultado e o modelo continua. Repete até ele responder sem pedir ferramenta.</p><p><b>Boas definições</b> valem mais que o prompt: nomes claros, descrição dizendo quando usar e quando não, parâmetros com tipos e enums, erros úteis no retorno (o modelo usa a mensagem para se corrigir). Poucas ferramentas bem desenhadas ganham de dezenas parecidas.</p><p><b>MCP (Model Context Protocol)</b> é um protocolo aberto, lançado pela Anthropic em 2024, para conectar aplicações de IA a ferramentas e dados. Um <i>servidor</i> MCP expõe <i>tools</i>, <i>resources</i> e <i>prompts</i>; um <i>cliente</i> dentro do host (Claude, IDEs, outros apps) os descobre e chama, via stdio ou HTTP. Resolve o problema N×M: cada integração é escrita uma vez e funciona em vários hosts.</p><p><b>Segurança.</b> Menor privilégio (só as ferramentas necessárias), validação dos argumentos no servidor, confirmação humana para ações irreversíveis (pagar, apagar, enviar), limites de taxa e logs. Conteúdo retornado por ferramentas é dado, não instrução.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Confiar nos argumentos sem validar (o schema não impede valor absurdo).</li><li>Dar ao agente uma ferramenta genérica de SQL com permissão de escrita.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Tool use na API</h5><p>Passe <code>tools=[...]</code>; quando <code>stop_reason == "tool_use"</code>, execute e devolva um bloco <code>tool_result</code>. Os SDKs têm um <i>tool runner</i> que faz o loop por você. Há também ferramentas que rodam no servidor da Anthropic, como busca na web e execução de código.</p></div><div class="how"><h5>MCP direto pela API</h5><p>O <i>MCP connector</i> (beta) conecta servidores MCP remotos à Messages API com <code>mcp_servers</code> e uma entrada <code>mcp_toolset</code> em <code>tools</code>, sem você escrever um cliente MCP.</p></div><div class="how"><h5>MCP no Claude Code e no app</h5><p>No Claude Code: <code>claude mcp add</code>. No app Claude, os conectores são servidores MCP. Um bom projeto de portfólio é escrever um servidor MCP (SDK Python ou TypeScript) para um sistema seu.</p></div>
+      <div class="code"><div class="codebar"><span>python</span><button class="copy" type="button" data-copy>Copiar</button></div><pre><code>tools = [{
+  &quot;name&quot;: &quot;consultar_pedido&quot;,
+  &quot;description&quot;: &quot;Status de um pedido pelo ID. Use quando o cliente citar o número.&quot;,
+  &quot;strict&quot;: True,
+  &quot;input_schema&quot;: {&quot;type&quot;: &quot;object&quot;,
+     &quot;properties&quot;: {&quot;pedido_id&quot;: {&quot;type&quot;: &quot;string&quot;}},
+     &quot;required&quot;: [&quot;pedido_id&quot;], &quot;additionalProperties&quot;: False}}]
+
+msgs = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Cadê o pedido 4512?&quot;}]
+while True:
+    r = client.messages.create(model=&quot;claude-sonnet-5-5&quot;, max_tokens=1024,
+                               tools=tools, messages=msgs)
+    if r.stop_reason != &quot;tool_use&quot;: break
+    msgs.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: r.content})
+    msgs.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: [{&quot;type&quot;: &quot;tool_result&quot;,
+        &quot;tool_use_id&quot;: b.id, &quot;content&quot;: executar(b.name, b.input)}
+        for b in r.content if b.type == &quot;tool_use&quot;]})</code></pre></div>
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Function calling, tool calling e MCP, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Function calling, tool calling e MCP, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="agents" data-level="app">
+  <header class="chead">
+    <span class="num">07</span>
+    <div><h2>Agentes e fluxos agênticos</h2><p class="tagline">Loop planejar–agir–observar, pipelines orquestrados e agentes de código.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Qual a diferença entre workflow e agente?</li><li>Quando NÃO usar um agente?</li><li>Como um agente de código como o Claude Code funciona?</li><li>Como você impede um agente de entrar em loop?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Agente</b> é um LLM usando ferramentas em loop: planeja, age, observa o resultado e decide o próximo passo até cumprir o objetivo (padrão ReAct). <b>Workflow</b> é um caminho definido no código em que o LLM é um passo. A Anthropic descreve padrões de workflow em “Building effective agents”: encadeamento de prompts, roteamento, paralelização, orquestrador-trabalhadores e avaliador-otimizador.</p><p><b>Comece simples.</b> Se o caminho é previsível, um workflow é mais barato, rápido e testável. Agente compensa quando o número de passos não é conhecido de antemão e o ambiente dá feedback verificável (testes passam, a busca achou, a API respondeu).</p><p><b>Agente de código</b>: lê o repositório, roda comandos, edita arquivos, executa testes e usa a saída como feedback. O que importa é o <i>harness</i>: boas ferramentas, contexto do projeto (no Claude Code, o arquivo <code>CLAUDE.md</code>), permissões e verificação.</p><p><b>Controle.</b> Limite de passos e de tokens, timeouts, detecção de repetição, checkpoints, aprovação humana em ações de risco e logs de cada passo para depurar.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Usar agente onde um if/else ou um único prompt resolve.</li><li>Não ter critério de “pronto”: o agente para cedo demais ou nunca para.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Claude Code</h5><p>O agente de código da Anthropic, no terminal, IDE, desktop e web. Use-o para construir os projetos de estudo deste guia e aprenda o padrão observando como ele planeja, roda testes e corrige.</p></div><div class="how"><h5>Claude Agent SDK</h5><p>O mesmo loop do Claude Code como biblioteca (Python e TypeScript) para construir seus próprios agentes, com ferramentas, subagentes, hooks e MCP.</p></div><div class="how"><h5>Managed Agents e tool runner</h5><p>Na plataforma, os <i>Managed Agents</i> hospedam o agente por você; no SDK comum, o <i>tool runner</i> resolve o loop de ferramentas. Ajuste o <code>effort</code> por tarefa: <code>low</code> para subagentes simples, mais alto para trabalho longo.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Agentes e fluxos agênticos, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Agentes e fluxos agênticos, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="memory" data-level="app">
+  <header class="chead">
+    <span class="num">08</span>
+    <div><h2>Memória e sistemas multiagentes</h2><p class="tagline">Memória de curto e longo prazo; agentes especializados colaborando.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O que é memória de curto e de longo prazo num agente?</li><li>O que fazer quando a conversa estoura o contexto?</li><li>Quando vale a pena usar vários agentes?</li><li>Quais os riscos de um sistema multiagente?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Curto prazo</b> é a própria janela de contexto: histórico da conversa e resultados de ferramentas. <b>Longo prazo</b> fica fora do modelo: arquivos, banco, vetores, perfis. O agente grava o que aprendeu e lê de volta quando precisa (“just-in-time”), em vez de carregar tudo sempre.</p><p><b>Contexto cheio:</b> resumir/compactar o histórico, remover resultados antigos de ferramentas, guardar o essencial em memória externa e recomeçar com um resumo. É a chamada <i>engenharia de contexto</i>: escolher o menor conjunto de tokens relevantes para cada passo.</p><p><b>Multiagente</b>: um orquestrador divide a tarefa e delega a subagentes especializados, cada um com contexto limpo e ferramentas próprias, que devolvem resumos. Funciona bem para tarefas largas e paralelizáveis (pesquisa ampla, revisão de muitos arquivos).</p><p><b>Riscos:</b> custo bem maior (cada agente consome tokens), coordenação difícil, informação perdida entre agentes, erros que se propagam e depuração mais difícil. Use quando o ganho for medido.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Guardar tudo na memória longa sem curadoria (vira ruído e risco de privacidade).</li><li>Subagentes que dependem fortemente um do outro: melhor um agente só.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Memory tool</h5><p>Ferramenta <code>memory_20250818</code>: o Claude lê e grava arquivos sob <code>/memories</code> e sua aplicação executa as operações no armazenamento que você controla. Valide caminhos contra path traversal.</p></div><div class="how"><h5>Context editing e compaction</h5><p>A API pode limpar resultados antigos de ferramentas (context editing) e resumir a conversa no servidor perto do limite (compaction). Combine com a memory tool para agentes longos.</p></div><div class="how"><h5>Subagentes no Claude Code</h5><p>Crie subagentes em <code>.claude/agents/</code> (ex.: revisor, testador), cada um com contexto e ferramentas próprios. No Agent SDK e nos Managed Agents há orquestração multiagente.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Memória e sistemas multiagentes, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Memória e sistemas multiagentes, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="finetuning" data-level="deep">
+  <header class="chead">
+    <span class="num">09</span>
+    <div><h2>Fine-tuning</h2><p class="tagline">Fine-tuning completo, LoRA, QLoRA, PEFT e quando usar cada abordagem.</p>
+    <span class="lvl lvl-deep">Mais cobrado em vagas de ML/plataforma</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O que é LoRA e por que economiza memória?</li><li>O que o QLoRA acrescenta?</li><li>Prompt, RAG ou fine-tuning: como decidir?</li><li>Quantos exemplos preciso?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Fine-tuning completo</b> atualiza todos os pesos: melhor teto de qualidade, mas exige muita GPU e gera uma cópia inteira do modelo por tarefa. <b>PEFT</b> (Parameter-Efficient Fine-Tuning) treina só uma fração.</p><p><b>LoRA</b> congela o modelo e aprende, em certas camadas (tipicamente as projeções de atenção), uma atualização de baixo posto <code>ΔW = B·A</code>, com posto r pequeno (ex.: 8–64). Treina-se uma fração mínima dos parâmetros, o adaptador ocupa megabytes e pode ser trocado ou fundido aos pesos.</p><p><b>QLoRA</b> carrega o modelo base quantizado em 4 bits (NF4) e treina adaptadores LoRA em precisão maior por cima; isso permite ajustar modelos grandes em uma única GPU.</p><p><b>Decisão:</b> comece pelo prompt (rápido e barato). Falta conhecimento? RAG. O modelo sabe, mas não segue o formato, o tom ou a tarefa estreita de forma consistente, ou você precisa de um modelo menor e mais barato fazendo bem uma coisa só? Fine-tuning. Qualidade do dado pesa mais que quantidade: centenas a poucos milhares de exemplos limpos costumam render mais que muitos exemplos ruidosos.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Usar fine-tuning para “ensinar fatos” que mudam: desatualiza e alucina com confiança.</li><li>Não separar conjunto de avaliação antes de treinar.</li><li>Esquecimento catastrófico: o modelo piora em tarefas gerais.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Sobre o Claude em si</h5><p>A documentação da API do Claude não oferece fine-tuning do modelo. Com o Claude, o caminho é prompt, exemplos, ferramentas e RAG, que resolvem a maioria dos casos de aplicação.</p></div><div class="how"><h5>Use o Claude para fazer fine-tuning de modelos abertos</h5><p>Peça ao Claude Code um pipeline com Hugging Face <code>transformers</code> + <code>peft</code> + <code>trl</code> (LoRA/QLoRA), com divisão treino/validação, métricas e um relatório. Ele também ajuda a limpar e padronizar o dataset.</p></div><div class="how"><h5>Dados sintéticos e avaliação</h5><p>O Claude pode gerar e revisar exemplos de treino e servir de juiz na avaliação. Antes de treinar um modelo com saídas do Claude, confira os termos comerciais da Anthropic, que restringem usar as saídas para criar modelos concorrentes.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Fine-tuning, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Fine-tuning, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="alignment" data-level="deep">
+  <header class="chead">
+    <span class="num">10</span>
+    <div><h2>Alinhamento e destilação</h2><p class="tagline">RLHF, DPO e destilação de conhecimento (modelo grande ensina o pequeno).</p>
+    <span class="lvl lvl-deep">Mais cobrado em vagas de ML/plataforma</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Explique as etapas do RLHF.</li><li>O que o DPO simplifica?</li><li>O que é destilação e por que funciona?</li><li>O que é Constitutional AI?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>RLHF</b> em três etapas: (1) SFT, ajuste supervisionado com demonstrações; (2) treinar um <b>modelo de recompensa</b> com pares de respostas ranqueadas por humanos; (3) otimizar a política com RL (classicamente PPO) para maximizar a recompensa, com penalidade de KL para não se afastar demais do modelo SFT.</p><p><b>DPO</b> (Direct Preference Optimization) usa os mesmos pares de preferência, mas otimiza a política diretamente com uma perda de classificação, sem modelo de recompensa separado nem loop de RL. É mais simples e estável; o RLHF clássico dá mais controle e permite recompensas mais ricas.</p><p><b>Destilação</b>: um modelo “professor” grande gera alvos (probabilidades suaves ou respostas completas) e um “aluno” menor aprende a imitá-los. As distribuições suaves carregam mais informação que o rótulo certo/errado. Em LLMs, é comum a destilação por sequência: o professor gera respostas e o aluno faz SFT nelas.</p><p><b>Constitutional AI</b> (Anthropic): o modelo critica e revisa as próprias respostas com base em um conjunto de princípios, e um modelo de IA gera os rótulos de preferência (RLAIF), reduzindo a dependência de rótulos humanos para inocuidade.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Reward hacking: o modelo aprende a agradar o modelo de recompensa, não o usuário.</li><li>Achar que destilação preserva todas as capacidades do professor: o aluno tem teto menor.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Estude com as fontes primárias</h5><p>Peça ao Claude para resumir os artigos de InstructGPT, DPO e Constitutional AI e montar uma tabela comparando dados, perda e custo de cada método, com as equações explicadas.</p></div><div class="how"><h5>Monte um dataset de preferência</h5><p>Use o Claude para gerar pares de respostas e uma rubrica; revise você mesmo uma amostra. Depois rode DPO com a biblioteca <code>trl</code> em um modelo aberto pequeno, com código escrito pelo Claude Code.</p></div><div class="how"><h5>Claude como professor: atenção aos termos</h5><p>Destilar comportamento do Claude para um modelo próprio esbarra nos termos comerciais da Anthropic sobre modelos concorrentes. Para estudo, prefira um professor aberto ou confirme o uso permitido.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Alinhamento e destilação, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Alinhamento e destilação, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="quantization" data-level="deep">
+  <header class="chead">
+    <span class="num">11</span>
+    <div><h2>Quantização e compressão de modelos</h2><p class="tagline">INT8/INT4, poda, esparsidade e o equilíbrio entre qualidade, velocidade e custo.</p>
+    <span class="lvl lvl-deep">Mais cobrado em vagas de ML/plataforma</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Quanto de memória um modelo de 7B ocupa em FP16 e em INT4?</li><li>PTQ ou QAT?</li><li>O que é poda estruturada?</li><li>Por que quantizar acelera a inferência?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Conta de memória:</b> parâmetros × bytes por parâmetro. 7B em FP16/BF16 ≈ 14 GB; em INT8 ≈ 7 GB; em INT4 ≈ 3,5 GB (fora KV cache e ativações). Isso decide em que GPU o modelo cabe.</p><p><b>PTQ</b> (pós-treino) quantiza um modelo pronto com um pequeno conjunto de calibração: GPTQ, AWQ, formatos GGUF do llama.cpp. <b>QAT</b> simula a quantização durante o treino e perde menos qualidade, a um custo maior. Pode-se quantizar pesos, ativações e também o KV cache.</p><p><b>Poda</b> remove pesos: não estruturada (pesos soltos, difícil de acelerar no hardware) ou estruturada (cabeças, canais, camadas, ou o padrão 2:4 que GPUs NVIDIA aceleram). Geralmente exige um ajuste depois.</p><p><b>Por que acelera:</b> a fase de decode é limitada por banda de memória; pesos menores significam menos bytes lidos por token e mais lotes cabendo na GPU. O preço é alguma perda de qualidade, que precisa ser medida na sua tarefa, não só em benchmark genérico.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Medir só perplexidade: a perda aparece em tarefas específicas (matemática, código, idiomas menos comuns).</li><li>Esquecer o KV cache na conta de memória em contextos longos.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>O Claude não é quantizado por você</h5><p>Em modelo fechado via API, as alavancas equivalentes são escolher o modelo (Haiku 5.5 para volume, Sonnet 5.5 para equilíbrio, Opus 5.5 para trabalho difícil), ajustar o <code>effort</code> e usar batch e cache.</p></div><div class="how"><h5>Quantização de embeddings</h5><p>Os embeddings da Voyage aceitam <code>output_dtype</code> <code>int8</code> ou <code>binary</code>, reduzindo o armazenamento em 4× e 32×; meça a perda de recall no seu dataset.</p></div><div class="how"><h5>Laboratório com o Claude Code</h5><p>Peça um script que roda um modelo aberto pequeno em FP16, INT8 e INT4, mede memória, tokens/s e acerto em 50 perguntas, e gera um gráfico. Vira resposta de entrevista com números seus.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Quantização e compressão de modelos, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Quantização e compressão de modelos, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="inference" data-level="app">
+  <header class="chead">
+    <span class="num">12</span>
+    <div><h2>Inferência e serving</h2><p class="tagline">Prefill × decode, KV cache, speculative decoding, vLLM, batching e roteamento de modelos.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Qual a diferença entre prefill e decode?</li><li>O que é KV cache e quanto ele custa?</li><li>Como speculative decoding acelera sem mudar a saída?</li><li>O que o vLLM faz de diferente?</li><li>Como reduzir custo e latência de um app com LLM?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Prefill</b> processa o prompt inteiro em paralelo (limitado por computação) e define o tempo até o primeiro token (TTFT). <b>Decode</b> gera um token por vez (limitado por banda de memória) e define o tempo por token. Prompts longos pesam no TTFT; respostas longas pesam no tempo total.</p><p><b>KV cache</b> guarda as keys e values já calculados de cada camada para não recalcular o prefixo a cada token. Cresce com camadas × cabeças × dimensão × tamanho do contexto × lote, e vira o gargalo de memória em contexto longo. Prompt caching entre requisições reaproveita esse trabalho para prefixos repetidos.</p><p><b>Speculative decoding</b>: um modelo pequeno propõe vários tokens; o grande verifica todos de uma vez em um passo e aceita o prefixo que concorda com a própria distribuição. Com o esquema de aceitação correto, a saída tem a mesma distribuição do modelo grande, só que mais rápida.</p><p><b>vLLM</b>: PagedAttention (KV cache em páginas, como memória virtual, quase sem desperdício) e <b>continuous batching</b> (requisições entram e saem do lote a cada passo), o que aumenta muito a vazão.</p><p><b>Custo e latência no app:</b> cache de prompt, streaming (melhora a latência percebida), batch para trabalho offline, roteamento (modelo pequeno para tarefas simples, grande para difíceis), limitar <code>max_tokens</code> e enxugar o contexto.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Otimizar só tokens/s e esquecer o TTFT que o usuário sente.</li><li>Roteamento sem avaliação: economiza e piora a qualidade sem ninguém ver.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Prompt caching</h5><p>Marque o prefixo estável com <code>cache_control</code> (ou use o modo automático no topo da requisição). TTL padrão de 5 minutos, opcional de 1 hora. Leitura de cache custa 10% do preço de entrada na maioria dos modelos (5% no Opus 5.5 e no Sonnet 5.5); escrever no cache custa 1,25× (5 min) ou 2× (1 h).</p></div><div class="how"><h5>Batch API e streaming</h5><p>A Message Batches API sai 50% mais barata para trabalho assíncrono. Para interfaces, use streaming.</p></div><div class="how"><h5>Roteamento e effort</h5><p>Haiku 5.5 para classificação, extração e roteamento; Sonnet 5.5 para o grosso; Opus 5.5 ou Fable 5.2 para o mais difícil. Dentro do mesmo modelo, <code>effort</code> troca qualidade por custo e latência. Confira os campos <code>usage</code> da resposta para medir cache e tokens.</p></div>
+      <div class="code"><div class="codebar"><span>python</span><button class="copy" type="button" data-copy>Copiar</button></div><pre><code>r = client.messages.create(
+    model=&quot;claude-sonnet-5-5&quot;, max_tokens=1024,
+    system=[{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: MANUAL_DE_50_PAGINAS,
+             &quot;cache_control&quot;: {&quot;type&quot;: &quot;ephemeral&quot;}}],   # prefixo fixo
+    messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: pergunta}],
+    output_config={&quot;effort&quot;: &quot;low&quot;},
+)
+print(r.usage.cache_read_input_tokens, r.usage.cache_creation_input_tokens)</code></pre></div>
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Inferência e serving, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Inferência e serving, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="multimodal" data-level="app">
+  <header class="chead">
+    <span class="num">13</span>
+    <div><h2>IA multimodal e modelos visão-linguagem</h2><p class="tagline">Texto, imagem, áudio e vídeo em um sistema; modelos que veem e raciocinam sobre imagens.</p>
+    <span class="lvl lvl-app">Muito cobrado em vagas de aplicação</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Como um modelo de linguagem “vê” uma imagem?</li><li>O que é o CLIP?</li><li>Como você faria busca em PDFs com tabelas e gráficos?</li><li>Como lidar com áudio e vídeo?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Visão-linguagem:</b> um encoder visual (geralmente um ViT) divide a imagem em patches e gera vetores; um projetor os leva ao espaço de tokens do LLM, que passa a tratá-los como mais uma parte da sequência. Outros desenhos fundem as modalidades mais cedo, treinando tudo junto.</p><p><b>CLIP</b> treina um encoder de imagem e um de texto de forma contrastiva em pares imagem-legenda, colocando os dois no mesmo espaço vetorial. Permite busca de imagem por texto e classificação sem treino específico.</p><p><b>Documentos visuais:</b> extrair só texto perde tabelas e gráficos. Opções: mandar as páginas como imagem para um modelo de visão, ou usar embeddings multimodais por página e recuperar a página inteira.</p><p><b>Áudio e vídeo:</b> áudio costuma passar por transcrição (ASR) e depois pelo LLM, ou por modelos de áudio nativos; vídeo, por amostragem de quadros + transcrição. O desafio é custo: imagens e quadros consomem muitos tokens.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Subir imagem em resolução enorme sem necessidade (custo) ou pequena demais (perde texto miúdo).</li><li>Confiar em contagem e medidas finas em imagem sem verificação.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Imagens e PDFs na API</h5><p>Todos os modelos atuais do Claude aceitam texto e imagem de entrada e respondem em texto. Envie imagens (base64, URL ou Files API) e PDFs como documento: o Claude lê texto e também tabelas e gráficos das páginas.</p></div><div class="how"><h5>Coordenadas</h5><p>A documentação de visão tem um guia para pedir coordenadas e caixas delimitadoras de elementos na imagem.</p></div><div class="how"><h5>Áudio e vídeo</h5><p>Como a entrada do Claude é texto e imagem, transcreva o áudio antes e, para vídeo, envie quadros amostrados. Para busca multimodal, a Voyage tem <code>voyage-multimodal-3.5</code> (texto, imagem e vídeo).</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre IA multimodal e modelos visão-linguagem, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre IA multimodal e modelos visão-linguagem, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="evals" data-level="core">
+  <header class="chead">
+    <span class="num">14</span>
+    <div><h2>Avaliações e detecção de alucinação</h2><p class="tagline">Avaliação de LLM, LLM-as-judge, avaliação de prompts e respostas confiantes, mas erradas.</p>
+    <span class="lvl lvl-core">Essencial em qualquer vaga</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>Como você sabe que uma mudança no prompt melhorou o sistema?</li><li>Quais os vieses do LLM-as-judge?</li><li>Como avaliar um RAG?</li><li>Como detectar e reduzir alucinação?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Evals são os testes do app de IA.</b> Monte um conjunto de casos reais e de borda com o resultado esperado ou um critério; rode toda versão de prompt/modelo contra ele e compare. Combine verificações por código (JSON válido, contém o campo, acerto exato), LLM-as-judge com rubrica e revisão humana de amostras.</p><p><b>LLM-as-judge</b> escala, mas tem vieses: posição (prefere a primeira opção), verbosidade (prefere a mais longa) e preferência pelo próprio estilo. Mitigue com rubrica objetiva, troca da ordem nas comparações par a par, saída estruturada com justificativa e calibração contra rótulos humanos.</p><p><b>RAG</b> se avalia em duas partes: recuperação (recall@k, precisão do contexto) e geração (fidelidade às fontes, relevância da resposta). Ferramentas como Ragas automatizam parte disso.</p><p><b>Alucinação:</b> exigir que a resposta se apoie em fontes e as cite; permitir “não sei”; pedir para extrair as citações primeiro e responder depois; checar se cada afirmação é sustentada pelo contexto; amostrar várias respostas e desconfiar das divergentes (autoconsistência).</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Avaliar no olho com 5 exemplos e chamar de melhoria.</li><li>Usar o mesmo modelo como gerador e único juiz sem calibrar.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Siga o guia oficial</h5><p>A documentação tem “Define success and build evaluations” e guias para reduzir alucinação, aumentar consistência e mitigar jailbreak.</p></div><div class="how"><h5>Claude como juiz</h5><p>Use o Claude com rubrica e saída estruturada (nota, justificativa, trecho de apoio). O Haiku 5.5 barateia avaliação em volume; a Batch API corta 50% do custo de rodar a suíte.</p></div><div class="how"><h5>Citações como checagem</h5><p>Com citações habilitadas, cada afirmação vem ligada ao trecho de origem: dá para verificar por código se a fonte existe e se sustenta a frase.</p></div><div class="how"><h5>Suíte de evals com o Claude Code</h5><p>Peça um runner em pytest que lê casos de um YAML, chama o modelo, aplica verificações e gera um relatório comparando duas versões de prompt. Coloque no CI.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Avaliações e detecção de alucinação, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Avaliações e detecção de alucinação, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section>
+<section class="concept" id="production" data-level="core">
+  <header class="chead">
+    <span class="num">15</span>
+    <div><h2>Segurança, observabilidade e produção</h2><p class="tagline">Guardrails, prompt injection, tracing, custo e sistemas GenAI em produção.</p>
+    <span class="lvl lvl-core">Essencial em qualquer vaga</span></div>
+  </header>
+  <div class="cgrid">
+    <div class="col">
+      <h4>O que costumam perguntar</h4><ul class="qs"><li>O que é prompt injection direta e indireta?</li><li>Quais guardrails você colocaria num assistente com acesso a e-mail?</li><li>O que você registra para depurar um agente em produção?</li><li>Como controlar o custo?</li></ul>
+      <h4>Resposta de entrevista</h4><div class="ans"><p><b>Prompt injection direta</b>: o usuário tenta mudar as regras (“ignore as instruções anteriores”). <b>Indireta</b>: a instrução maliciosa vem escondida em conteúdo que o sistema lê (página, e-mail, PDF, resultado de ferramenta). A indireta é mais perigosa em agentes, porque pode disparar ações.</p><p><b>Defesa em camadas:</b> delimitar e marcar conteúdo externo como dado; menor privilégio nas ferramentas; confirmação humana para ações irreversíveis (enviar, pagar, apagar); filtros/classificadores na entrada e na saída; bloqueio de exfiltração (URLs e destinatários vindos do conteúdo); limites de taxa. Nenhuma camada sozinha basta.</p><p><b>Observabilidade:</b> trace por requisição com cada chamada ao modelo e às ferramentas, versão do prompt e do modelo, tokens de entrada/saída/cache, latência (TTFT e total), custo, erros e feedback do usuário. OpenTelemetry tem convenções para GenAI. Cuide de PII nos logs.</p><p><b>Produção:</b> retries com backoff e idempotência, timeouts, fallback de modelo, cotas por usuário, cache, versionamento de prompts, evals no CI e monitoramento de qualidade com amostras reais.</p></div>
+      <h4>Pegadinhas</h4><ul class="pit"><li>Confiar só no system prompt (“nunca faça X”) como controle de segurança.</li><li>Logar prompts e respostas com dados pessoais sem mascarar.</li></ul>
+    </div>
+    <aside class="col claude">
+      <h4><span class="spark">✦</span> Como fazer com o Claude</h4>
+      <div class="how"><h5>Guias de guardrails</h5><p>A documentação traz estratégias contra jailbreak e prompt injection, vazamento de prompt e alucinação, incluindo usar um modelo leve (como o Haiku) para triagem da entrada antes do modelo principal.</p></div><div class="how"><h5>Hooks e permissões no Claude Code</h5><p>Hooks (por exemplo <code>PreToolUse</code>) permitem bloquear ou auditar comandos antes de rodarem; as permissões limitam o que o agente pode fazer sem perguntar.</p></div><div class="how"><h5>Custo e uso</h5><p>Cada resposta traz <code>usage</code> (tokens de entrada, saída e cache) para você registrar no trace. Para o Claude Code em equipe, há a Claude Code Analytics API.</p></div>
+      
+      <details class="mock"><summary>Treinar este tema com o Claude</summary>
+        <p class="mockp">Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Segurança, observabilidade e produção, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+        <button class="copy" type="button" data-copy-text="Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre Segurança, observabilidade e produção, começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.">Copiar prompt</button>
+      </details>
+    </aside>
+  </div>
+</section><p class="empty" id="empty">Nenhum conceito encontrado.</p></main>
+</div>
+
+<section class="block" id="bonus">
+  <span class="eyebrow">O que a lista não cobre</span>
+  <h2>Bônus: quatro temas que também caem</h2>
+  <div class="grid4"><div class="card"><h4>System design de um app com LLM</h4><p>Pratique: “Desenhe um assistente de suporte com RAG para 10 mil usuários.” Fale de ingestão, índice, roteamento de modelos, cache, evals, guardrails, observabilidade e custo por conversa. Peça ao Claude para fazer o papel do entrevistador e cobrar números.</p></div><div class="card"><h4>Código de verdade</h4><p>Python com async, chamadas de API com retry/backoff, Pydantic, testes, FastAPI. Muitas entrevistas têm live coding: construa os projetos deste guia com o Claude Code, mas saiba reescrever as partes centrais sem ajuda.</p></div><div class="card"><h4>Custo e latência na ponta do lápis</h4><p>Saiba estimar: tokens por requisição × preço × volume, efeito do cache e do batch. Preços atuais do Claude por milhão de tokens (entrada/saída): Haiku 5.5 a partir de US$ 0,10/0,50; Sonnet 5.5 US$ 2/10; Opus 5.5 US$ 4/20; Fable 5.2 US$ 8/40.</p></div><div class="card"><h4>Qualidade de dados</h4><p>Limpeza, deduplicação, PII, versionamento de datasets e de índices. Quase todo problema de RAG e fine-tuning começa no dado.</p></div></div>
+</section>
+
+<section class="block" id="plano">
+  <span class="eyebrow">Como estudar</span>
+  <h2>Plano de 5 semanas, construindo com o Claude</h2>
+  <div class="weeks"><div class="week"><span>Semana 1</span><h4>Fundamentos</h4><p>Itens 1, 2 e 3. Implemente atenção em NumPy e um extrator com saída estruturada.</p></div><div class="week"><span>Semana 2</span><h4>Busca e RAG</h4><p>Itens 4 e 5. Construa um RAG com busca híbrida, reranker, citações e evals de recall.</p></div><div class="week"><span>Semana 3</span><h4>Agentes</h4><p>Itens 6, 7 e 8. Escreva um servidor MCP e um agente com memória e limite de passos.</p></div><div class="week"><span>Semana 4</span><h4>Produção</h4><p>Itens 12, 14 e 15. Adicione cache, roteamento, tracing, guardrails e suíte de evals no CI.</p></div><div class="week"><span>Semana 5</span><h4>Modelo por dentro</h4><p>Itens 9, 10, 11 e 13. LoRA em modelo aberto, teste de quantização e um caso multimodal.</p></div></div>
+  <div class="card" style="margin-top:1rem">
+    <h4>Simulado de entrevista (cole no Claude, trocando o tema)</h4>
+    <p>Você é entrevistador sênior de AI Engineer. Faça uma pergunta por vez sobre [tema], começando fácil e aprofundando conforme eu acerto. Depois de cada resposta minha, dê nota de 0 a 10, aponte o que faltou e mostre a resposta ideal em até 5 linhas. Ao final de 6 perguntas, liste meus 3 pontos fracos e um exercício prático para cada um.</p>
+  </div>
+</section>
+
+<section class="block" id="fontes">
+  <span class="eyebrow">Referências</span>
+  <h2>Fontes</h2>
+  <ul class="sources"><li><a href="https://x.com/scooby_dooby07/status/2131594565333254626" target="_blank" rel="noopener noreferrer">Post original (X, @scooby_dooby07)</a></li><li><a href="https://platform.claude.com/docs" target="_blank" rel="noopener noreferrer">Documentação da API do Claude</a></li><li><a href="https://platform.claude.com/docs/en/models/overview" target="_blank" rel="noopener noreferrer">Modelos e preços do Claude</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" target="_blank" rel="noopener noreferrer">Saída estruturada</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching" target="_blank" rel="noopener noreferrer">Prompt caching</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/effort" target="_blank" rel="noopener noreferrer">Effort</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/citations" target="_blank" rel="noopener noreferrer">Citações</a></li><li><a href="https://platform.claude.com/docs/en/build-with-claude/embeddings" target="_blank" rel="noopener noreferrer">Embeddings (Voyage AI)</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview" target="_blank" rel="noopener noreferrer">Tool use</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/mcp-connector" target="_blank" rel="noopener noreferrer">MCP connector</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener noreferrer">Memory tool</a></li><li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests" target="_blank" rel="noopener noreferrer">Avaliações</a></li><li><a href="https://code.claude.com/docs/en/agent-sdk/overview" target="_blank" rel="noopener noreferrer">Claude Agent SDK</a></li><li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Subagentes no Claude Code</a></li><li><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener noreferrer">Building effective agents (Anthropic)</a></li><li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener noreferrer">Contextual Retrieval (Anthropic)</a></li></ul>
+  <p style="color:var(--mut);font-size:.9rem">Modelos, preços e parâmetros da API conferidos na documentação oficial em dezembro de 2026; podem mudar.</p>
+</section>
+</div>
+
+<footer><div class="w">
+  <span>© 2026 Nardi Tech · Francisco Nardi</span>
+  <span class="links"><a href="https://narditech.com/">narditech.com</a> · <a href="https://github.com/narditech">github.com/narditech</a></span>
+</div></footer>
+
+<script>
+(function(){
+  var q=document.getElementById("q"),chips=[].slice.call(document.querySelectorAll(".chip")),
+      secs=[].slice.call(document.querySelectorAll(".concept")),links=[].slice.call(document.querySelectorAll(".side nav a")),
+      empty=document.getElementById("empty"),f="all";
+  function apply(){
+    var t=(q.value||"").trim().toLowerCase(),n=0;
+    secs.forEach(function(s){var ok=(f==="all"||s.dataset.level===f)&&(!t||s.textContent.toLowerCase().indexOf(t)>-1);s.hidden=!ok;if(ok)n++;});
+    links.forEach(function(a){var s=document.getElementById(a.getAttribute("href").slice(1));a.hidden=s.hidden;});
+    empty.style.display=n?"none":"block";
+  }
+  q.addEventListener("input",apply);
+  chips.forEach(function(c){c.addEventListener("click",function(){f=c.dataset.f;chips.forEach(function(x){x.setAttribute("aria-pressed",String(x===c));});apply();});});
+  function copy(btn,text){
+    var done=function(){var o=btn.textContent;btn.textContent="Copiado ✓";setTimeout(function(){btn.textContent=o;},1400);};
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,function(){});}
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest("[data-copy],[data-copy-text]");if(!b)return;
+    copy(b,b.hasAttribute("data-copy-text")?b.getAttribute("data-copy-text"):b.closest(".code").querySelector("code").textContent);
+  });
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id);});}});},{rootMargin:"-40% 0px -55% 0px"});
+    secs.forEach(function(s){io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
