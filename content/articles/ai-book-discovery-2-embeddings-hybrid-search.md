@@ -13,6 +13,20 @@ repo: https://github.com/narditech/ai-book-discovery-mvp
 
 An embedding turns text into a vector of numbers positioned by meaning. Embed the catalog (synopsis, themes, tone, audience, comparables) and embed the reader's intent, and nearest neighbors in vector space are books about similar things in a similar register, even with zero shared words. In the [MVP](https://github.com/narditech/ai-book-discovery-mvp), embeddings are simulated with TF-IDF/cosine so it runs anywhere with minimal dependencies; in production that slot is a vector index. The interface is the same either way, which is the point of the exercise.
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#aha2)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#aha2)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="Hybrid search: reader intent through embeddings and BM25, merged with rights and stock filters"><defs><marker id="aha2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="110" width="150" height="80" rx="10"/><text class="t" x="85" y="142">Reader intent</text><text class="s" x="85" y="162">feeling, tone</text><text class="s" x="85" y="179">not keywords</text><rect class="box" x="220" y="40" width="170" height="80" rx="10"/><text class="t" x="305" y="72">Embeddings</text><text class="s" x="305" y="92">meaning</text><text class="s" x="305" y="109">nearest neighbors</text><rect class="box" x="220" y="190" width="170" height="80" rx="10"/><text class="t" x="305" y="222">BM25</text><text class="s" x="305" y="242">exact terms</text><text class="s" x="305" y="259">titles, names</text><rect class="box" x="460" y="110" width="140" height="80" rx="10"/><text class="t" x="530" y="142">Hybrid merge</text><text class="s" x="530" y="162">+ filters: rights</text><text class="s" x="530" y="179">stock, format</text><rect class="box" x="640" y="110" width="110" height="80" rx="10"/><text class="t" x="695" y="142">Shortlist</text><text class="s" x="695" y="162">grounded</text><text class="s" x="695" y="179">candidates</text><path class="arr" d="M160 135 V85 H215"/><path class="arr" d="M160 165 V225 H215"/><path class="arr" d="M390 85 V135 H455"/><path class="arr" d="M390 225 V175 H455"/><path class="arr" d="M600 150 H635"/>
+</svg><figcaption>Hybrid search: embeddings for meaning, BM25 for exact terms, filters for reality.</figcaption></figure>
+
 ## Why hybrid, not pure semantic
 
 Pure vector search has failure modes a publisher cannot accept:

@@ -13,6 +13,20 @@ The last part of this series is about `infra/terraform` in [trade-recon](https:/
 
 `terraform validate` checks that the configuration is syntactically correct and internally consistent. It does not check that the resulting system can pull an image, reach its database or serve a request. So this article does two things: it walks through the decisions in the code that I would defend in a review, and it lists, plainly, what is still missing before an `apply` would produce a working service.
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#aht5)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#aht5)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="trade-recon AWS infrastructure: one ECR image running as API and consumer on ECS Fargate, RDS PostgreSQL and MSK Serverless"><defs><marker id="aht5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="110" width="140" height="80" rx="10"/><text class="t" x="80" y="142">ECR</text><text class="s" x="80" y="162">one immutable</text><text class="s" x="80" y="179">scanned image</text><rect class="box" x="210" y="40" width="190" height="70" rx="10"/><text class="t" x="305" y="72">ECS Fargate</text><text class="s" x="305" y="92">API service</text><rect class="box" x="210" y="190" width="190" height="70" rx="10"/><text class="t" x="305" y="222">ECS Fargate</text><text class="s" x="305" y="242">Kafka consumer</text><rect class="box" x="470" y="40" width="130" height="70" rx="10"/><text class="t" x="535" y="72">RDS</text><text class="s" x="535" y="92">PostgreSQL</text><text class="s" x="535" y="109">no password in state</text><rect class="box" x="470" y="190" width="130" height="70" rx="10"/><text class="t" x="535" y="222">MSK Serverless</text><text class="s" x="535" y="242">Kafka, IAM</text><text class="s" x="535" y="259">least privilege</text><path class="arr" d="M150 135 V80 H205"/><path class="arr" d="M150 165 V220 H205"/><path class="arr" d="M400 75 H465"/><path class="arr" d="M400 225 H465"/><text class="s" x="380" y="285">Terraform describes it; validate proves syntax, not a working service</text>
+</svg><figcaption>One image, two Fargate services, managed Kafka and PostgreSQL.</figcaption></figure>
+
 ## One image, two services
 
 The API and the consumer are the same Python package started with different commands. Terraform models that directly:

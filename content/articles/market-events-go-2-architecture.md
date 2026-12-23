@@ -11,21 +11,19 @@ repo: https://github.com/narditech/market-events-go
 
 [Part 1](/articles/market-events-go-1-duplicates-and-positions/) covered the rules: an event id as idempotency key, average-cost positions and rounding to the storage scale. This part follows one event through the whole [market-events-go](https://github.com/narditech/market-events-go) pipeline.
 
-```mermaid
-flowchart TB
-  Producer["Producer<br/>fictional events"]
-  Kafka["Kafka KRaft<br/>topic market.events"]
-  Consumer["Consumer<br/>validate, dedup, positions"]
-  Postgres["PostgreSQL<br/>audit trail and outbox"]
-  S3["S3 archive<br/>JSONL batches"]
-  Lambda["Summary Lambda"]
-
-  Producer --> Kafka --> Consumer
-  Consumer --> Postgres
-  Consumer --> S3
-  S3 -->|"ObjectCreated archives/*.jsonl"| Lambda
-  Lambda -->|"summaries/daily/YYYY-MM-DD.json"| S3
-```
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#ahm2)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ahm2)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="market-events-go pipeline: producer, Kafka, consumer, PostgreSQL, S3 archive and summary Lambda"><defs><marker id="ahm2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="110" width="130" height="80" rx="10"/><text class="t" x="75" y="142">Producer</text><text class="s" x="75" y="162">fictional events</text><rect class="box" x="190" y="110" width="140" height="80" rx="10"/><text class="t" x="260" y="142">Kafka KRaft</text><text class="s" x="260" y="162">topic</text><text class="s" x="260" y="179">market.events</text><rect class="box" x="380" y="110" width="160" height="80" rx="10"/><text class="t" x="460" y="142">Consumer</text><text class="s" x="460" y="162">validate, dedup</text><text class="s" x="460" y="179">positions</text><rect class="box" x="590" y="20" width="160" height="70" rx="10"/><text class="t" x="670" y="52">PostgreSQL</text><text class="s" x="670" y="72">audit trail</text><text class="s" x="670" y="89">and outbox</text><rect class="box" x="590" y="120" width="160" height="70" rx="10"/><text class="t" x="670" y="152">S3 archive</text><text class="s" x="670" y="172">JSONL batches</text><rect class="box" x="590" y="220" width="160" height="60" rx="10"/><text class="t" x="670" y="252">Summary Lambda</text><text class="s" x="670" y="272">daily summaries</text><path class="arr" d="M140 150 H185"/><path class="arr" d="M330 150 H375"/><path class="arr" d="M540 135 V60 H585"/><path class="arr" d="M540 160 V150 H585"/><path class="arr" d="M670 190 V215"/><text class="lbl" x="700" y="208">ObjectCreated</text><path class="dash" d="M620 250 H585 V175"/><text class="s" x="500" y="268">summaries/daily/YYYY-MM-DD.json</text>
+</svg><figcaption>One event through the market-events-go pipeline: Kafka in, one transaction, archive and summary out.</figcaption></figure>
 
 (from the README)
 

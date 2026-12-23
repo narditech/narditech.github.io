@@ -12,6 +12,20 @@ repo: https://github.com/narditech/crypto-conversion-lab
 
 Forward Deployed Engineering is, at its core, embedding with a client and shipping the thing their business actually needs, inside their constraints. Lately that thing increasingly has an AI agent in the loop: the client wants an assistant that can check balances, request a conversion quote, and execute it. The demo is easy. The hard part is everything that happens when the agent is creative, confused, retried by a timeout, or talked into doing something it should not.
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#ahc1)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ahc1)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="Crypto conversion desk: untrusted AI agent, server-side guardrails, Decimal quotes and idempotent execution"><defs><marker id="ahc1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="110" width="150" height="80" rx="10"/><text class="t" x="85" y="142">AI agent</text><text class="s" x="85" y="162">untrusted caller</text><text class="s" x="85" y="179">may retry, err</text><rect class="box" x="220" y="110" width="170" height="80" rx="10"/><text class="t" x="305" y="142">Conversion API</text><text class="s" x="305" y="162">guardrails</text><text class="s" x="305" y="179">server-side rules</text><rect class="box" x="450" y="40" width="150" height="80" rx="10"/><text class="t" x="525" y="72">Quote</text><text class="s" x="525" y="92">Decimal, pending</text><text class="s" x="525" y="109">order, expiry</text><rect class="box" x="450" y="190" width="150" height="80" rx="10"/><text class="t" x="525" y="222">Execution</text><text class="s" x="525" y="242">idempotent</text><text class="s" x="525" y="259">ownership checks</text><rect class="box" x="640" y="110" width="110" height="80" rx="10"/><text class="t" x="695" y="142">Ledger</text><text class="s" x="695" y="162">balances</text><text class="s" x="695" y="179">exactly once</text><path class="arr" d="M160 150 H215"/><path class="arr" d="M390 135 V85 H445"/><path class="arr" d="M390 165 V225 H445"/><path class="arr" d="M600 85 V135 H635"/><path class="arr" d="M600 225 V175 H635"/>
+</svg><figcaption>The agent is an untrusted caller: every business rule lives server-side.</figcaption></figure>
+
 So I built `crypto-conversion-lab`, a small conversion-desk API, to study that problem in isolation. It converts between BTC, ETH, USDT, USD, and BRL at synthetic seeded prices — BTC at 97,000 USD, ETH at 3,400, BRL at 0.19, and so on. There is no real money, no market feed, and nothing here is investment advice. The prices are deliberately boring so the interesting part can be the guardrails.
 
 The design stance is written at the top of `app.py`, and everything else follows from it:

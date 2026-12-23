@@ -1,5 +1,5 @@
 ---
-title: "payments-grpc-lab, part 3: rEST at the edge, gRPC in the core"
+title: "payments-grpc-lab, part 3: REST at the edge, gRPC in the core"
 slug: payments-grpc-lab-3-rest-edge-grpc-core
 date: 2026-12-23
 summary: "Browsers want HTTP/JSON; ledgers want contracts. Choosing the protocol per boundary instead of per fashion."

@@ -13,6 +13,20 @@ repo: https://github.com/narditech/trade-recon
 
 ## The shape
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#aht2)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#aht2)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="trade-recon architecture: Kafka and HTTP adapters around a pure matching core with storage behind a Protocol"><defs><marker id="aht2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="30" width="170" height="80" rx="10"/><text class="t" x="95" y="62">Kafka topics</text><text class="s" x="95" y="82">trades.internal</text><text class="s" x="95" y="99">trades.external</text><rect class="box" x="10" y="190" width="170" height="80" rx="10"/><text class="t" x="95" y="222">HTTP API</text><text class="s" x="95" y="242">POST /recon/{date}</text><text class="s" x="95" y="259">GET breaks</text><rect class="box" x="250" y="110" width="150" height="80" rx="10"/><text class="t" x="325" y="142">Adapters</text><text class="s" x="325" y="162">consumer + FastAPI</text><text class="s" x="325" y="179">translate only</text><rect class="box" x="460" y="110" width="150" height="80" rx="10"/><text class="t" x="535" y="142">Pure core</text><text class="s" x="535" y="162">matching rules</text><text class="s" x="535" y="179">exact decimals</text><rect class="box" x="640" y="110" width="110" height="80" rx="10"/><text class="t" x="695" y="142">Store</text><text class="s" x="695" y="162">Protocol</text><text class="s" x="695" y="179">PostgreSQL</text><path class="arr" d="M180 80 V135 H245"/><path class="arr" d="M180 225 V175 H245"/><path class="arr" d="M400 150 H455"/><path class="arr" d="M610 150 H635"/><text class="s" x="380" y="245">The core knows nothing about FastAPI or Kafka</text>
+</svg><figcaption>Hexagonal shape: adapters translate, the pure core decides, storage hides behind a Protocol.</figcaption></figure>
+
 ```
  trades.internal ─┐                      ┌─► POST /recon/{date} ─► summary
                   ├─► consumer ─► store ─┤

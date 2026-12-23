@@ -13,6 +13,20 @@ Every accepted event in [market-events-go](https://github.com/narditech/market-e
 
 ## The dual-write problem
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#ahm3)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ahm3)}
+</style><svg viewBox="0 0 760 300" role="img" aria-label="Transactional outbox: consumer commits event, position and outbox row together, relay publishes to S3"><defs><marker id="ahm3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="10" y="110" width="140" height="80" rx="10"/><text class="t" x="80" y="142">Consumer</text><text class="s" x="80" y="162">accepts event</text><rect class="box" x="210" y="95" width="190" height="110" rx="10"/><text class="t" x="305" y="127">PostgreSQL tx</text><text class="s" x="305" y="147">event + position</text><text class="s" x="305" y="164">+ outbox row</text><rect class="box" x="460" y="110" width="120" height="80" rx="10"/><text class="t" x="520" y="142">Relay</text><text class="s" x="520" y="162">publishes</text><text class="s" x="520" y="179">pending rows</text><rect class="box" x="630" y="110" width="120" height="80" rx="10"/><text class="t" x="690" y="142">S3 archive</text><text class="s" x="690" y="162">JSONL batches</text><path class="arr" d="M150 150 H205"/><path class="arr" d="M400 150 H455"/><path class="arr" d="M580 150 H625"/><text class="s" x="380" y="245">No dual write: the database commits first, the relay delivers at least once</text>
+</svg><figcaption>The transactional outbox: one commit in PostgreSQL, then a relay that cannot lose the event.</figcaption></figure>
+
 The obvious implementation is to commit the database transaction and then upload to S3, inside the message handler:
 
 1. Commit the event and the new position in PostgreSQL.
