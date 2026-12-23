@@ -12,6 +12,30 @@ repo: https://github.com/narditech/payments-grpc-lab
 
 A ledger is not a table of balances. It is the authoritative record of who has what and how it got that way — and the oldest idea in accounting still governs how it should work: double entry. Every transfer is two balanced movements, a debit and a credit of the same amount, summing to zero. Money is never created or destroyed inside the system; it only moves.
 
+<figure class="dgm"><style>
+.dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.dgm svg{width:100%;height:auto;display:block}
+.dgm figcaption{margin-top:.6rem;font-size:.85rem;color:var(--mut);text-align:center}
+.dgm .box{fill:var(--paper2);stroke:var(--line);stroke-width:1.2}
+.dgm .accent{fill:none;stroke:var(--copper);stroke-width:1.6}
+.dgm .t{fill:var(--ink);font:600 15px system-ui,sans-serif;text-anchor:middle}
+.dgm .s{fill:var(--mut);font:12px system-ui,sans-serif;text-anchor:middle}
+.dgm .lbl{fill:var(--copper);font:600 12px system-ui,sans-serif;text-anchor:middle}
+.dgm .arr{stroke:var(--copper);stroke-width:1.8;fill:none;marker-end:url(#ah)}
+.dgm .dash{stroke:var(--faint);stroke-width:1.4;fill:none;stroke-dasharray:5 4;marker-end:url(#ah)}
+</style><svg viewBox="0 0 760 340" role="img" aria-label="Double-entry transfer as one atomic DynamoDB transaction with three conditional writes"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--copper)"/></marker></defs>
+<rect class="box" x="30" y="60" width="170" height="90" rx="10"/><text class="t" x="115" y="95">Account A</text><text class="s" x="115" y="118">−200.00 debit</text><text class="s" x="115" y="136">if balance ≥ amount</text>
+<rect class="box" x="560" y="60" width="170" height="90" rx="10"/><text class="t" x="645" y="95">Account B</text><text class="s" x="645" y="118">+200.00 credit</text><text class="s" x="645" y="136">if account exists</text>
+<path class="arr" d="M200 105 H555"/><text class="lbl" x="380" y="92">200.00 moves — never created, never destroyed</text>
+<rect class="accent" x="180" y="195" width="400" height="105" rx="12"/>
+<text class="t" x="380" y="225">One DynamoDB transaction</text>
+<text class="s" x="380" y="250">TransactWriteItems · all three writes, or none</text>
+<text class="s" x="380" y="272">1 put transfer record (attribute_not_exists)</text>
+<text class="s" x="380" y="290">2 debit A · 3 credit B — same currency</text>
+<path class="dash" d="M115 150 V240 H175"/><path class="dash" d="M645 150 V240 H585"/>
+</svg><figcaption>Double entry, literally: debit, credit and transfer record in a single conditional transaction — summing to zero.</figcaption></figure>
+
+
 [payments-grpc-lab](https://github.com/narditech/payments-grpc-lab) implements that idea literally. The gRPC `ledger` service is the source of truth for balances, and each transfer is **one** DynamoDB transaction, `TransactWriteItems`, containing three conditional writes:
 
 1. **Put the transfer record**, conditional on `attribute_not_exists(transfer_id)`. This is the idempotency anchor: the same transfer can never be recorded twice.
