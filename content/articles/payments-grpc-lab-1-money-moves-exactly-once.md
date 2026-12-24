@@ -58,7 +58,7 @@ In the lab, the key travels from the HTTP header `Idempotency-Key` all the way i
 
 ## The scenarios that matter
 
-The test suite is organized around failure, not success: the same request retried, the same key with a different body, two identical requests racing, insufficient funds, a wiped Redis cache, a ledger that is briefly unavailable, a ledger slower than the deadline. Thirteen end-to-end tests walk through HTTP, a real in-process gRPC server, DynamoDB and Redis, asserting in each case that money moved once — or not at all.
+The test suite is organized around failure, not success: the same request retried, the same key with a different body, two identical requests racing, insufficient funds, a wiped Redis cache, a ledger that is briefly unavailable, a ledger slower than the deadline. End-to-end tests walk through HTTP, a real in-process gRPC server, DynamoDB and Redis, asserting in each case that money moved once — or not at all.
 
 That is the real lesson of the project. A payments API is not defined by how it handles a correct request on a healthy network. It is defined by what it guarantees when everything around it misbehaves. Design for the timeout first; the happy path takes care of itself.
 

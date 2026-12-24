@@ -48,11 +48,11 @@ One honest limitation: the deadline is per attempt, so the worst case is roughly
 
 ## Status codes decide what is retryable
 
-gRPC has its own status vocabulary, and the ledger maps domain errors onto it precisely: `NOT_FOUND` for unknown accounts, `FAILED_PRECONDITION` for insufficient funds, `ALREADY_EXISTS` for key reuse with a different payload, `INVALID_ARGUMENT` for validation, `UNAVAILABLE` for transient failure.
+gRPC has its own status vocabulary, and the ledger maps domain errors onto it precisely: `NOT_FOUND` for unknown accounts, `FAILED_PRECONDITION` for insufficient funds, `ALREADY_EXISTS` for key reuse with a different payload, `INVALID_ARGUMENT` for validation, `UNAVAILABLE` for transient failure, including a transfer that DynamoDB cancels because another one touched the same account at the same instant.
 
 That vocabulary lets the client make a principled retry decision. Only `UNAVAILABLE` and `DEADLINE_EXCEEDED` are retried — the transient ones. A business error like insufficient funds will not fix itself in 200 milliseconds, so retrying it is pure waste; instead it is final, cached at the edge, and replayed to future retries. Transient errors do the opposite: the edge answers `503` and releases the idempotency key so the client can try again cleanly.
 
-The edge then translates gRPC statuses back to HTTP — `NOT_FOUND` to 404, `FAILED_PRECONDITION` to 422, `ALREADY_EXISTS` to 409, `INVALID_ARGUMENT` to 400, the rest to 503 — so each boundary speaks its own language while the semantics survive the translation.
+The edge then translates gRPC statuses back to HTTP — `NOT_FOUND` to 404, `FAILED_PRECONDITION` to 422, `ALREADY_EXISTS` to 422 when a payment reuses a key and to 409 when an account already exists, `INVALID_ARGUMENT` to 400, the rest to 503 — so each boundary speaks its own language while the semantics survive the translation.
 
 ## Backoff with jitter, because fleets are real
 

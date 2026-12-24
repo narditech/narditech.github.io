@@ -20,7 +20,7 @@ A reference implementation earns trust the same way an engineer does: by naming 
 
 **Streaming.** All three RPCs are unary. A server-streaming `WatchTransfers` feed is designed in the contract comments but not implemented. I know where each of the four RPC types fits; I have not built streaming in this project, and the README says so.
 
-**Smaller honesties.** The transfer status is a string, `"COMMITTED" | "DUPLICATE"`, where an enum would be more idiomatic. The deadline is per attempt rather than an end-to-end budget. Retries are hand-rolled in the client instead of declared in a service config. And the whole thing has never carried production traffic — 13 end-to-end tests and chaos knobs are evidence of behavior, not of scale.
+**Smaller honesties.** The transfer status is a string, `"COMMITTED" | "DUPLICATE"`, where an enum would be more idiomatic. The deadline is per attempt rather than an end-to-end budget. Retries are hand-rolled in the client instead of declared in a service config. And the whole thing has never carried production traffic — end-to-end tests and chaos knobs are evidence of behavior, not of scale.
 
 ## The road to production
 
