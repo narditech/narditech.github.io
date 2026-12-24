@@ -122,8 +122,9 @@ That choice matters because the database stores positions as `NUMERIC(30, 8)`. I
 - `position_ledger`: the position after each fill or update.
 - `positions`: the current projection per book and instrument, used to compute the next ledger row.
 - `archive_outbox` and `archive_deliveries`: the path to S3, covered in part 3.
+- `archive_claims`: short leases that reserve outbox rows for one flusher, also in part 3.
 
-All tables except `positions` are append-only by convention in the code; the lab does not add database triggers to enforce it.
+All tables except `positions` and `archive_claims` are append-only by convention in the code; the lab does not add database triggers to enforce it.
 
 ## Takeaways
 

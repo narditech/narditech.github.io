@@ -134,7 +134,7 @@ The HTTP server exposes `/metrics` (Prometheus) and `/healthz`, with read, write
 
 ## Step 5: from outbox to S3 to Lambda
 
-Every `BATCH_INTERVAL` (5 seconds by default) the flusher reads up to `BATCH_SIZE` pending rows (50 by default), oldest first, groups them by UTC day and uploads one newline-delimited JSON object per day:
+Every `BATCH_INTERVAL` (5 seconds by default) the flusher claims up to `BATCH_SIZE` pending rows (50 by default), oldest first, with a 30-second lease in the `archive_claims` table. It then groups them by UTC day and uploads one newline-delimited JSON object per day:
 
 ```go
 key := fmt.Sprintf("archives/%04d/%02d/%02d/outbox-%d-%d.jsonl",
@@ -151,7 +151,7 @@ if err := f.Store.MarkDelivered(ctx, ids, key); err != nil {
 
 The object key encodes the date and the outbox id range, which makes objects easy to find and to trace back to rows.
 
-An S3 notification on `archives/*.jsonl` invokes `cmd/summary-lambda`. The handler reads the object, writes a summary part per archive object and UTC day under `summaries/parts/YYYY-MM-DD/`, and rebuilds `summaries/daily/YYYY-MM-DD.json` from all parts of that day. Summaries are written under a different prefix and with a `.json` suffix, so they never trigger the Lambda again.
+An S3 notification on `archives/*.jsonl` invokes `cmd/summary-lambda`. The handler reads the object, writes a summary part per archive object and UTC day under `summaries/parts/YYYY-MM-DD/`, and rebuilds `summaries/daily/YYYY-MM-DD.json` from all parts of that day, counting each event id once. Summaries are written under a different prefix and with a `.json` suffix, so they never trigger the Lambda again.
 
 ## Operational basics
 

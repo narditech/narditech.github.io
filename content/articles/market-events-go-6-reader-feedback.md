@@ -108,6 +108,8 @@ WHERE d.outbox_id IS NULL
 
 So two flushers could read and upload the same batch. A comment added on `Store.Pending`, and a new line in the README limits, explain the choice: the lab runs one flusher in the consumer process, `MarkDelivered` is idempotent (`ON CONFLICT (outbox_id) DO NOTHING`), and a retry of the same batch rewrites the same object key. `FOR UPDATE SKIP LOCKED` would only help if the transaction stayed open across the S3 upload, holding a database lock while waiting on the network, or if the schema gained a claim column.
 
+**Update:** [pull request #3](https://github.com/narditech/market-events-go/pull/3) later added the claim, as a separate `archive_claims` table with a 30-second lease, and made the daily summary count each event id once. [Part 3](/articles/market-events-go-3-transactional-outbox/) describes how it works.
+
 ## 3. A coverage gate in CI
 
 CI now has a coverage gate step, `make cover-check`, after `go test -race`:
@@ -132,7 +134,7 @@ Measured statement coverage on the pull request is 72.7%, as printed by the CI l
 |---|---|
 | Redelivery after a crash between the database commit and the offset commit (Tom Swift on X, Dmitry Chehovsky on LinkedIn) | `TestConsumerCrashBeforeOffsetCommit`, an integration test with real PostgreSQL and Kafka |
 | Delivery record fails after a successful S3 upload (Gagan deep on LinkedIn) | `TestFlushMarkDeliveredErrorLeavesRowsPendingAndRetries`, a unit test of the retry |
-| Several flushers at once (Gagan deep on LinkedIn) | Documented as a known limit on `Store.Pending` and in the README; not implemented |
+| Several flushers at once (Gagan deep on LinkedIn) | Documented as a known limit on `Store.Pending` and in the README; implemented later, in PR #3 |
 | Coverage gate in CI (Hafid Chetouani on X) | `make cover-check` in CI, 70% floor, 72.7% measured |
 
 The pull request changes 6 files (+285, -3), and its CI run passed, including the new coverage gate.

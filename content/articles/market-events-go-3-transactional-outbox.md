@@ -120,6 +120,8 @@ ORDER BY o.id
 LIMIT $1
 ```
 
+**Update:** since [pull request #3](https://github.com/narditech/market-events-go/pull/3), the relay also claims the rows it reads, so the query in the repository is longer than this one. "Several relays" below explains the claim.
+
 If the upload fails, the function returns before `MarkDelivered`, the rows remain pending and the next tick tries again. `MarkDelivered` uses `ON CONFLICT (outbox_id) DO NOTHING`, so recording the same delivery twice is harmless. A unit test pins the most important property:
 
 ```go
@@ -149,11 +151,11 @@ I think a design is only explained once its costs are, so here they are.
 
 **Latency.** The archive is eventually consistent. With the default `BATCH_INTERVAL` of 5 seconds, an accepted event reaches S3 within roughly one interval, or later if S3 is unavailable or more than `BATCH_SIZE` rows are waiting.
 
-**At-least-once into S3.** The order is upload, then mark. If the process dies after the upload and before the delivery record, those rows are still pending and will be uploaded again. When the retried batch contains exactly the same rows, the object key is the same (it is built from the first and last outbox ids) and S3 simply overwrites the object. When more rows have arrived in the meantime, the retried batch is larger, the key changes, and the same events now exist in two objects. The summary Lambda does not deduplicate across objects, so in that case a daily summary would count those events twice. Anything that consumes the archive should deduplicate by `event.id`, which every line carries.
+**At-least-once into S3.** The order is upload, then mark. If the process dies after the upload and before the delivery record, those rows are still pending and will be uploaded again. When the retried batch contains exactly the same rows, the object key is the same (it is built from the first and last outbox ids) and S3 simply overwrites the object. When more rows have arrived in the meantime, the retried batch is larger, the key changes, and the same events now exist in two objects. The first version of the summary Lambda counted those events twice. Since [pull request #3](https://github.com/narditech/market-events-go/pull/3), the daily summary counts each event id once. Anything else that consumes the archive should also deduplicate by `event.id`, which every line carries.
 
-**More moving parts.** Two extra tables, a relay to run and monitor (there are counters for archive batches, archived events and archive errors), and outbox rows that grow forever in this lab. A production version would need retention for delivered rows.
+**More moving parts.** Three extra tables, a relay to run and monitor (there are counters for archive batches, archived events and archive errors), and outbox rows that grow forever in this lab. A production version would need retention for delivered rows.
 
-**One relay.** `Pending` does not lock rows. With several consumer replicas, two flushers could pick the same rows. `SELECT ... FOR UPDATE SKIP LOCKED` inside a transaction, or a single dedicated relay, would fix that.
+**Several relays.** The first version of `Pending` did not lock rows, so with several consumer replicas two flushers could pick the same ones. Pull request #3 added a claim. `SELECT ... FOR UPDATE SKIP LOCKED` picks the rows, a second statement writes a 30-second lease for them in `archive_claims`, and the transaction commits before the upload, so no database lock waits on the network. The second statement checks deliveries and live leases again, because the first one can read a snapshot taken just before another flusher committed. A failed upload releases the claim. The cost is that a crashed flusher holds its rows until the lease expires, and an upload slower than the lease can be repeated by another flusher.
 
 ## Alternatives, and why the outbox fits here
 
