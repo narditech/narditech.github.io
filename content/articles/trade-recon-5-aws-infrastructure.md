@@ -149,7 +149,7 @@ Because the decisions above (immutable artifacts, least-privilege IAM, no secret
 
 ## Series recap
 
-1. The business problem: seven outcomes, one per trade, exact decimals.
+1. The business problem: eight outcomes, one per trade, exact decimals.
 2. Architecture: a pure domain with thin FastAPI and Kafka adapters.
 3. Matching: two passes, a greedy choice and its documented cost.
 4. Testing: tests as the specification, an enforced coverage floor and a tamper-evident audit log.

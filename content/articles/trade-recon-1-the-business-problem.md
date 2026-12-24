@@ -46,13 +46,14 @@ class Trade(BaseModel):
 
 The question is never just "do these two records match?". It is "in which way do they not match?", because each kind of difference is handled by a different person with a different fix.
 
-## Seven outcomes, one per trade
+## Eight outcomes, one per trade
 
 The engine classifies every input trade into exactly one result:
 
 | Status | Meaning |
 |---|---|
 | `MATCHED` | quantity equal, price within tolerance (default 0.5 bp), same settlement date |
+| `TERMS_BREAK` | same reference, but instrument, side, counterparty, trade date or currency differ |
 | `PRICE_BREAK` | price differs beyond tolerance, difference reported in basis points |
 | `QUANTITY_BREAK` | quantities differ |
 | `SETTLEMENT_DATE_BREAK` | economics agree, settlement dates do not |
@@ -78,9 +79,13 @@ def test_every_trade_accounted_for(make_trade):
 
 ## The order of the checks is a design choice
 
-Once two trades are paired, `compare()` checks quantity first, then price, then settlement date, and returns the first break it finds:
+Once two trades are paired, `compare()` checks the terms of the trade first, then quantity, then price, then settlement date, and returns the first break it finds:
 
 ```python
+mismatches = _term_mismatches(internal, external)
+if mismatches:
+    return ReconResult(status=BreakType.TERMS_BREAK, details=mismatches, **base)
+
 qty_diff = abs(internal.quantity - external.quantity)
 if qty_diff > tol.quantity_abs:
     return ReconResult(status=BreakType.QUANTITY_BREAK, ...)
@@ -146,7 +151,7 @@ There is also a Kafka consumer that validates messages and sends invalid ones to
 
 ```bash
 pip install -e ".[dev]"
-pytest                      # 30 tests, fails below 90% coverage
+pytest                      # fails below 90% coverage
 uvicorn recon.api:app --reload
 ```
 

@@ -9,7 +9,7 @@ repo: https://github.com/narditech/trade-recon
 ---
 # Tests as the specification, and what 100% coverage does not tell you
 
-Running `pytest` on [trade-recon](https://github.com/narditech/trade-recon) prints a reassuring line:
+When I wrote this article, running `pytest` on [trade-recon](https://github.com/narditech/trade-recon) printed a reassuring line:
 
 ```
 TOTAL                     249      0   100%
@@ -74,7 +74,7 @@ A few tests protect properties that must hold for any input, not just a specific
 
 ## Testing the audit trail by attacking it
 
-The audit log (`src/recon/audit.py`) is append-only and hash-chained. Each entry stores the SHA-256 of the previous hash plus a canonical JSON body:
+The audit log (`src/recon/audit.py`) is append-only and hash-chained. Each entry stores the SHA-256 of the previous hash plus the canonical JSON of its sequence number, timestamp, event and payload:
 
 ```python
 def _canonical(payload: dict[str, Any]) -> str:
@@ -109,7 +109,7 @@ def test_deleting_an_entry_is_detected():
 
 Editing entry 1 is caught at entry 1. Deleting entry 2 is caught at entry 3, because entry 3's `prev_hash` no longer points at its predecessor.
 
-One limit is worth stating plainly. This is tamper-evident, not tamper-proof. Anyone who can rewrite the entire log can recompute every hash from genesis and produce a valid chain. The usual remedy is to anchor the latest hash somewhere the writer cannot change: a separate system, a write-once bucket or a signed daily statement. The repository does not do that yet. The PostgreSQL schema adds a trigger that rejects `UPDATE` and `DELETE` on `audit_log`, but database administrators can still disable triggers, and the Python service does not use that table yet.
+One limit is worth stating plainly. This is tamper-evident, not tamper-proof. Anyone who can rewrite the entire log can recompute every hash from genesis and produce a valid chain. Dropping the newest entries is also invisible, because a shorter chain is still valid. The usual remedy for both is to anchor the latest hash somewhere the writer cannot change: a separate system, a write-once bucket or a signed daily statement. The repository does not do that yet. The PostgreSQL schema adds a trigger that rejects `UPDATE` and `DELETE` on `audit_log`, but database administrators can still disable triggers, and the Python service does not use that table yet.
 
 ## What the 100% excludes
 
