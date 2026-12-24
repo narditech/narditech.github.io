@@ -9,7 +9,7 @@ repo: https://github.com/narditech/trade-recon
 ---
 # A core that does not know about FastAPI or Kafka
 
-[Part 1](/articles/trade-recon-1-the-business-problem/) described what trade-recon has to catch: seven outcomes, one per trade, with exact decimal arithmetic. This part is about how the code is arranged so that those rules stay easy to read, test and change.
+[Part 1](/articles/trade-recon-1-the-business-problem/) described what trade-recon has to catch: eight outcomes, one per trade, with exact decimal arithmetic. This part is about how the code is arranged so that those rules stay easy to read, test and change.
 
 ## The shape
 
@@ -54,7 +54,7 @@ Nothing in the domain imports FastAPI, aiokafka or a database driver. The matchi
 
 Three practical reasons.
 
-**Speed of tests.** The full suite of 30 tests runs in well under a second on a laptop because almost none of it touches a network or a disk. When the feedback loop is that short, people actually run the tests before pushing.
+**Speed of tests.** The full suite runs in well under a second on a laptop because almost none of it touches a network or a disk. When the feedback loop is that short, people actually run the tests before pushing.
 
 **Readability of the rules.** Someone from an operations team can read `compare()` and see the order of checks and the tolerance logic without reading a single line about HTTP status codes or Kafka offsets.
 

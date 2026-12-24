@@ -40,7 +40,7 @@ for ref in sorted(set(internal) & set(external)):
     results.append(compare(internal.pop(ref), external.pop(ref), tol))
 ```
 
-When both sides share a reference, they are paired unconditionally and handed to `compare()`, which decides between `MATCHED` and a specific break. Note the `pop`: once paired, a trade leaves the pool, which is what guarantees that no trade is counted twice.
+When both sides share a reference, they are paired unconditionally and handed to `compare()`, which decides between `MATCHED` and a specific break. A shared reference only says that both sides claim the same trade, so `compare()` first checks that instrument, side, counterparty, trade date and currency agree, and reports `TERMS_BREAK` when they do not. Note the `pop`: once paired, a trade leaves the pool, which is what guarantees that no trade is counted twice.
 
 ## Pass 2: pairing on economics
 
