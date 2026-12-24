@@ -44,7 +44,7 @@ Validation order matters too. The payload is validated before anything is writte
 
 Execution happens inside `transaction.atomic()`: lock both accounts with `select_for_update()` (always in a consistent order, by account slug, so Alice→Bob and Bob→Alice queue instead of deadlocking each other), re-check the key inside the lock, check the balance, debit, credit, insert the payment and the outbox event. Commit, and all of it exists. Roll back, and none of it does. There is no state where money moved but the key wasn't recorded — which is precisely the state that makes retries dangerous.
 
-Amounts are `Decimal` end to end, stored in `DecimalField(14, 2)`, and travel as strings in JSON. A JSON number amount is rejected with `400`: `12.34` has no exact float representation, and importing that error into a ledger is unrecoverable. Floats never touch money, in the API or anywhere else.
+Amounts are `Decimal` end to end, stored in `DecimalField(14, 2)`, and travel as strings in JSON. A JSON number with decimals is rejected with `400`: `12.34` has no exact float representation, and importing that error into a ledger is unrecoverable. (A whole number such as `12` is accepted, because an integer is exact.) Floats never touch money, in the API or anywhere else.
 
 ## Concurrent duplicates: let the database decide
 

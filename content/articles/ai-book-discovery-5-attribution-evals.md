@@ -22,6 +22,8 @@ The other half is evaluation. Build a golden set of real reader questions ("a li
 - Whether internal search returns the same quality as the external answer.
 - Conversion by source, so AI discovery is compared fairly with other channels.
 
+The MVP covers the last item, conversion by source. The golden set is the design, not code that ships with it yet.
+
 Evals turn GEO from a vibe into a metric with a trend line. They also catch regressions when metadata, models, or ranking rules change, the same role tests play in ordinary software, applied to a probabilistic surface.
 
 ## Feedback without profiling

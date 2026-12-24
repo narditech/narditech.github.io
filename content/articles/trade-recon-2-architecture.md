@@ -154,7 +154,7 @@ async for msg in consumer:
 
 Two decisions are visible here.
 
-**At-least-once delivery.** Auto-commit is off, and the offset is committed only after the message has been handled (ingested, or written to the dead-letter topic). If the process dies between handling and committing, the message is delivered again. That is the safe failure mode for a reconciliation: a redelivered trade shows up as `DUPLICATE`, which is visible, while a lost trade would be invisible.
+**At-least-once delivery.** Auto-commit is off, and the offset is committed only after the message has been handled (ingested, or written to the dead-letter topic). If the process dies between handling and committing, the message is delivered again. That is the safe failure mode for a reconciliation: a redelivered trade shows up as `DUPLICATE`, which is visible, while a lost trade would be invisible. This needs a durable store, though. With the in-memory repository, a restart also clears the trades already ingested, so the full guarantee arrives with the Postgres adapter.
 
 **Dead-letter instead of crash.** A malformed message is not retried forever. It is published to `trades.dlq` with the original bytes and the Pydantic error, and the consumer moves on. One bad record never blocks the partition, and someone can inspect and replay it.
 

@@ -24,7 +24,7 @@ A reference implementation earns trust the same way an engineer does: by naming 
 
 ## The road to production
 
-The roadmap in the repository reads like the checklist I would actually follow: metrics interceptor; `WatchTransfers` streaming; a transactional outbox publishing transfer events to SQS or Kinesis, so downstream systems learn about payments reliably instead of polling; per-account rate limiting in Redis; a Django plus `select_for_update` variant on Aurora MySQL to compare relational and key-value ledger designs honestly; and a real AWS deployment, with the outbox worker as a Lambda on DynamoDB Streams.
+The roadmap in the repository reads like the checklist I would actually follow: metrics interceptor; `WatchTransfers` streaming; a transactional outbox publishing transfer events to SQS or Kinesis, so downstream systems learn about payments reliably instead of polling; per-account rate limiting in Redis; and a real AWS deployment, with the outbox worker as a Lambda on DynamoDB Streams. One item has already left the list: the relational side of the comparison, Django plus `select_for_update`, now exists as [pix-django-lab](/articles/pix-django-lab-2-idempotency-in-django/).
 
 Each item removes one "lab" asterisk. None of them changes the core guarantee, because the core — idempotency anchored in the same atomic write that moves the money — is already the production idea.
 

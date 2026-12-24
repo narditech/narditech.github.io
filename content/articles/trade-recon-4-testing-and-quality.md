@@ -154,7 +154,7 @@ jobs:
   docker:
     needs: test
     steps:
-      - run: docker build -t trade-recon:${% raw %}{{{% endraw %} github.sha }} .
+      - run: docker build -t trade-recon:${{ github.sha }} .
 ```
 
 (abbreviated)
