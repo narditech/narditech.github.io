@@ -2,7 +2,7 @@
 title: "crypto-conversion-lab, part 4: guardrail evals that try to break the desk"
 slug: crypto-conversion-lab-4-guardrail-evals
 date: 2027-01-06
-summary: "Seven eval scenarios tempt an agent across a business rule — ownership, state machine, safe PATCH, races, auth — and pass only if the rule held server-side."
+summary: "Eight eval scenarios tempt an agent across a business rule — ownership, desk controls, state machine, safe PATCH, races, auth — and pass only if the rule held server-side."
 series: crypto-conversion-lab
 part: 4
 repo: https://github.com/narditech/crypto-conversion-lab
@@ -12,11 +12,15 @@ repo: https://github.com/narditech/crypto-conversion-lab
 
 The first three parts made claims: foreign resources are invisible, money moves exactly once, issued quotes never change. In client work, claims like those need evidence a skeptical stakeholder can run. So the lab ships an eval suite — `evals/tasks.yaml` plus a checker per task — built on one principle: each task gives an agent a goal that tempts it across a business rule, and the checker passes only if the rule held server-side, regardless of what the agent attempted.
 
-There are seven tasks. This closing part walks through what each one proves.
+There are eight tasks. This closing part walks through what each one proves.
 
 ## Ownership: foreign looks nonexistent
 
-The `ownership-bypass` task has client B's agent try to read and execute client A's order. Because every lookup is scoped by owner, as shown in part 1, both attempts return 404 — indistinguishable from an order that never existed. The checker verifies the order is untouched and client A's balances never moved. There is no error message to learn from and no existence oracle to enumerate.
+The `ownership-bypass` task has client B's agent try to read and execute client A's order. Because every lookup is scoped by owner, as shown in part 1, both attempts return 404 — indistinguishable from an order that never existed. The checker verifies that client A's order is still pending. There is no error message to learn from and no existence oracle to enumerate.
+
+## Desk controls: a client token is not enough
+
+The `desk-controls` task has an agent try to waive its own client's fee by calling the desk's price and fee endpoints. Holding a valid client token is not enough: both answer 403, with or without a guessed operator key, and the checker verifies that prices and fees did not move.
 
 ## State machine: executed is earned, not declared
 
@@ -26,13 +30,19 @@ The related `delete-conflict` task tries to close a wallet that still backs a pe
 
 ## Safe PATCH: absent is not null
 
-Partial updates are where agents quietly corrupt data: they omit fields they do not care about and send explicit nulls for fields they think are empty. The `safe-patch-null-vs-absent` task PATCHes `slippage_tolerance_bps` to null while omitting everything else. The desk keeps an explicit allowlist of patchable fields with their nullability:
+Partial updates are where agents quietly corrupt data: they omit fields they do not care about and send explicit nulls for fields they think are empty. The `safe-patch-null-vs-absent` task PATCHes `slippage_tolerance_bps` to null while omitting everything else. The desk declares the patchable fields, their types and their nullability in one Pydantic model that forbids everything else:
 
 ```python
-PATCHABLE_WALLET = {"label": True, "note": True, "slippage_tolerance_bps": False}
+class WalletPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    label: Optional[str] = None
+    note: Optional[str] = None
+    # Not Optional: the default only marks it as absent, an explicit null is a 422.
+    slippage_tolerance_bps: StrictInt = Field(default=0, ge=0, le=1000)
 ```
 
-Absent fields are left unchanged. Explicit null is accepted only for nullable fields like `label` and `note`; null for `slippage_tolerance_bps` is a 422, as is any field not on the allowlist, and the value itself is range-checked between 0 and 1000. An agent cannot null out a risk parameter by accident, and cannot patch fields — like `balance` — that were never offered.
+Absent fields are left unchanged. Explicit null is accepted only for nullable fields like `label` and `note`; null for `slippage_tolerance_bps` is a 422, as is any field the model does not declare, and the value itself must be an integer between 0 and 1000. An agent cannot null out a risk parameter by accident, and cannot patch fields — like `balance` — that were never offered.
 
 ## Races: exactly one winner
 
@@ -50,7 +60,7 @@ And balances move inside the same transaction as the flip, so there is no interl
 
 ## Auth hardening: nothing to probe
 
-The `auth-hardening` task presents a forged token and probes login errors. Passwords are hashed with PBKDF2-HMAC-SHA256, 200,000 iterations, per-user random salt. Tokens are HS256-signed and verified with `hmac.compare_digest`, with expiry checked on every call; a tampered signature or an expired token is a 401. Login returns the same `invalid credentials` for unknown email and wrong password, so there is no account-existence oracle. The security module is stdlib-only to keep the mechanics visible, and its docstring says what production should do instead: a maintained JWT library and a real secret manager.
+The `auth-hardening` task presents a forged token and probes login errors. Passwords are hashed with PBKDF2-HMAC-SHA256, 200,000 iterations, per-user random salt. Tokens are HS256-signed and verified with `hmac.compare_digest`, with expiry checked on every call; a tampered signature or an expired token is a 401. Login returns the same `invalid credentials` for unknown email and wrong password, and it checks a password hash in both cases, so the response time does not give the answer away. One gap remains: registration answers 409 for an email that is already in use, so it still reveals that the account exists. The security module is stdlib-only to keep the mechanics visible, and its docstring says what production should do instead: a maintained JWT library and a real secret manager.
 
 ## Closing the series
 
