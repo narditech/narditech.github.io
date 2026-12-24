@@ -25,11 +25,11 @@ def quantize(amount: Decimal, asset: str) -> Decimal:
 
 Rounding is always `ROUND_DOWN`, never banker's rounding or half-up. When a conversion produces more precision than the destination asset supports, the remainder is truncated, not rounded up. That is a deliberate, conservative choice: the desk would rather keep a fraction of a satoshi of dust than mint value out of rounding. It also makes results deterministic and easy to reason about in a client conversation — the client always receives at most the exact computed amount, never a hair more.
 
-The input side is quantized too. If an agent requests an amount below the source asset's precision, quantization yields zero and the quote is rejected with 422 `amount below asset precision`, instead of creating a meaningless order.
+The input side is quantized too. If an agent requests an amount below the source asset's precision, quantization yields zero and the quote is rejected with 422 `amount below asset precision`, instead of creating a meaningless order. The output side has the same guard: a quote that would round down to zero is refused with 422, because executing it would take the client's asset for nothing.
 
 ## A quote is a pending order
 
-There is no separate quote object that later "becomes" an order. `POST /quotes` creates an order row in `pending` status with the rate, fee, input amount, and output amount already computed and stored, plus an expiry timestamp (60 seconds by default). The comment in the code says it plainly: a quote *is* a pending order — rate locked, expiry set.
+There is no separate quote object that later "becomes" an order. `POST /quotes` creates an order row in `pending` status with the rate, fee, input amount, and output amount already computed and stored, plus an expiry timestamp (60 seconds by default, 300 at most). The comment in the code says it plainly: a quote *is* a pending order — rate locked, expiry set.
 
 ```python
 gross = amount_in * rate

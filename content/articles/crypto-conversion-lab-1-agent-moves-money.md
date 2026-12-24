@@ -41,7 +41,7 @@ That sentence is the whole architecture. We do not prompt the agent to behave an
 
 ## What the desk exposes
 
-The service is a single FastAPI application backed by SQLite. A client registers, logs in, creates wallets per asset, and deposits synthetic funds through a demo faucet. To convert, the client (or their agent) requests a quote between two of their wallets, then executes or cancels the resulting order. Desk operators get two adjustment endpoints for shifting prices and fees globally, and anyone can read the current synthetic prices.
+The service is a single FastAPI application backed by SQLite. A client registers, logs in, creates wallets per asset, and deposits synthetic funds through a demo faucet. To convert, the client (or their agent) requests a quote between two of their wallets, then executes or cancels the resulting order. Desk operators, who hold a separate key, get two adjustment endpoints for shifting prices and fees globally, and anyone can read the current synthetic prices.
 
 That surface is small on purpose. Each endpoint is a place where an agent can go wrong, so each one has to answer the same question: what is the worst plausible call, and what does the server do about it?
 
@@ -74,6 +74,6 @@ That framing also changes what "done" means. It is not enough that the happy pat
 
 ## What is in the series
 
-Part 2 covers the money itself: why amounts are `Decimal` end to end, why a quote is really a pending order with a locked rate and an expiry, and how idempotency keys make retries safe. Part 3 covers lazy global price and fee offsets — adjusting the whole book in O(1) without rewriting issued quotes. Part 4 closes with the guardrail eval suite: seven scenarios that tempt an agent across a business rule and pass only if the rule held server-side.
+Part 2 covers the money itself: why amounts are `Decimal` end to end, why a quote is really a pending order with a locked rate and an expiry, and how idempotency keys make retries safe. Part 3 covers lazy global price and fee offsets — adjusting the whole book in O(1) without rewriting issued quotes. Part 4 closes with the guardrail eval suite: eight scenarios that tempt an agent across a business rule and pass only if the rule held server-side.
 
 Next: part 2, Decimal quotes and idempotency.

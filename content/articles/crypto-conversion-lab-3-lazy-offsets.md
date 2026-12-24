@@ -23,12 +23,14 @@ The whole mechanism is the `OffsetBook` class in `offsets.py`. Base prices are t
 ```python
 def apply_global_adjustment(self, delta_bps: int) -> int:
     """Shift every materialized price by ``delta_bps``. O(1)."""
+    if self._offset_bps + delta_bps <= -BPS:
+        raise ValueError("price offset must stay above -10000 bps")
     self._offset_bps += delta_bps
     self.adjustments += 1
     return self._offset_bps
 ```
 
-That is the entire write path: one integer addition, regardless of how many quotes exist. The `adjustments` counter exists so the behavior is observable — one adjustment is one increment, never per-quote work. A parallel fee offset works the same way, with the effective fee floored at zero so a promotional adjustment can waive the fee but never make it negative:
+That is the entire write path: one range check and one integer addition, regardless of how many quotes exist. The `adjustments` counter exists so the behavior is observable — one adjustment is one increment, never per-quote work. A parallel fee offset works the same way, with the effective fee floored at zero so a promotional adjustment can waive the fee but never make it negative:
 
 ```python
 @property
@@ -36,7 +38,7 @@ def effective_fee_bps(self) -> int:
     return max(0, self._fee_bps + self._fee_offset_bps)
 ```
 
-Desk operators reach these through `POST /desk/price-adjustment` and `POST /desk/fee-adjustment`, each taking a `delta_bps`. Adjustments compose: +50 bps followed by -20 bps leaves the book at +30, because offsets are cumulative rather than absolute settings.
+Desk operators reach these through `POST /desk/price-adjustment` and `POST /desk/fee-adjustment`, each taking a `delta_bps`. Both need the operator key in the `X-Desk-Key` header. A client token gets a 403, and the endpoints stay closed while no key is configured. Adjustments compose: +50 bps followed by -20 bps leaves the book at +30, because offsets are cumulative rather than absolute settings.
 
 ## Materialization happens at quote time
 
@@ -70,4 +72,4 @@ The book is in-memory, guarded by a threading lock in the app process. That is f
 
 That is the pattern worth carrying into client work. When a global change is conceptually one decision, represent it as one value and apply it at read time, instead of fanning it out into stored rows you then have to defend as history.
 
-Next: part 4, the guardrail eval suite — seven scenarios that try to break these rules and pass only if the server holds.
+Next: part 4, the guardrail eval suite — eight scenarios that try to break these rules and pass only if the server holds.
