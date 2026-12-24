@@ -47,7 +47,7 @@ Locally, the lab runs PostgreSQL. In the Azure shape, it runs Azure SQL — SQL 
 
 The design contains the risk by keeping the correctness core portable: unique constraints, `atomic()` transactions, `select_for_update()`, `DecimalField` — Django's ORM generates the right locking syntax per backend, and the outbox claim only adds `skip_locked` where the backend supports it. What I avoided matters as much: no PostgreSQL-only features in the money path — no partial indexes with exotic predicates, no `LISTEN/NOTIFY` cleverness — however tempting.
 
-And the limit, stated plainly: the 25 tests run locally (SQLite fallback, PostgreSQL under Docker), not against SQL Server in CI, and the production database swap — `mssql-django` plus the ODBC driver, wiring the provisioned connection-string secret into settings — is the documented production step, not a done one. A guarantee verified on a different engine than production is weaker evidence, and the README says exactly that.
+And the limit, stated plainly: the tests run locally (SQLite fallback, PostgreSQL under Docker), not against SQL Server in CI, and the production database swap — `mssql-django` plus the ODBC driver, wiring the provisioned connection-string secret into settings — is the documented production step, not a done one. A guarantee verified on a different engine than production is weaker evidence, and the README says exactly that.
 
 ## Why bother, for a lab?
 

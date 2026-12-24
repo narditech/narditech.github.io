@@ -54,7 +54,7 @@ In the lab, Alice's browser generates a UUID when she starts composing a payment
 
 ## What this series covers
 
-The next articles take the mechanism apart: idempotency in Django, the transactional outbox, the Azure shape in Bicep, and a front-end that makes replays visible. It closes with honest limits — a simulation, with no connection to the real Pix scheme, no PSP, no DICT lookup. The lab's 25 tests are organized around the failure cases, including eight concurrent duplicates of the same intention asserting exactly one commit.
+The next articles take the mechanism apart: idempotency in Django, the transactional outbox, the Azure shape in Bicep, and a front-end that makes replays visible. It closes with honest limits — a simulation, with no connection to the real Pix scheme, no PSP, no DICT lookup. The lab's tests are organized around the failure cases, including eight concurrent duplicates of the same intention asserting exactly one commit.
 
 A payments API is defined by what it guarantees when the response disappears. Design for the timeout first.
 
