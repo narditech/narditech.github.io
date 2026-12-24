@@ -25,12 +25,12 @@ tests := []struct {
 }{
 	{
 		name:    "flip long to short",
-		steps:   []step{% raw %}{{{% endraw %}Buy, "10", "100"}, {Sell, "14", "110"}},
+		steps:   []step{{Buy, "10", "100"}, {Sell, "14", "110"}},
 		wantQty: "-4", wantAvg: "110", wantPnL: "100",
 	},
 	{
 		name:    "pnl uses the rounded average",
-		steps:   []step{% raw %}{{{% endraw %}Buy, "1", "1"}, {Buy, "2", "2"}, {Sell, "1", "2"}},
+		steps:   []step{{Buy, "1", "1"}, {Buy, "2", "2"}, {Sell, "1", "2"}},
 		wantQty: "2", wantAvg: "1.66666667", wantPnL: "0.33333333",
 	},
 	...
@@ -122,6 +122,8 @@ The same test then runs the outbox flusher with an in-memory uploader and checks
 `-race` turns on Go's race detector, which matters in a binary that runs three goroutines. `-count=1` disables the test cache, so CI never reports a stale pass. The golangci-lint configuration enables `errcheck`, `staticcheck`, `errorlint`, `revive` and others; the few `#nosec` annotations in the simulator carry a one-line justification.
 
 ## What is not there yet
+
+**Update:** two of the gaps below were closed after readers commented on this article. CI now has a coverage gate, and an integration test covers the window between the database commit and the offset commit. [Part 6](/articles/market-events-go-6-reader-feedback/) shows both.
 
 - **A coverage gate.** Coverage is only produced for the optional SonarCloud step. A `go test -coverprofile` plus a threshold check would be easy to add.
 - **Crash tests.** The behaviour "process dies after the database commit, before the offset commit" is guaranteed by the ordering in the loop and by the unique key, and the duplicate path is tested by publishing the same id twice. There is no test that actually kills the process at that point.

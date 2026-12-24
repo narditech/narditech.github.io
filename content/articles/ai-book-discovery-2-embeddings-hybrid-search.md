@@ -35,7 +35,7 @@ Pure vector search has failure modes a publisher cannot accept:
 - Hard constraints are not preferences: language, territory rights, format, and stock must filter, not merely influence a score. Recommending a book the reader cannot legally buy in their territory is worse than recommending nothing.
 - Business signals deserve a vote: a title trending this week, an edition about to go out of print, a format readers keep asking for.
 
-So retrieval is hybrid: semantic similarity for meaning, BM25 for precision, structured filters for rights/format/stock, then reranking that blends relevance with trend and demand signals. Each stage is inspectable. When a recommendation is wrong, you can ask which stage produced it, which is more than you can say for a single opaque model call.
+So retrieval is hybrid: semantic similarity for meaning, BM25 for precision, structured filters for rights/format/stock, then reranking that blends relevance with trend and demand signals. Each stage is inspectable. When a recommendation is wrong, you can ask which stage produced it, which is more than you can say for a single opaque model call. The MVP implements part of this: TF-IDF similarity, filters for territory, format and stock, and reranking on trend and demand. BM25 and the language filter belong to the production design and are not in the code.
 
 ## Metadata is a strategic asset
 

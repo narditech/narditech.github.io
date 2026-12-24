@@ -15,11 +15,11 @@ For a publisher, the interesting server is a catalog tool. Instead of hoping an 
 
 ```text
 search_books(theme="grief", tone=["light", "funny"])
-check_stock(book_id=..., region=...)
-reserve_copy(book_id=..., idempotency_key=...)
+check_stock(book_id=...)
+reserve_copy(book_id=..., key=...)
 ```
 
-Those are the three MCP-style tools in the [MVP](https://github.com/narditech/ai-book-discovery-mvp). Behind `search_books` sits the hybrid retrieval from part 2 and the grounding from part 3. The assistant receives real records with IDs, current price, formats, and stock, and can cite only what the tool returned. MCP does not eliminate hallucination by magic; it anchors the model to validated facts, and invented titles fail validation because they have no catalog ID.
+Those are the three MCP-style tools in the [MVP](https://github.com/narditech/ai-book-discovery-mvp). They are plain Python functions with the shape of MCP tools; the MVP does not run an actual MCP server. Behind `search_books` sits the retrieval from part 2 and the grounding from part 3. The assistant receives the catalog ID, title, score, the reasons behind the ranking and an attribution link. `check_stock` returns stock by region, and price and formats come from the GraphQL query. In production, the assistant should cite only what those calls returned. MCP does not eliminate hallucination by magic; it anchors the model to validated facts, and invented titles fail validation because they have no catalog ID.
 
 ## Minimum intent crosses the boundary
 

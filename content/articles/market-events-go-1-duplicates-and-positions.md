@@ -104,7 +104,7 @@ Average price and the PnL added by each change are rounded to 8 decimal places, 
 ```go
 {
 	name:    "later trade uses the rounded average",
-	steps:   []step{% raw %}{{{% endraw %}Buy, "1", "1"}, {Buy, "2", "2"}, {Buy, "3", "3"}},
+	steps:   []step{{Buy, "1", "1"}, {Buy, "2", "2"}, {Buy, "3", "3"}},
 	wantQty: "6", wantAvg: "2.33333334", wantPnL: "0",
 },
 ```

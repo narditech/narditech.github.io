@@ -56,7 +56,7 @@ Amounts are stored as integer minor units in DynamoDB, exactly as they travel in
 
 ## Why this shape
 
-It would have been simpler to keep balances in a relational database and lean on SQL transactions — and the roadmap even includes a Django plus `select_for_update` variant on Aurora MySQL for comparison. But the DynamoDB version proves the point in a harsher environment: even in a key-value store, conditional transactional writes are enough to enforce double-entry invariants, provided the transfer record, the debit and the credit are one atomic unit.
+It would have been simpler to keep balances in a relational database and lean on SQL transactions — my [pix-django-lab](/articles/pix-django-lab-2-idempotency-in-django/) does exactly that, with Django and `select_for_update` on PostgreSQL. But the DynamoDB version proves the point in a harsher environment: even in a key-value store, conditional transactional writes are enough to enforce double-entry invariants, provided the transfer record, the debit and the credit are one atomic unit.
 
 That is the core of the whole lab, really. Everything else — the Redis edge, the gRPC contract, the deadlines — exists to protect this one transaction and to make it safe to ask for it more than once.
 
