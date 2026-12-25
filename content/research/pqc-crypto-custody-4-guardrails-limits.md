@@ -10,7 +10,7 @@ repo: https://github.com/narditech/pqc-crypto-custody-lab
 
 ## Claims need tests that try to break them
 
-Part 3 described a fail-closed verifier. [pqc-crypto-custody-lab](https://github.com/narditech/pqc-crypto-custody-lab) ships the evidence in `internal/custody/guardrails_test.go`. Each test constructs a transaction that a migrating wallet must reject, then checks that balances and nonces did not move. A failed check returns an error and leaves the ledger unchanged.
+Part 3 described a fail-closed verifier. [pqc-crypto-custody-lab](https://github.com/narditech/pqc-crypto-custody-lab) ships the evidence in `internal/custody/guardrails_test.go`. Each test constructs a transaction that a migrating wallet must reject, and a shared helper compares both wallets before and after, so a rejection that moved a balance or a nonce would fail the test. A failed check returns an error and leaves the ledger unchanged.
 
 ## Downgrade attacks rejected
 
@@ -50,7 +50,7 @@ The lab is a reference implementation. Its gaps are part of the result.
 - Not connected to Bitcoin or Ethereum mainnet, testnet, or any custody vendor API. Transaction encoding is lab-specific.
 - No HSM, secure element, or hardware-wallet firmware.
 - No threshold / MPC PQC. Keys are ordinary process memory.
-- Not a BIP-360 or EIP-7932 implementation. Those drafts motivate the migration states; they are not reproduced here.
+- Not a BIP-360 or EIP-7932 implementation. BIP-360 does not add post-quantum signatures, and EIP-7932 drafts a registry of signature algorithms. The migration states are the lab's own design.
 - SLH-DSA in this lab is SHA2-128f, not the smaller SHA2-128s set.
 - The 1 MB block model ignores headers, witness discounts, and aggregation. It is a size ratio, not a fee market.
 - Timings are from one Linux/amd64 environment. They are not a production SLA.
