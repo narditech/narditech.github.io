@@ -27,7 +27,7 @@ class TradeRepository(Protocol):
     def get(self, source: Source, trade_ref: str) -> Trade | None: ...
     def by_trade_date(self, trade_date: date) -> list[Trade]: ...
     def duplicates_by_trade_date(self, trade_date: date) -> list[Trade]: ...
-    def already_consumed(self, topic: str, partition: int, offset: int) -> bool: ...
+    def already_consumed(self, at: KafkaOffset) -> bool: ...
 ```
 
 (`src/recon/store.py`)
@@ -54,8 +54,8 @@ The in-memory adapter now applies the same uniqueness rule as SQL: `(source, tra
 Restart-safe detection is two unique constraints, in both the PostgreSQL migration and the SQLite schema:
 
 ```sql
-UNIQUE (source, trade_ref)                 -- ingested trades
-UNIQUE (topic, partition, "offset")        -- Kafka consumer idempotency
+UNIQUE (source, trade_ref)                              -- ingested trades
+UNIQUE (topic, partition, "offset", payload_sha256)     -- Kafka consumer idempotency
 ```
 
 (`migrations/001_schema.sql` and `sql/sqlite_schema.sql`)
@@ -81,7 +81,9 @@ def is_unique_violation(exc: BaseException) -> bool:
 
 The original row stays in `trades`, so matching cannot double-count it. The extra copy is inserted into `trade_duplicates`. After a restart, `run()` still loads those duplicate rows and appends a `DUPLICATE` result for each one.
 
-The second constraint covers Kafka offsets. `handle_record` skips a `(topic, partition, offset)` that was already stored, so a redelivered Kafka record is ignored even if the process died after handling and before the offset commit. In pull request #5 the trade and its offset were two separate writes, and a crash exactly between them turned the redelivery into a `DUPLICATE`. [Pull request #6](https://github.com/narditech/trade-recon/pull/6) stores both in one transaction. It also serializes the database connection that the API's worker threads share: without that, simultaneous requests on SQLite could lose a trade the API had already answered `ACCEPTED`. The async consumer loop itself is still not covered by a broker integration test.
+The second constraint covers Kafka records. `handle_record` skips a record when the same bytes at the same `(topic, partition, offset)` were already stored, so a redelivered Kafka record is ignored even if the process died after handling and before the offset commit. In pull request #5 the trade and its offset were two separate writes, and a crash exactly between them turned the redelivery into a `DUPLICATE`. [Pull request #6](https://github.com/narditech/trade-recon/pull/6) stores both in one transaction. It also serializes the database connection that the API's worker threads share: without that, simultaneous requests on SQLite could lose a trade the API had already answered `ACCEPTED`. The async consumer loop itself is still not covered by a broker integration test.
+
+**Update, December 25, 2026:** when this article was published, the key was only `(topic, partition, "offset")`, and that was not enough. Offsets are unique inside one cluster. A new or recreated cluster starts again at 0, so against a database that remembered the old one, the first new trades would have been taken for redeliveries and skipped, with no error and nothing in the dead-letter topic. [Pull request #7](https://github.com/narditech/trade-recon/pull/7) adds a SHA-256 of the record to the key. Same position and same bytes is a redelivery; same position and other bytes is a new trade.
 
 ## When the redelivery is not a copy
 
