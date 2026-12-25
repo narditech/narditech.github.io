@@ -40,7 +40,9 @@ A reference implementation earns trust the same way an engineer does: by naming 
 
 **There is no customer-facing security.** No authentication worth the name — anyone can pay as Alice — no KYC, no transaction limits, no fraud screening, no device binding. The Bank screen happily shows everyone's balances. That is a feature for learning and would be an incident in production. The balance is also a mutable column, not a double-entry ledger: production appends balanced ledger entries and derives or caches balances from them, while the column here keeps the demo legible with transfers still atomic and locked.
 
-**Failure handling stops at the lab's boundary.** Idempotency keys never expire, so key retention is untested. The Service Bus queue dead-letters on expiration, but there is no dead-letter replay tooling, no alerting on outbox backlog, no on-call dashboard. Observability is the Log screen and the outbox `attempts`/`last_error` columns — charming, and insufficient. And as part 4 stated, the Bicep template is validated by compilation, not deployed; the tests run locally, not against SQL Server in CI.
+**Failure handling stops at the lab's boundary.** Idempotency keys never expire, so key retention is untested. The Service Bus queue dead-letters on expiration, but there is no dead-letter replay tooling, no alerting on outbox backlog, no on-call dashboard. Observability is the Log screen and the outbox `attempts`/`last_error` columns — charming, and insufficient. CI runs the tests on SQLite and PostgreSQL, not on SQL Server.
+
+**Update, December 25, 2026:** the first version of this article said that the Bicep template had only been compiled. Since then I have deployed it to a real Azure subscription, validated the lab end to end and deleted it the same day. I did not leave it online, because that cost makes no sense for a proof of concept. [Part 4](/articles/pix-django-lab-4-azure-shape-bicep/#one-day-on-azure) has the results. It was one run on one day: load, a Service Bus outage and several publisher replicas were not tested.
 
 ## Compensation and reconciliation: the grown-up topics
 
