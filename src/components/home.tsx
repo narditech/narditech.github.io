@@ -17,7 +17,7 @@ const engagements: { label?: I18nKey; labelText?: string; meta: I18nKey; t: I18n
 ];
 const labs: { href: string; label: string; t: I18nKey; d: I18nKey; go: I18nKey; stack: string[] }[] = [
   { href: "https://github.com/narditech/ledgerpilot", label: "github.com/narditech/ledgerpilot", t: "p7t", d: "p7d", go: "p_g", stack: ["Next.js", "TypeScript", "Claude API", "MCP", "LLM Evals", "Python", "PostgreSQL", "Stripe"] },
-  { href: "https://github.com/narditech/trade-recon", label: "github.com/narditech/trade-recon", t: "p1t", d: "p1d", go: "p_g", stack: ["Python", "FastAPI", "Apache Kafka", "In-memory", "Terraform (AWS)", "100% test coverage"] },
+  { href: "https://github.com/narditech/trade-recon", label: "github.com/narditech/trade-recon", t: "p1t", d: "p1d", go: "p_g", stack: ["Python", "FastAPI", "Apache Kafka", "PostgreSQL / SQLite", "Terraform (AWS)", "90% coverage gate"] },
   { href: "https://github.com/narditech/markets-trade-verify", label: "github.com/narditech/markets-trade-verify", t: "p3t", d: "p3d", go: "p_g", stack: ["C# / .NET 8", "EF Core", "SQL Server", "Azure Service Bus", "xUnit", "React + TS"] },
   { href: "https://github.com/narditech/market-events-go", label: "github.com/narditech/market-events-go", t: "p4t", d: "p4d", go: "p_g", stack: ["Go", "Apache Kafka", "PostgreSQL", "AWS S3 + Lambda", "Terraform", "Testcontainers"] },
   { href: "https://github.com/narditech/payments-grpc-lab", label: "github.com/narditech/payments-grpc-lab", t: "p2t", d: "p2d", go: "p_g", stack: ["Python", "gRPC", "FastAPI", "DynamoDB", "Redis", "Docker"] },

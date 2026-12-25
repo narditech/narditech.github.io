@@ -97,7 +97,7 @@ class ReconService:
 
 `typing.Protocol` gives structural typing: any class with matching methods satisfies the contract, with no inheritance required.
 
-To be clear about the current state: the repository contains a PostgreSQL schema (`migrations/001_schema.sql`) with `NUMERIC` columns for prices and quantities and an append-only `audit_log` table, but there is no Postgres implementation of these Protocols yet. Today the API and the consumer each hold their state in memory. Adding a `PostgresTradeRepository` and a `PostgresAuditStore` is the next step, and the Protocols are what make it an addition rather than a rewrite.
+When this article was written, there was no SQL implementation of these Protocols, and the API and the consumer each held their state in memory. The trade side now has one: `SqlTradeRepository` stores trades in SQLite or PostgreSQL when `DATABASE_URL` is set, and the matching engine did not change. The audit log is still in memory. The schema has an append-only `audit_log` table for it (`migrations/001_schema.sql`), but nothing writes to that table yet.
 
 ## The HTTP adapter
 
@@ -154,7 +154,7 @@ async for msg in consumer:
 
 Two decisions are visible here.
 
-**At-least-once delivery.** Auto-commit is off, and the offset is committed only after the message has been handled (ingested, or written to the dead-letter topic). If the process dies between handling and committing, the message is delivered again. That is the safe failure mode for a reconciliation: a redelivered trade shows up as `DUPLICATE`, which is visible, while a lost trade would be invisible. This needs a durable store, though. With the in-memory repository, a restart also clears the trades already ingested, so the full guarantee arrives with the Postgres adapter.
+**At-least-once delivery.** Auto-commit is off, and the offset is committed only after the message has been handled (ingested, or written to the dead-letter topic). If the process dies between handling and committing, the message is delivered again. That is the safe failure mode for a reconciliation: a redelivered trade shows up as `DUPLICATE`, which is visible, while a lost trade would be invisible. This needs a durable store, though. With the in-memory repository, a restart also clears the trades already ingested, so the full guarantee needs the SQL adapter from [part 6](/articles/trade-recon-6-restart-safe-duplicates/).
 
 **Dead-letter instead of crash.** A malformed message is not retried forever. It is published to `trades.dlq` with the original bytes and the Pydantic error, and the consumer moves on. One bad record never blocks the partition, and someone can inspect and replay it.
 

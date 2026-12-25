@@ -139,7 +139,7 @@ This is the part a reviewer would find, so here it is up front.
 
 **Reaching the API.** There is no load balancer, and the application security group has no ingress rule. The API would run, but nothing could call it. An Application Load Balancer in public subnets, a target group on port 8000 and an ingress rule from the load balancer are needed. The same security group is also attached to the MSK cluster without a rule that allows traffic between its members, which would need to be added.
 
-**Application wiring.** The task definition passes `KAFKA_BOOTSTRAP` and `DB_HOST`, but the Python code does not use a database yet (the Postgres adapter from part 2 is still to be written), and no `secrets` block injects the database credentials. The consumer also creates a plain `AIOKafkaConsumer`; MSK IAM authentication needs SASL over TLS with an IAM token provider, which is not configured.
+**Application wiring.** The task definition passes `KAFKA_BOOTSTRAP` and `DB_HOST`, but the Python code reads `DATABASE_URL`, which the task definition does not set, so both services would start with the in-memory store. No `secrets` block injects the database credentials either. The consumer also creates a plain `AIOKafkaConsumer`; MSK IAM authentication needs SASL over TLS with an IAM token provider, which is not configured.
 
 **State and delivery.** There is no remote backend, so state would live on the machine that runs `apply`. CI builds the image but does not push it to ECR, and nothing runs `plan` or `apply`. A real pipeline would push the SHA-tagged image, run `plan` on pull requests and `apply` on merge with an approval step.
 
