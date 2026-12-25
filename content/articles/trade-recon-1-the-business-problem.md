@@ -145,7 +145,7 @@ The engine is wrapped in a small application service (`src/recon/service.py`) th
 - `GET /recon/{date}/breaks` to list only the breaks
 - `GET /audit/verify` to check the audit chain
 
-There is also a Kafka consumer that validates messages and sends invalid ones to a dead-letter topic. In the current version the service keeps trades and audit entries in memory; the PostgreSQL schema is in the repository, but the Postgres repository adapter is not implemented yet. Part 2 goes into how the pieces fit and why the core has no framework dependencies.
+There is also a Kafka consumer that validates messages and sends invalid ones to a dead-letter topic. By default the service keeps trades in memory. Setting `DATABASE_URL` stores them in SQLite or PostgreSQL, as [part 6](/articles/trade-recon-6-restart-safe-duplicates/) explains. Audit entries are still kept in memory. Part 2 goes into how the pieces fit and why the core has no framework dependencies.
 
 ## Try it
 

@@ -117,6 +117,8 @@ Two blocks are marked `# pragma: no cover`: the async Kafka loop in `consumer.py
 
 So the honest summary is: 100% of the code that can run without infrastructure is executed by tests, and the infrastructure-facing loop is kept small enough to review by eye. Integration tests against a real broker (for example with Testcontainers) would be the next step.
 
+**Update:** the suite has grown since. It now covers the SQL adapter from [part 6](/articles/trade-recon-6-restart-safe-duplicates/), on SQLite and on PostgreSQL, and total coverage is a little under 99%, because a few defensive branches are not executed. The gate below did not move.
+
 ## The gate: 90%, enforced
 
 Coverage is not just reported, it is enforced through pytest options in `pyproject.toml`:
