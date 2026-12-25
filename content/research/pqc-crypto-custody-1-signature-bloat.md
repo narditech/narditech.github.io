@@ -51,12 +51,12 @@ These sizes were reproduced with `make bench` on Go 1.25.0, linux/amd64, `CGO_EN
 
 A hybrid spend is about 31× larger than the Ed25519 spend in this encoding (`5435 / 174`). An SLH-DSA-SHA2-128f spend is about 99× larger (`17198 / 174`). Simulated capacity falls from `5,747 tx/MB` to `183 tx/MB` hybrid and `58 tx/MB` for SLH-DSA-SHA2-128f.
 
-ML-DSA-65 is the practical hybrid partner because 3,309-byte signatures are large and still usable. SLH-DSA-SHA2-128f keeps a 32-byte public key and hash-based security, at 17,088-byte signatures. That trade-off is why part 2 treats ML-DSA-65 as the high-throughput custody workhorse and SLH-DSA as a candidate for cold-storage root keys.
+The two PQC schemes are not at the same security level: ML-DSA-65 is NIST category 3 and SLH-DSA-SHA2-128f is category 1. ML-DSA-65 is the practical hybrid partner because 3,309-byte signatures are large and still usable. SLH-DSA-SHA2-128f keeps a 32-byte public key and hash-based security, at 17,088-byte signatures. That trade-off is why part 2 treats ML-DSA-65 as the high-throughput custody workhorse and SLH-DSA as a candidate for cold-storage root keys.
 
 ## What bloat does not change
 
 Larger signatures do not relax verification. A custody engine that accepts a classical-only spend after a hybrid migration has not migrated. Parts 3 and 4 cover the `CLASSICAL_ONLY` → `HYBRID_MIGRATING` → `PQC_ONLY` state machine and the fail-closed tests. Size is the first constraint. Downgrade resistance is the second.
 
-The lab is inspired by current BIP-360, EIP-7932, and NIST PQC migration debates. It is not an implementation of those proposals. Balances are demo integers. Nothing here talks to Bitcoin, Ethereum, an HSM, or a hardware wallet.
+The lab is inspired by current BIP-360, EIP-7932, and NIST PQC migration debates. It is not an implementation of those proposals. BIP-360 drafts an output type without the quantum-exposed key path and leaves post-quantum signatures to later proposals, and EIP-7932 drafts a registry of signature algorithms. Balances are demo integers. Nothing here talks to Bitcoin, Ethereum, an HSM, or a hardware wallet.
 
 Next: part 2, signing and verification throughput.

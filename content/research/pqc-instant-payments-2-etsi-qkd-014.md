@@ -24,7 +24,7 @@ Quantum key distribution, when it is available, produces shared secret bits betw
 
 The master SAE identity travels as an `X-SAE-ID` header. A real KME authenticates the SAE, typically with mutual TLS. The lab simulator accepts the header as-is so the key-delivery path can be exercised without a PKI.
 
-`Status` reports `stored_key_count`, `max_key_count`, `key_size`, and `max_key_per_request`. `EncKeys` asks for `number` keys of `size` bits and returns a key container of `key_ID` plus base64 key bytes. `DecKeys` retrieves previously issued keys by ID so the creditor can open a hybrid envelope without the key bytes having travelled on the payment wire.
+`Status` reports `stored_key_count`, `max_key_count`, `key_size`, and `max_key_per_request`. `EncKeys` asks for `number` keys of `size` bits and returns a key container of `key_ID` plus base64 key bytes. `DecKeys` retrieves previously issued keys by ID so the creditor can open a hybrid envelope without the key bytes having travelled on the payment wire. A delivered key is removed from the KME, as clause 5.4 of the specification says, so each key can be fetched once. That is why the creditor asks for it only after the envelope's signatures verify, and recognizes a retried envelope by its digest.
 
 ## Finite rate, bounded pool, SAE-side cache
 
@@ -32,7 +32,7 @@ The master SAE identity travels as an `X-SAE-ID` header. A real KME authenticate
 
 A payment sealer that called the KMS once per instruction would put KMS HTTP on the critical path of every payment, and would stall when the pool ran dry. `internal/qkd/source.go` is the SAE-side cache. `NewSource` defaults `Batch` to 8. `Source.Take` returns one unused key and refills when the local cache is empty. If a batched `EncKeys` fails because the pool is nearly empty, the source retries with a request for a single key. `Source.Fetch` retrieves a previously issued key by ID for the opening side.
 
-That batching is the latency control: most payments consume a cached key and skip a KMS round trip. The cache is finite. When it cannot refill, `Take` returns `ErrExhausted`.
+That batching is the latency control: most payments consume a cached key and skip a KMS round trip. The cache is finite. When it cannot refill, `Take` returns `ErrExhausted`. When the KMS fails or times out, `Take` returns that error for one second without calling again, so a burst does not wait for one timeout after another.
 
 ## Combining QKD with ML-KEM-768 and X25519
 

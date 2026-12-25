@@ -34,7 +34,7 @@ ModePQC Mode = "pqc"
 ModeHybrid Mode = "hybrid"
 ```
 
-`internal/crypto/classical.go` derives the AES key from an ephemeral X25519 exchange. `internal/crypto/pqc.go` encapsulates to the recipient's ML-KEM-768 public key. `internal/crypto/hybrid.go` does both, and optionally concatenates QKD key bytes, then feeds `X25519_ss || ML-KEM_ss || QKD_key` into HKDF-SHA256. Hybrid envelopes are dual-signed: Ed25519 and ML-DSA-65 over the same AAD, nonce, and ciphertext. Both signatures must verify in `Open`.
+`internal/crypto/classical.go` derives the AES key from an ephemeral X25519 exchange. `internal/crypto/pqc.go` encapsulates to the recipient's ML-KEM-768 public key. `internal/crypto/hybrid.go` does both, concatenates the QKD key bytes, then feeds `X25519_ss || ML-KEM_ss || QKD_key` into HKDF-SHA256. Hybrid envelopes are dual-signed: Ed25519 and ML-DSA-65 over the same AAD, nonce, and ciphertext. Both signatures must verify in `Open`. The sender chooses the suite, so the recipient sets the floor: the settlement processor refuses classical envelopes by default. Otherwise one forged Ed25519 signature would be enough to spend.
 
 The public entry points are `crypto.Seal` and `crypto.Open` in `internal/crypto/envelope.go`. AES-256-GCM is the bulk cipher in every mode. The suite choice changes how the AES key is established and which signatures authenticate the envelope.
 
@@ -44,7 +44,7 @@ A payment rail cannot treat confidentiality and authenticity as separate migrati
 
 The cost is real. Pure PQC and hybrid envelopes are much larger on the wire than classical ones, and they take longer to seal and open. Part 3 of this series reports the measured numbers. The engineering question is whether those costs fit an instant-payment budget, and what happens when an optional QKD key pool cannot keep up. Parts 2 and 4 cover the ETSI GS QKD 014 path and the fail-safe fallback.
 
-The design stance of the lab is written in its README: each payment is sealed under a fresh KEM, authenticated with the suite's signature, settled exactly once by idempotency key and end-to-end ID, and if the QKD key pool is empty or the KMS is slow or unreachable the sealer falls back to pure PQC instead of dropping the payment.
+The design stance of the lab is written in its README: each payment is sealed under a fresh KEM, authenticated with the suite's signature, settled exactly once by idempotency key and end-to-end ID, and if the QKD key pool is empty or the KMS is slow or unreachable the payment goes out in pure PQC instead of being dropped. That fallback gives up the classical half as well, a limit part 4 comes back to.
 
 ## What is in the series
 
