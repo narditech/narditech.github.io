@@ -9,9 +9,13 @@ import sql from "highlight.js/lib/languages/sql";
 import yaml from "highlight.js/lib/languages/yaml";
 import ini from "highlight.js/lib/languages/ini";
 import makefile from "highlight.js/lib/languages/makefile";
+import typescript from "highlight.js/lib/languages/typescript";
+import csharp from "highlight.js/lib/languages/csharp";
+import json from "highlight.js/lib/languages/json";
 
 for (const [name, lang] of Object.entries({
   go, python, bash, sql, yaml, toml: ini, make: makefile,
+  typescript, csharp, json,
 })) hljs.registerLanguage(name, lang);
 
 export interface Article {
