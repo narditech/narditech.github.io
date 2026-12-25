@@ -52,6 +52,7 @@ export function SiteHeader() {
           <nav className="main" aria-label="Main">
             {nav.map(([href, k]) => <Link key={k} href={href}>{t(k)}</Link>)}
             <Link href="/articles/">Articles</Link>
+            <Link href="/research/">Research</Link>
           </nav>
           <div className="ctl">
             <select className="lang" aria-label="Language" value={lang}
@@ -69,6 +70,7 @@ export function SiteHeader() {
               <Link key={k} href={href} onClick={() => setOpen(false)}>{t(k)}</Link>
             ))}
             <Link href="/articles/" onClick={() => setOpen(false)}>Articles</Link>
+            <Link href="/research/" onClick={() => setOpen(false)}>Research</Link>
             <Link href="/#contact" onClick={() => setOpen(false)}>{t("cta")}</Link>
           </nav>
         )}
@@ -87,6 +89,7 @@ export function SiteFooter() {
           <span>{t("f1")}</span>
           <div style={{ marginTop: ".6rem", display: "flex", gap: "1.2rem" }}>
             <Link href="/articles/">Articles</Link>
+            <Link href="/research/">Research</Link>
             <a href="/feed.xml">RSS</a>
           </div>
         </div>

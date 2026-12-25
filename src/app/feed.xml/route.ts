@@ -1,12 +1,16 @@
 import { getArticles } from "@/lib/articles";
+import { getResearch } from "@/lib/research";
 export const dynamic = "force-static";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 export function GET() {
-  const items = getArticles().sort((a, b) => b.date.localeCompare(a.date)).map((a) => `
+  const items = [
+    ...getArticles().map((a) => ({ ...a, href: `https://narditech.com/articles/${a.slug}/` })),
+    ...getResearch().map((a) => ({ ...a, href: `https://narditech.com/research/${a.slug}/` })),
+  ].sort((a, b) => b.date.localeCompare(a.date)).map((a) => `
     <item>
       <title>${esc(a.title)}</title>
-      <link>https://narditech.com/articles/${a.slug}/</link>
-      <guid isPermaLink="true">https://narditech.com/articles/${a.slug}/</guid>
+      <link>${a.href}</link>
+      <guid isPermaLink="true">${a.href}</guid>
       <description>${esc(a.summary)}</description>
       <pubDate>${new Date(a.date + "T12:00:00Z").toUTCString()}</pubDate>
       <category>${esc(a.series)}</category>
