@@ -48,6 +48,8 @@ Every `POST /payments` must carry an `Idempotency-Key` header. The FastAPI edge 
 
 There is a fourth case, and it matters: the same key arriving with a *different body*. That is not a retry; it is a client bug or an attack. A SHA-256 fingerprint of the request body detects it, and the edge rejects it with `422` instead of silently replaying an answer to a question nobody asked.
 
+**Update, December 25, 2026:** the fingerprint was taken from the body as the service had parsed it, and that breaks during a rolling deploy. If the new version knows one optional field more, the same request gets two different fingerprints, and a legitimate retry that lands on the other version is answered `422`. The ledger still kept the money from moving twice. Since [pull request #4](https://github.com/narditech/payments-grpc-lab/pull/4), the edge also keeps a fingerprint of the JSON as the client sent it, and a retry has to match one of the two.
+
 This layer is fast and friendly. It absorbs retries cheaply, gives concurrent duplicates a clean answer, and keeps load off the ledger. It is also, by itself, not enough — because Redis is a cache. It can be flushed, evicted, or lost in a failover. If the only record of "this payment already happened" lives in a cache, then losing the cache means the next retry executes the payment again.
 
 ## Layer two: the ledger refuses a second write
