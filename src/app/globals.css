@@ -26,7 +26,7 @@ a{color:inherit}
 .narrow{max-width:1180px}
 /* header */
 header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:68px;min-width:0}
 .brand{text-decoration:none;line-height:1.15}
 .brand b{font-family:var(--serif);font-weight:600;font-size:1.3rem;letter-spacing:.01em}
 .brand b span{color:var(--copper)}
@@ -34,14 +34,14 @@ header.site{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--
 nav.main{display:none;gap:1.15rem;white-space:nowrap;font-size:.92rem;font-weight:500}
 nav.main a{text-decoration:none;color:var(--mut)}
 nav.main a:hover{color:var(--copper);text-decoration:underline;text-underline-offset:4px}
-.ctl{display:flex;align-items:center;gap:.6rem}
+.ctl{display:flex;align-items:center;gap:.6rem;flex:none;min-width:0}
 select.lang{font:500 .78rem var(--mono);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:.5rem;min-height:40px;cursor:pointer}
 .menu-btn{width:44px;height:44px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;cursor:pointer;border-radius:2px}
 .mobile-nav{border-top:1px solid var(--line-soft);padding:.5rem 0 1rem}
 .mobile-nav a{display:block;padding:.75rem 0;color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line-soft);font-weight:500}
-.cta-desktop{display:none}
-@media(min-width:1760px){.cta-desktop{display:inline-flex}}
-@media(min-width:1240px){nav.main{display:flex}.menu-btn,.mobile-nav{display:none}}
+.btn.cta-desktop{display:none}
+@media(min-width:1800px){.btn.cta-desktop{display:inline-flex}}
+@media(min-width:1540px){nav.main{display:flex}.menu-btn,.mobile-nav{display:none}}
 /* generic */
 section{padding:clamp(3.2rem,8vw,5.5rem) 0;border-top:1px solid var(--line)}
 section.alt{background:var(--paper2)}
@@ -113,6 +113,7 @@ footer.site a{color:var(--copper);font-weight:600}
 .page-head .sub{margin-bottom:1rem}
 /* article reading */
 .article-wrap{display:grid;gap:2.5rem;padding-bottom:4rem}
+.article-wrap>*{min-width:0}
 @media(min-width:1100px){.article-wrap{grid-template-columns:minmax(0,1fr) 260px;align-items:start}}
 .article-head{max-width:72ch;padding-top:clamp(2.5rem,6vw,4.5rem)}
 .article-head h1{font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.08;margin:.4rem 0 1rem}
