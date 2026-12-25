@@ -8,7 +8,7 @@ export const LANGS: { code: Lang; label: string }[] = [
   { code: "fr", label: "FR · Français" },
   { code: "et", label: "ET · Eesti" },
 ];
-export type I18nKey = "n6" | "a0" | "a1d" | "a1t" | "a2d" | "a2t" | "a3d" | "a3t" | "a_s" | "a_t" | "badge" | "c1" | "c2" | "c_1" | "c_2" | "c_3" | "c_4" | "cta" | "desc" | "e1d" | "e1t" | "e2d" | "e2t" | "e3d" | "e3t" | "e4d" | "e4t" | "em0" | "em_s" | "em_t" | "f1" | "f2" | "k0" | "k1b" | "k1d" | "k1m" | "k1t" | "k2d" | "k2m" | "k2t" | "k3b" | "k3d" | "k3m" | "k3t" | "k_s" | "k_t" | "l0" | "l_b" | "l_c1" | "l_c2" | "l_c3" | "l_r" | "md" | "mt" | "n1" | "n2" | "n3" | "n4" | "n5" | "p0" | "p1d" | "p1t" | "p2d" | "p2t" | "p3d" | "p3t" | "p4d" | "p4t" | "p5d" | "p5t" | "p6d" | "p6g" | "p6t" | "p7d" | "p7t" | "p8d" | "p8t" | "p_g" | "p_s" | "p_t" | "s1" | "s2" | "s3" | "s4" | "sub" | "t0" | "t1" | "t2" | "t3" | "t_s" | "t_t" | "x0" | "x_c" | "x_cv" | "x_e" | "x_g" | "x_l" | "x_s" | "x_t" | "x_v";
+export type I18nKey = "n6" | "a0" | "a1d" | "a1t" | "a2d" | "a2t" | "a3d" | "a3t" | "a_s" | "a_t" | "badge" | "c1" | "c2" | "c_1" | "c_2" | "c_3" | "c_4" | "cta" | "desc" | "e1d" | "e1t" | "e2d" | "e2t" | "e3d" | "e3t" | "e4d" | "e4t" | "em0" | "em_s" | "em_t" | "f1" | "f2" | "k0" | "k1b" | "k1d" | "k1m" | "k1t" | "k2d" | "k2m" | "k2t" | "k3b" | "k3d" | "k3m" | "k3t" | "k_s" | "k_t" | "l0" | "l_b" | "l_c1" | "l_c2" | "l_c3" | "l_r" | "md" | "mt" | "n1" | "n2" | "n3" | "n4" | "n5" | "p0" | "p1d" | "p1t" | "p2d" | "p2t" | "p3d" | "p3t" | "p4d" | "p4t" | "p6d" | "p6g" | "p6t" | "p7d" | "p7t" | "p8d" | "p8t" | "p_g" | "p_s" | "p_t" | "s1" | "s2" | "s3" | "s4" | "sub" | "t0" | "t1" | "t2" | "t3" | "t_s" | "t_t" | "x0" | "x_c" | "x_cv" | "x_e" | "x_g" | "x_l" | "x_s" | "x_t" | "x_v";
 export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
  "en": {
   "n6": "Open Source",
@@ -69,8 +69,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p2d": "Moves money exactly once even when clients retry, requests race and networks time out. FastAPI edge with Redis idempotency keys, gRPC ledger writing atomic double-entry transfers to DynamoDB, deadlines, retries and error mapping.",
   "p8t": "LendLoop: Full-Stack Lending Board",
   "p8d": "Neighbors list tools, request loans for a date range, and owners approve, decline or mark returns. Authorization lives in the backend functions, with an admin role and overlap-free date rules. n8n automations talk to the app over HMAC-signed, idempotent webhooks: request alerts and a daily overdue pass.",
-  "p5t": "Certification Practice Exams",
-  "p5d": "Original question banks for AWS Cloud Practitioner and PSPO I turned into reproducible exams that follow the official domain weights: Markdown, LaTeX/PDF with answer key, or a terminal quiz scored per domain. Validated banks, seeded shuffling, CI that builds the PDFs.",
   "p6t": "AI Engineer Interview Guide (Portuguese)",
   "p6d": "The 15 concepts most asked in AI Engineer interviews, from transformers and RAG to agents, MCP, evals and production, each with an interview-ready answer, common pitfalls and how to practice it with the Claude API, Claude Code and the Agent SDK. Web guide and PDF.",
   "p6g": "Read the guide →",
@@ -168,8 +166,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p3d": "Registra FX spot e a termo, títulos, opções e swaps de juros, recebe as confirmações da contraparte e compara cada campo econômico com tolerâncias configuráveis, registrando quebras e o ciclo de vida da operação. Clean Architecture, Testcontainers e blotter da mesa em React.",
   "p4t": "Pipeline de eventos de mercado (Go)",
   "p4d": "Processa ticks de preço, execuções e posições via Kafka com consumidor idempotente, cálculo de posição por custo médio, trilha de auditoria em PostgreSQL e outbox transacional para o S3, onde uma Lambda em Go gera resumos diários. O Terraform provisiona o S3, a Lambda de resumo e o gatilho dela. Testado contra containers reais.",
-  "p5t": "Simulados de certificação",
-  "p5d": "Bancos de questões autorais para AWS Cloud Practitioner e PSPO I transformados em simulados reproduzíveis com os pesos oficiais de cada domínio: Markdown, LaTeX/PDF com gabarito ou quiz no terminal com nota por domínio. Bancos validados, embaralhamento com seed e CI que gera os PDFs.",
   "p6t": "Guia de entrevista para AI Engineer",
   "p6d": "Os 15 conceitos mais cobrados em entrevistas de AI Engineer, de Transformers e RAG a agentes, MCP, avaliações e produção, cada um com resposta de entrevista, pegadinhas e como praticar com a API do Claude, o Claude Code e o Agent SDK. Guia web e PDF.",
   "p7t": "LedgerPilot: copiloto financeiro com IA (MCP + evals)",
@@ -270,8 +266,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p3d": "Registra FX spot y a plazo, bonos, opciones y swaps de tasas, recibe confirmaciones de la contraparte y compara cada campo económico con tolerancias configurables, registrando diferencias y el ciclo de vida. Clean Architecture, Testcontainers y blotter de mesa en React.",
   "p4t": "Pipeline de eventos de mercado (Go)",
   "p4d": "Procesa ticks de precio, ejecuciones y posiciones vía Kafka con consumidor idempotente, cálculo de posición a costo promedio, auditoría en PostgreSQL y outbox transaccional hacia S3, donde una Lambda en Go genera resúmenes diarios. Terraform aprovisiona S3, la Lambda de resumen y su disparador. Probado con contenedores reales.",
-  "p5t": "Simulacros de certificación",
-  "p5d": "Bancos de preguntas propios para AWS Cloud Practitioner y PSPO I convertidos en exámenes reproducibles con los pesos oficiales de cada dominio: Markdown, LaTeX/PDF con respuestas o un quiz en la terminal con nota por dominio. Bancos validados, mezcla con semilla y CI que genera los PDF.",
   "p6t": "Guía de entrevista para AI Engineer (en portugués)",
   "p6d": "Los 15 conceptos más preguntados en entrevistas de AI Engineer, de Transformers y RAG a agentes, MCP, evaluaciones y producción, cada uno con respuesta de entrevista, trampas comunes y cómo practicarlo con la API de Claude, Claude Code y el Agent SDK. Guía web y PDF.",
   "p7t": "LedgerPilot: copiloto financiero con IA (MCP + evals)",
@@ -372,8 +366,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p3d": "Bucht FX-Spot und -Termingeschäfte, Anleihen, Optionen und Zinsswaps, empfängt Gegenpartei-Bestätigungen und vergleicht jedes ökonomische Feld mit konfigurierbaren Toleranzen; Abweichungen und Lebenszyklus werden protokolliert. Clean Architecture, Testcontainers und React-Blotter.",
   "p4t": "Market-Events-Pipeline (Go)",
   "p4d": "Verarbeitet Kurse, Ausführungen und Positionen über Kafka mit idempotentem Consumer, Durchschnittskosten-Positionen, PostgreSQL-Audit-Trail und transaktionalem Outbox nach S3, wo eine Go-Lambda Tagesberichte erstellt. Terraform provisioniert S3, die Summary-Lambda und ihren Trigger. Gegen echte Container getestet.",
-  "p5t": "Zertifizierungs-Übungsprüfungen",
-  "p5d": "Eigene Fragenkataloge für AWS Cloud Practitioner und PSPO I als reproduzierbare Prüfungen mit den offiziellen Domänengewichten: Markdown, LaTeX/PDF mit Lösungsschlüssel oder ein Terminal-Quiz mit Auswertung pro Domäne. Validierte Kataloge, Mischen mit Seed und CI, das die PDFs erzeugt.",
   "p6t": "Interview-Leitfaden AI Engineer (auf Portugiesisch)",
   "p6d": "Die 15 meistgefragten Konzepte in AI-Engineer-Interviews, von Transformern und RAG bis zu Agenten, MCP, Evals und Produktion, jeweils mit Interview-Antwort, typischen Fallstricken und Übungen mit der Claude API, Claude Code und dem Agent SDK. Web-Guide und PDF.",
   "p7t": "LedgerPilot: KI-Finanz-Copilot (MCP + Evals)",
@@ -474,8 +466,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p3d": "Enregistre FX spot et à terme, obligations, options et swaps de taux, reçoit les confirmations de la contrepartie et compare chaque champ économique à des tolérances configurables, en traçant les écarts et le cycle de vie. Clean Architecture, Testcontainers et blotter React.",
   "p4t": "Pipeline d’événements de marché (Go)",
   "p4d": "Traite cotations, exécutions et positions via Kafka avec un consommateur idempotent, un calcul de position au coût moyen, une piste d’audit PostgreSQL et un outbox transactionnel vers S3, où une Lambda Go produit des synthèses quotidiennes. Terraform provisionne S3, la Lambda de synthèse et son déclencheur. Testé sur de vrais conteneurs.",
-  "p5t": "Examens blancs de certification",
-  "p5d": "Banques de questions originales pour AWS Cloud Practitioner et PSPO I transformées en examens reproductibles selon les pondérations officielles des domaines : Markdown, LaTeX/PDF avec corrigé ou quiz dans le terminal noté par domaine. Banques validées, mélange avec graine et CI qui génère les PDF.",
   "p6t": "Guide d'entretien AI Engineer (en portugais)",
   "p6d": "Les 15 concepts les plus demandés en entretien d'AI Engineer, des Transformers et du RAG aux agents, MCP, évaluations et production, chacun avec une réponse d'entretien, les pièges courants et comment s'entraîner avec l'API Claude, Claude Code et l'Agent SDK. Guide web et PDF.",
   "p7t": "LedgerPilot : copilote financier IA (MCP + evals)",
@@ -576,8 +566,6 @@ export const T: Record<Lang, Partial<Record<I18nKey, string>>> = {
   "p3d": "Kirjendab valuuta hetke- ja forvardtehinguid, võlakirju, optsioone ja intressivahetusi, võtab vastu vastaspoole kinnitused ja võrdleb iga majanduslikku välja seadistatavate tolerantsidega, salvestades erinevused ja tehingu elutsükli. Clean Architecture, Testcontainers ja Reacti töölaud.",
   "p4t": "Turusündmuste andmetoru (Go)",
   "p4d": "Töötleb hinnainfot, täitmisi ja positsioone Kafka kaudu idempotentse tarbijaga, keskmise hinna positsioonid, PostgreSQL auditilogi ja tehingulise väljundjärjekorraga S3-sse, kus Go Lambda koostab päevakokkuvõtted. Terraform loob S3, kokkuvõtte Lambda ja selle päästiku. Testitud päris konteineritega.",
-  "p5t": "Sertifitseerimise proovieksamid",
-  "p5d": "Omakoostatud küsimustepangad AWS Cloud Practitioneri ja PSPO I jaoks, millest tehakse ametlike valdkonnakaaludega korratavad eksamid: Markdown, LaTeX/PDF koos vastustega või terminali viktoriin valdkonnapõhise hindega. Valideeritud pangad, seemnega segamine ja CI, mis koostab PDF-id.",
   "p6t": "AI Engineeri intervjuu juhend (portugali keeles)",
   "p6d": "15 kõige sagedamini küsitud mõistet AI Engineeri intervjuudel, Transformeritest ja RAG-ist agentide, MCP, hindamise ja tootmiseni, igaühel intervjuuvastus, levinud lõksud ja harjutamine Claude API, Claude Code’i ja Agent SDK-ga. Veebijuhend ja PDF.",
   "p7t": "LedgerPilot: tehisintellektiga finantsabiline (MCP + evals)",
