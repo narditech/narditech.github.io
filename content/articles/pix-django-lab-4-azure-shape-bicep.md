@@ -49,6 +49,8 @@ The design contains the risk by keeping the correctness core portable: unique co
 
 And the limit, stated plainly: CI runs the tests on SQLite and PostgreSQL, not on SQL Server. A guarantee verified on a different engine than production is weaker evidence. So I also ran the suite once against Azure SQL, and it passed. That is one run on one day, not a check on every change.
 
+**Update, December 25, 2026:** when this article was published, `main` had no CI workflow. [Pull request #4](https://github.com/narditech/pix-django-lab/pull/4) added one that runs on every pull request and every push to `main`: the SQLite test suite, the React front-end build, the test suite inside the container image against PostgreSQL, and a check that the SQL Server driver loads. CI still does not exercise Azure SQL directly.
+
 **Update, December 25, 2026:** the first version of this template passed a SQL connection string that nothing in the backend read. This article called the swap a documented step, but it did not say what would happen without it: the API and the publisher would each have fallen back to a SQLite file inside their own container, and accepted payments would have disappeared with it. [Pull request #3](https://github.com/narditech/pix-django-lab/pull/3) connects the two. A test now compares the template with the settings, and a container with no database configured refuses to start.
 
 ## One day on Azure
