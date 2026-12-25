@@ -22,7 +22,6 @@ const labs: { href: string; label: string; t: I18nKey; d: I18nKey; go: I18nKey; 
   { href: "https://github.com/narditech/market-events-go", label: "github.com/narditech/market-events-go", t: "p4t", d: "p4d", go: "p_g", stack: ["Go", "Apache Kafka", "PostgreSQL", "AWS S3 + Lambda", "Terraform", "Testcontainers"] },
   { href: "https://github.com/narditech/payments-grpc-lab", label: "github.com/narditech/payments-grpc-lab", t: "p2t", d: "p2d", go: "p_g", stack: ["Python", "gRPC", "FastAPI", "DynamoDB", "Redis", "Docker"] },
   { href: "https://github.com/narditech/lendloop", label: "github.com/narditech/lendloop", t: "p8t", d: "p8d", go: "p_g", stack: ["Next.js", "TypeScript", "Convex", "Clerk", "n8n", "HMAC webhooks", "Vitest"] },
-  { href: "https://github.com/narditech/cert-prep", label: "github.com/narditech/cert-prep", t: "p5t", d: "p5d", go: "p_g", stack: ["Python", "YAML", "LaTeX", "pytest", "GitHub Actions"] },
   { href: "/ai-engineer/", label: "narditech.com/ai-engineer", t: "p6t", d: "p6d", go: "p6g", stack: ["LLMs", "RAG", "AI Agents", "MCP", "Evals", "Claude API"] },
 ];
 const stackCols: { h: I18nKey; items: string[] }[] = [
