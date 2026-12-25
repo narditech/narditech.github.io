@@ -170,4 +170,6 @@ The dead-letter step is not wrapped in a retry: if publishing to the DLQ fails, 
 - Put storage behind a Protocol even when the only implementation is in memory; it documents the contract and makes the real adapter a drop-in.
 - For a control process, prefer failure modes you can see (duplicates, dead letters) over ones you cannot (silent loss).
 
+**Update:** Dishant Sharma pointed out that the in-memory `DUPLICATE` check described in this article cannot survive a process restart. A redelivered trade after a restart would be missed unless the database enforces the duplicate. [Pull request #5](https://github.com/narditech/trade-recon/pull/5) moved that check into `UNIQUE (source, trade_ref)`. [Part 6](/articles/trade-recon-6-restart-safe-duplicates/) describes the change.
+
 In part 3: the matching engine itself, and the trade-off behind its two-pass design.
