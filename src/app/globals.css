@@ -104,13 +104,57 @@ footer.site{border-top:2px solid var(--ink);padding:2.5rem 0 3rem;font-size:.88r
 footer.site .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem}
 footer.site b{font-family:var(--serif);color:var(--ink);font-size:1.1rem;display:block}
 footer.site a{color:var(--copper);font-weight:600}
-/* articles index */
+/* articles / research index */
 .series-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.2rem;margin:3rem 0 0}
 .series-head h2{margin:0}
 .series-head .count{font:400 .78rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
 .page-head{padding:clamp(3rem,8vw,5rem) 0 1rem}
 .page-head h1{font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;margin:0 0 1rem}
 .page-head .sub{margin-bottom:1rem}
+.series-index{padding-bottom:clamp(3rem,8vw,5rem)}
+.series-toolbar{display:flex;justify-content:flex-end;margin:0 0 1rem}
+.series-toggle-all{font:600 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;min-height:40px;padding:.45rem .9rem;cursor:pointer}
+.series-toggle-all:hover{color:var(--copper);border-color:var(--copper)}
+.series-card{border:1px solid var(--line);background:var(--card);border-radius:2px;margin:0 0 .85rem;padding:0}
+.series-card.is-open{border-color:var(--ink)}
+.series-card-head{padding:1rem 1rem .95rem;cursor:pointer}
+.series-card-toggle-row{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:.8rem;align-items:start}
+.series-card-heading{margin:0;max-width:none;font-family:var(--serif);font-weight:500;font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.2;letter-spacing:-.015em}
+.series-card-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.series-card-copy{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.series-card-title-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:.45rem .7rem}
+.series-card-head:hover .series-card-heading{color:var(--copper)}
+.most-read{font:600 .68rem var(--mono);text-transform:uppercase;letter-spacing:.12em;color:var(--copper);border:1px solid color-mix(in srgb,var(--copper) 45%,var(--line));padding:.18rem .45rem;border-radius:2px;white-space:nowrap}
+.series-card-summary{margin:0;color:var(--mut);font-family:var(--sans);font-size:.98rem;font-weight:400;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.series-card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem}
+.series-card-meta .count{font:400 .72rem var(--mono);color:var(--faint);text-transform:uppercase;letter-spacing:.1em}
+.series-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.series-tag{font:400 .7rem var(--mono);color:var(--mut);border:1px solid var(--line-soft);padding:.12rem .4rem;border-radius:2px}
+.series-chevron{width:.7rem;height:.7rem;border-right:2px solid var(--copper);border-bottom:2px solid var(--copper);transform:rotate(45deg);transition:transform .15s ease}
+.series-card.is-open .series-chevron{transform:rotate(225deg)}
+.series-card-links,.series-card-links a{cursor:pointer}
+.series-card-links{display:flex;flex-wrap:wrap;gap:.7rem 1.2rem;margin-top:.75rem;padding-left:0}
+.series-start{font:600 .82rem var(--mono);color:var(--copper);text-underline-offset:3px}
+.series-card-panel{padding:0 1rem 1rem}
+.series-card-panel .index{margin-top:.2rem}
+.series-card-panel .index-row{padding:1.15rem 0}
+.series-card-panel .index-row .go{margin-top:0}
+@media(min-width:700px){
+  .series-card-summary{-webkit-line-clamp:1}
+}
+@media(min-width:800px){
+  .series-card-head{padding:1.15rem 1.25rem 1.05rem}
+  .series-card-panel{padding:0 1.25rem 1.15rem}
+}
+@media(min-width:900px){
+  .series-card-panel .index-row{grid-template-columns:3.4rem minmax(0,1fr) auto;align-items:start}
+  .series-card-panel .index-row .side{padding-top:.35rem;justify-self:end}
+}
+@media print{
+  .series-toggle-all,.series-chevron{display:none!important}
+  .series-card-panel[hidden]{display:block!important}
+  .series-card{break-inside:avoid;border-color:#ccc}
+}
 /* article reading */
 .article-wrap{display:grid;gap:2.5rem;padding-bottom:4rem}
 .article-wrap>*{min-width:0}

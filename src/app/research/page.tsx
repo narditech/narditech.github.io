@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { SeriesIndex, type SeriesIndexGroup } from "@/components/series-index";
 import { fmtDate } from "@/lib/articles";
-import { getResearch, RESEARCH_SERIES } from "@/lib/research";
+import { getResearch } from "@/lib/research";
+import { RESEARCH_SERIES_META, orderedSeriesIds, partsInSeries, seriesMeta } from "@/lib/series";
 
 export const metadata: Metadata = {
   title: "Research",
@@ -14,44 +15,36 @@ export const metadata: Metadata = {
 
 export default function ResearchPage() {
   const all = getResearch();
-  const known = RESEARCH_SERIES.map((s) => s.id);
-  const extra = [...new Set(all.map((a) => a.series))].filter((s) => !known.includes(s));
-  const series = [...RESEARCH_SERIES, ...extra.map((id) => ({ id, title: id, blurb: "" }))];
+  const ids = orderedSeriesIds(all, RESEARCH_SERIES_META);
+  const series: SeriesIndexGroup[] = ids.map((id) => {
+    const items = partsInSeries(all, id);
+    const meta = seriesMeta(id, RESEARCH_SERIES_META);
+    return {
+      id,
+      title: meta.title,
+      summary: meta.summary || items[0]?.summary || "",
+      tags: meta.tags,
+      repo: items[0]?.repo,
+      dateRange: `${fmtDate(items[0].date)} — ${fmtDate(items[items.length - 1].date)}`,
+      parts: items.map((a) => ({
+        slug: a.slug,
+        href: `/research/${a.slug}/`,
+        title: a.title,
+        summary: a.summary,
+        dateLabel: fmtDate(a.date),
+        part: a.part,
+        readingMinutes: a.readingMinutes,
+      })),
+    };
+  });
   return (
     <main id="main"><div className="w">
       <div className="page-head">
         <p className="kicker">Applied research</p>
         <h1>Research</h1>
-        <p className="sub">Nardi Tech’s open-standards applied research track studies post-quantum cryptography for financial infrastructure and digital-asset custody. The work uses public standards only — NIST FIPS 203, FIPS 204, FIPS 205, and ETSI GS QKD 014 — and publishes the Go labs that produced the measurements. {all.length} articles in {series.filter((s) => all.some((a) => a.series === s.id)).length} series.</p>
+        <p className="sub">Nardi Tech’s open-standards applied research track studies post-quantum cryptography for financial infrastructure and digital-asset custody. The work uses public standards only — NIST FIPS 203, FIPS 204, FIPS 205, and ETSI GS QKD 014 — and publishes the Go labs that produced the measurements. {all.length} articles in {series.length} series.</p>
       </div>
-      {series.map((s) => {
-        const items = all.filter((a) => a.series === s.id).sort((a, b) => a.part - b.part);
-        if (items.length === 0) return null;
-        return (
-          <section key={s.id} id={s.id} style={{ borderTop: 0, paddingTop: 0 }}>
-            <div className="series-head">
-              <h2>{s.title}</h2>
-              <span className="count">{items.length} parts · {fmtDate(items[0].date)} — {fmtDate(items[items.length - 1].date)}</span>
-              {items[0].repo && <a className="back-link" href={items[0].repo} target="_blank" rel="noopener noreferrer">{items[0].repo.replace("https://", "")} ↗</a>}
-            </div>
-            {s.blurb && <p className="sub" style={{ marginTop: "1rem" }}>{s.blurb}</p>}
-            <div className="index" style={{ marginTop: "1.2rem" }}>
-              {items.map((a) => (
-                <Link key={a.slug} href={`/research/${a.slug}/`} className="index-row">
-                  <span className="num">{String(a.part).padStart(2, "0")}</span>
-                  <span>
-                    <span className="meta-line" style={{ display: "block" }}>
-                      Part {a.part} · {fmtDate(a.date)} · {a.readingMinutes} min read
-                    </span>
-                    <h3>{a.title}</h3><p>{a.summary}</p>
-                  </span>
-                  <span className="side"><span className="go">Read →</span></span>
-                </Link>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      <SeriesIndex series={series} />
     </div></main>
   );
 }
