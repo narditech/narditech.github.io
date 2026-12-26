@@ -9,13 +9,13 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://narditech.com"),
-  title: { default: "Nardi Tech · Sistemas financeiros que fecham. IA que pede aprovação antes de escrever.", template: "%s | Nardi Tech" },
-  description: "Francisco Nardi Filho, Senior Software Engineer: backend, full-stack, cloud e IA aplicada a sistemas financeiros. Pagamentos, reconciliação, eventos de mercado e agentes com guardrails, cada série com o código executável que a sustenta.",
+  title: { default: "Nardi Tech · Financial systems that balance. AI that asks for approval before it writes.", template: "%s | Nardi Tech" },
+  description: "Francisco Nardi Filho, Senior Software Engineer: backend, full-stack, cloud and applied AI for financial systems. Payments, reconciliation, market events and agents with guardrails, every series with the runnable code behind it.",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website", siteName: "Nardi Tech", url: "https://narditech.com/",
-    title: "Nardi Tech · Sistemas financeiros que fecham. IA que pede aprovação antes de escrever.",
-    description: "Backend, full-stack, cloud e IA aplicada a sistemas financeiros, com séries e laboratórios executáveis.",
+    title: "Nardi Tech · Financial systems that balance. AI that asks for approval before it writes.",
+    description: "Backend, full-stack, cloud and applied AI for financial systems, with article series and runnable labs.",
   },
   twitter: { card: "summary" },
 };
@@ -34,7 +34,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Cloudflare Web Analytics */}

@@ -48,6 +48,16 @@ const SERIES_COPY: Record<string, Record<Lang, { title: string; desc: string }>>
       desc: "Duplicate market events, a transactional outbox and tests against real PostgreSQL, Kafka and S3, in Go.",
     },
   },
+  "ledgerpilot": {
+    pt: {
+      title: "ledgerpilot: um copiloto financeiro que lê livre e pede aprovação antes de escrever",
+      desc: "Agente de contabilidade com ferramentas MCP, aprovações registradas e avaliações que rodam sem chave de API.",
+    },
+    en: {
+      title: "ledgerpilot: a finance copilot that reads freely and asks before it writes",
+      desc: "A bookkeeping agent with MCP tools, recorded approvals and evals that run without an API key.",
+    },
+  },
   "crypto-conversion-lab": {
     pt: {
       title: "crypto-conversion-lab: deixar um agente mover dinheiro com segurança",
@@ -107,7 +117,7 @@ const COPY = {
       {
         n: "02", area: "Mercado de capitais", name: "trade-recon",
         problem: "Reconciliar operações e posições ao centavo, com divergência explicável, não só detectada.",
-        proof: "Série em cinco partes, do problema de negócio à infraestrutura, com testes como especificação.",
+        proof: "Série em seis partes, do problema de negócio à infraestrutura, com testes como especificação.",
         stack: "Python · FastAPI · Kafka · PostgreSQL",
         demo: null as string | null,
         code: "https://github.com/narditech/trade-recon",
@@ -126,7 +136,7 @@ const COPY = {
     compact: [
       { name: "market-events-go", d: "Eventos de mercado sem dupla contagem, outbox transacional em Go.", code: "https://github.com/narditech/market-events-go" },
       { name: "markets-trade-verify", d: "Verificação de operações de mercado com trilha de auditoria.", code: "https://github.com/narditech/markets-trade-verify" },
-      { name: "lendloop", d: "Laboratório de crédito e ciclo de empréstimo.", code: "https://github.com/narditech/lendloop" },
+      { name: "lendloop", d: "Quadro de empréstimo de ferramentas do bairro, full-stack com Next.js.", code: "https://github.com/narditech/lendloop" },
     ],
     workKicker: "Como eu trabalho",
     workSub: "Princípios que os laboratórios demonstram",
@@ -140,6 +150,14 @@ const COPY = {
     cvLink: "CV completo (EN) →",
     credBio1: "é Senior Software Engineer, backend, full-stack, cloud e IA aplicada a sistemas financeiros. São mais de doze anos construindo sistemas onde um centavo fora do lugar é um defeito, não um arredondamento: pagamentos, reconciliação, eventos de mercado e assinatura digital.",
     credBio2: "A NardiTech existe desde 2022 como a casa desse trabalho: consultoria remota a partir do Brasil, com boa sobreposição de horário com as Américas, e este site como fonte de conhecimento, onde cada afirmação vem com o código que a sustenta.",
+    expTitle: "Experiência",
+    expItems: [
+      "Bancos e instituições financeiras: sistemas de atacado, assinatura digital, pagamentos e pós-negociação.",
+      "Consultorias e alocação remota internacional: backend e full-stack para clientes financeiros nas Américas.",
+      "Produtos e laboratórios próprios desde 2022, pela NardiTech, com código e artigos públicos.",
+    ],
+    stackLabel: "Stack principal:",
+    stack: "C#/.NET · Python · Go · TypeScript · React · AWS · Azure · PostgreSQL · Kafka",
     domainsLabel: "Domínios de experiência:",
     domains: "pagamentos e Pix, reconciliação e pós-negociação, derivativos e câmbio, assinatura digital, votação de acionistas e agentes de IA com guardrails para operações financeiras.",
     credTitle: "Credenciais",
@@ -214,7 +232,7 @@ const COPY = {
       {
         n: "02", area: "Capital markets", name: "trade-recon",
         problem: "Reconciling trades and positions to the cent, with breaks that are explainable, not just detected.",
-        proof: "A five-part series, from the business problem to the infrastructure, with tests as specification.",
+        proof: "A six-part series, from the business problem to the infrastructure, with tests as specification.",
         stack: "Python · FastAPI · Kafka · PostgreSQL",
         demo: null as string | null,
         code: "https://github.com/narditech/trade-recon",
@@ -233,7 +251,7 @@ const COPY = {
     compact: [
       { name: "market-events-go", d: "Market events without double counting, transactional outbox in Go.", code: "https://github.com/narditech/market-events-go" },
       { name: "markets-trade-verify", d: "Market trade verification with an audit trail.", code: "https://github.com/narditech/markets-trade-verify" },
-      { name: "lendloop", d: "Credit and loan-cycle lab.", code: "https://github.com/narditech/lendloop" },
+      { name: "lendloop", d: "Neighborhood tool-lending board, full-stack with Next.js.", code: "https://github.com/narditech/lendloop" },
     ],
     workKicker: "How I work",
     workSub: "Principles the labs demonstrate",
@@ -247,6 +265,14 @@ const COPY = {
     cvLink: "Full CV →",
     credBio1: "is a Senior Software Engineer: backend, full-stack, cloud and applied AI for financial systems. More than twelve years building systems where a cent out of place is a defect, not a rounding choice: payments, reconciliation, market events and digital signature.",
     credBio2: "NardiTech has existed since 2022 as the home of this work: remote consulting from Brazil, with strong time-zone overlap with the Americas, and this site as a knowledge source where every claim ships with the code behind it.",
+    expTitle: "Experience",
+    expItems: [
+      "Banks and financial institutions: wholesale systems, digital signature, payments and post-trade.",
+      "Consulting and international remote allocation: backend and full-stack for financial clients across the Americas.",
+      "Own products and labs since 2022, through NardiTech, with public code and articles.",
+    ],
+    stackLabel: "Core stack:",
+    stack: "C#/.NET · Python · Go · TypeScript · React · AWS · Azure · PostgreSQL · Kafka",
     domainsLabel: "Domains of experience:",
     domains: "payments and Pix, reconciliation and post-trade, derivatives and FX, digital signature, shareholder voting and AI agents with guardrails for financial operations.",
     credTitle: "Credentials",
@@ -432,6 +458,11 @@ export default function Home({
           <div>
             <p><b>Francisco Nardi Filho</b> {c.credBio1}</p>
             <p>{c.credBio2}</p>
+            <h3>{c.expTitle}</h3>
+            <ul className="hire-list">
+              {c.expItems.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+            <p><b>{c.stackLabel}</b> {c.stack}</p>
             <p><b>{c.domainsLabel}</b> {c.domains}</p>
           </div>
           <div className="cred-box">

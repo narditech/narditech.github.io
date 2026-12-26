@@ -1,6 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { T, type Lang, type I18nKey } from "@/data/i18n";
 
 // Concept B (2026-12-26): the site promises only PT and EN, the two
@@ -13,21 +14,19 @@ const SITE_LANGS: { code: SiteLang; label: string }[] = [
 ];
 
 const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: I18nKey) => string }>({
-  lang: "pt", setLang: () => {}, t: (k) => T.pt[k] ?? T.en[k] ?? k,
+  lang: "en", setLang: () => {}, t: (k) => T.en[k] ?? k,
 });
 export const useLang = () => useContext(Ctx);
 
 export function LangProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("pt");
+  const [lang, setLangState] = useState<Lang>("en");
   useEffect(() => {
     try {
+      // English is the default (articles, Research, CV and channels are
+      // in English); only an explicit saved choice overrides it.
       const saved = localStorage.getItem("narditech_lang_pref");
-      if (saved === "pt" || saved === "en") { setLangState(saved); return; }
-      for (const l of navigator.languages ?? [navigator.language]) {
-        const c = l.slice(0, 2).toLowerCase();
-        if (c === "pt" || c === "en") { setLangState(c); break; }
-      }
-    } catch { /* keep PT */ }
+      if (saved === "pt" || saved === "en") setLangState(saved);
+    } catch { /* keep EN */ }
   }, []);
   const setLang = (l: Lang) => {
     if (l !== "pt" && l !== "en") return;
@@ -63,10 +62,19 @@ const NAV: Record<SiteLang, { href: string; label: string }[]> = {
   ],
 };
 
+// Articles and Research are published in English, so their chrome is
+// English too, whatever the saved home preference is.
+function useChromeLang(): SiteLang {
+  const { lang } = useLang();
+  const pathname = usePathname() ?? "/";
+  if (pathname.startsWith("/articles") || pathname.startsWith("/research")) return "en";
+  return lang === "en" ? "en" : "pt";
+}
+
 export function SiteHeader() {
-  const { lang, setLang } = useLang();
+  const { setLang } = useLang();
   const [open, setOpen] = useState(false);
-  const l: SiteLang = lang === "en" ? "en" : "pt";
+  const l = useChromeLang();
   const nav = NAV[l];
   const cta = l === "pt" ? "Conversar sobre um projeto" : "Talk about a project";
   return (
@@ -104,8 +112,7 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const { lang } = useLang();
-  const l: SiteLang = lang === "en" ? "en" : "pt";
+  const l = useChromeLang();
   const year = new Date().getFullYear();
   return (
     <footer className="site">

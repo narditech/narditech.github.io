@@ -233,7 +233,7 @@ h2:hover .heading-anchor,h3:hover .heading-anchor,.heading-anchor:focus{opacity:
   section{border:0;padding:1rem 0}
 }
 
-@media(max-width:600px){.brand small{display:none}select.lang{max-width:118px}.bar{gap:.5rem}}
+@media(max-width:600px){.brand small{display:none}select.lang{max-width:132px}.bar{gap:.5rem}}
 
 /* concept B home (2026-12-26) */
 @media(min-width:1024px){nav.main{display:flex}.menu-btn,.mobile-nav{display:none}}
