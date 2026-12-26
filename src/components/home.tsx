@@ -37,7 +37,7 @@ const model: { n: string; t: I18nKey; d: I18nKey }[] = [
 
 export default function Home({ writing }: { writing: WritingItem[] }) {
   const { t } = useLang();
-  const stats: [string, I18nKey][] = [["11+", "s1"], ["B2B", "s2"], ["Remote", "s3"], ["Tier-1", "s4"]];
+  const stats: [string, I18nKey][] = [["12+", "s1"], ["B2B", "s2"], ["Remote", "s3"], ["Tier-1", "s4"]];
   return (
     <main id="main">
       <section className="hero"><div className="w">
