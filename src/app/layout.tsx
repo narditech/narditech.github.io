@@ -9,13 +9,13 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", displ
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://narditech.com"),
-  title: { default: "Nardi Tech | Systems Architecture & High-Throughput Engineering", template: "%s | Nardi Tech" },
-  description: "Nardi Tech delivers high-throughput distributed systems, algorithmic calculation engines, and mission-critical cloud infrastructure.",
+  title: { default: "Nardi Tech · Sistemas financeiros que fecham. IA que pede aprovação antes de escrever.", template: "%s | Nardi Tech" },
+  description: "Francisco Nardi Filho, Senior Software Engineer: backend, full-stack, cloud e IA aplicada a sistemas financeiros. Pagamentos, reconciliação, eventos de mercado e agentes com guardrails, cada série com o código executável que a sustenta.",
   alternates: { canonical: "/", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
     type: "website", siteName: "Nardi Tech", url: "https://narditech.com/",
-    title: "Nardi Tech | Systems Architecture & Deep-Tech Engineering",
-    description: "Systems architecture, low-latency transaction processing and deep-tech engineering.",
+    title: "Nardi Tech · Sistemas financeiros que fecham. IA que pede aprovação antes de escrever.",
+    description: "Backend, full-stack, cloud e IA aplicada a sistemas financeiros, com séries e laboratórios executáveis.",
   },
   twitter: { card: "summary" },
 };
@@ -24,17 +24,17 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     { "@type": "Organization", name: "Nardi Tech", url: "https://narditech.com/",
-      founder: { "@type": "Person", name: "Francisco José Nardi Filho" },
-      sameAs: ["https://github.com/narditech", "https://linkedin.com/in/francisnardi"] },
-    { "@type": "Person", name: "Francisco José Nardi Filho", url: "https://narditech.com/",
-      jobTitle: "Lead Systems Architect & Principal Engineer",
-      sameAs: ["https://github.com/narditech", "https://linkedin.com/in/francisnardi"] },
+      founder: { "@type": "Person", name: "Francisco Nardi Filho" },
+      sameAs: ["https://github.com/narditech", "https://linkedin.com/in/francisnardi", "https://www.instagram.com/narditech.global/"] },
+    { "@type": "Person", name: "Francisco Nardi Filho", url: "https://narditech.com/",
+      jobTitle: "Senior Software Engineer",
+      sameAs: ["https://github.com/narditech", "https://linkedin.com/in/francisnardi", "https://www.instagram.com/narditech.global/"] },
   ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="pt-BR" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {/* Cloudflare Web Analytics */}

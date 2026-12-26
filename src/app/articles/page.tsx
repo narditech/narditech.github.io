@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 
 export default function ArticlesPage() {
   const all = getArticles();
+  const today = new Date().toISOString().slice(0, 10);
   const ids = orderedSeriesIds(all, ARTICLE_SERIES);
   const series: SeriesIndexGroup[] = ids.map((id) => {
     const items = partsInSeries(all, id);
@@ -33,6 +34,7 @@ export default function ArticlesPage() {
         dateLabel: fmtDate(a.date),
         part: a.part,
         readingMinutes: a.readingMinutes,
+        scheduled: a.date > today,
       })),
     };
   });
@@ -43,6 +45,25 @@ export default function ArticlesPage() {
         <h1>Articles</h1>
         <p className="sub">{all.length} articles in {series.length} series. <a href="/feed.xml">RSS feed</a></p>
       </div>
+      <section style={{ borderTop: 0, paddingTop: 0 }}>
+        <div className="series-head">
+          <h2>Guides</h2>
+          <span className="count">long-form · PT</span>
+        </div>
+        <div className="index" style={{ marginTop: "1.2rem" }}>
+          <a href="/ai-engineer/" className="index-row">
+            <span className="num">G</span>
+            <span>
+              <span className="meta-line" style={{ display: "block" }}>
+                Guide · Portuguese <span className="lang-tag">PT</span>
+              </span>
+              <h3>AI Engineer Interview Guide</h3>
+              <p>The 15 concepts most asked in AI Engineer interviews, from transformers and RAG to agents, MCP, evals and production.</p>
+            </span>
+            <span className="side"><span className="go">Read the guide →</span></span>
+          </a>
+        </div>
+      </section>
       <SeriesIndex series={series} />
     </div></main>
   );

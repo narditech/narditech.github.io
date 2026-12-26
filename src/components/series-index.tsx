@@ -11,6 +11,7 @@ export interface SeriesIndexPart {
   dateLabel: string;
   part: number;
   readingMinutes: number;
+  scheduled?: boolean;
 }
 
 export interface SeriesIndexGroup {
@@ -135,7 +136,7 @@ export function SeriesIndex({ series }: { series: SeriesIndexGroup[] }) {
                     <span className="num">{String(a.part).padStart(2, "0")}</span>
                     <span>
                       <span className="meta-line" style={{ display: "block" }}>
-                        Part {a.part} · {a.dateLabel} · {a.readingMinutes} min read
+                        Part {a.part} · {a.dateLabel} · {a.readingMinutes} min read{a.scheduled && <span className="sched-tag">Scheduled</span>}
                       </span>
                       <h3>{a.title}</h3>
                       <p>{a.summary}</p>

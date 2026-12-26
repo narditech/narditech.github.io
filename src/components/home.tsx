@@ -1,169 +1,471 @@
 "use client";
 import Link from "next/link";
 import { useLang } from "./chrome";
-import type { I18nKey } from "@/data/i18n";
 
-export interface WritingItem { slug: string; title: string; summary: string; date: string; series: string; part: number; readingMinutes: number }
+export interface SeriesItem {
+  series: string;
+  parts: number;
+  firstSlug: string;
+  repo?: string;
+  start: string;
+  end: string;
+  scheduled: boolean;
+  summary: string;
+}
 
-const capabilities: { n: string; t: I18nKey; d: I18nKey; stack: string[] }[] = [
-  { n: "01", t: "a1t", d: "a1d", stack: ["Python (FastAPI)", "Go", "Apache Kafka", "PostgreSQL (asyncpg)"] },
-  { n: "02", t: "a2t", d: "a2d", stack: [".NET Core (C#)", "Capital Markets", "Derivatives & FX", "Reconciliation"] },
-  { n: "03", t: "a3t", d: "a3d", stack: ["Optimization Algorithms", "Autonomous Systems", "Machine Learning", "Pydantic v2"] },
-];
-const engagements: { label?: I18nKey; labelText?: string; meta: I18nKey; t: I18nKey; d: I18nKey; stack: string[] }[] = [
-  { label: "k1b", meta: "k1m", t: "k1t", d: "k1d", stack: ["Python (FastAPI/Flask)", "Apache Kafka", "PostgreSQL (asyncpg)", "AWS (Lambda/S3/Boto3)", "Jenkins & GitFlow", "pytest (90%+ Coverage)"] },
-  { labelText: "Markets Operations Technology", meta: "k2m", t: "k2t", d: "k2d", stack: [".NET Core (C#)", "Python", "React + TypeScript", "SQL Server & PostgreSQL", "Clean Architecture"] },
-  { label: "k3b", meta: "k3m", t: "k3t", d: "k3d", stack: ["Go (Golang)", "Python", "Azure Service Bus", "React SPA", "Docker & Azure DevOps"] },
-];
-const labs: { href: string; label: string; t: I18nKey; d: I18nKey; go: I18nKey; stack: string[] }[] = [
-  { href: "https://github.com/narditech/ledgerpilot", label: "github.com/narditech/ledgerpilot", t: "p7t", d: "p7d", go: "p_g", stack: ["Next.js", "TypeScript", "Claude API", "MCP", "LLM Evals", "Python", "PostgreSQL", "Stripe"] },
-  { href: "https://github.com/narditech/trade-recon", label: "github.com/narditech/trade-recon", t: "p1t", d: "p1d", go: "p_g", stack: ["Python", "FastAPI", "Apache Kafka", "PostgreSQL / SQLite", "Terraform (AWS)", "90% coverage gate"] },
-  { href: "https://github.com/narditech/markets-trade-verify", label: "github.com/narditech/markets-trade-verify", t: "p3t", d: "p3d", go: "p_g", stack: ["C# / .NET 8", "EF Core", "SQL Server", "Azure Service Bus", "xUnit", "React + TS"] },
-  { href: "https://github.com/narditech/market-events-go", label: "github.com/narditech/market-events-go", t: "p4t", d: "p4d", go: "p_g", stack: ["Go", "Apache Kafka", "PostgreSQL", "AWS S3 + Lambda", "Terraform", "Testcontainers"] },
-  { href: "https://github.com/narditech/payments-grpc-lab", label: "github.com/narditech/payments-grpc-lab", t: "p2t", d: "p2d", go: "p_g", stack: ["Python", "gRPC", "FastAPI", "DynamoDB", "Redis", "Docker"] },
-  { href: "https://github.com/narditech/lendloop", label: "github.com/narditech/lendloop", t: "p8t", d: "p8d", go: "p_g", stack: ["Next.js", "TypeScript", "Convex", "Clerk", "n8n", "HMAC webhooks", "Vitest"] },
-  { href: "/ai-engineer/", label: "narditech.com/ai-engineer", t: "p6t", d: "p6d", go: "p6g", stack: ["LLMs", "RAG", "AI Agents", "MCP", "Evals", "Claude API"] },
-];
-const stackCols: { h: I18nKey; items: string[] }[] = [
-  { h: "c_1", items: ["Python (FastAPI, Flask)", "C# (.NET Core 6/8)", "Go (Golang)", "Pydantic v2 & AsyncIO", "lxml & XML Parsing"] },
-  { h: "c_2", items: ["PostgreSQL (asyncpg)", "Apache Kafka", "Redis (Caching & Pub/Sub)", "Microsoft SQL Server", "Azure Service Bus"] },
-  { h: "c_3", items: ["AWS (ECS, Lambda, S3, RDS)", "Microsoft Azure", "Docker & Kubernetes", "CI/CD (Jenkins, GitLab, Actions)", "SAST (SonarQube, Checkmarx)"] },
-  { h: "c_4", items: ["React & TypeScript", "Angular", "TDD Methodology", "pytest & xUnit", "PSPO I (Scrum.org Certified)"] },
-];
-const model: { n: string; t: I18nKey; d: I18nKey }[] = [
-  { n: "01", t: "e1t", d: "e1d" }, { n: "02", t: "e2t", d: "e2d" },
-  { n: "03", t: "e3t", d: "e3d" }, { n: "04", t: "e4t", d: "e4d" },
-];
+type Lang = "pt" | "en";
 
-export default function Home({ writing }: { writing: WritingItem[] }) {
-  const { t } = useLang();
-  const stats: [string, I18nKey][] = [["12+", "s1"], ["B2B", "s2"], ["Remote", "s3"], ["Tier-1", "s4"]];
+// Editorial titles/descriptions per series slug; counts, dates, repo and
+// links come from the article files (see src/app/page.tsx).
+const SERIES_COPY: Record<string, Record<Lang, { title: string; desc: string }>> = {
+  "trade-recon": {
+    pt: {
+      title: "trade-recon: reconciliação que pega o erro antes do fechamento",
+      desc: "O que uma reconciliação de operações realmente precisa capturar, um núcleo que não conhece FastAPI nem Kafka, matching em duas passadas e testes como especificação.",
+    },
+    en: {
+      title: "trade-recon: reconciliation that catches the error before close",
+      desc: "What a trade reconciliation actually has to capture, a core that knows neither FastAPI nor Kafka, two-pass matching and tests as specification.",
+    },
+  },
+  "payments-grpc-lab": {
+    pt: {
+      title: "payments-grpc-lab: dinheiro que se move uma única vez",
+      desc: "O timeout é a parte difícil: idempotência em duas camadas, REST na borda e gRPC no núcleo, deadlines, retries seguros e um ledger de partidas dobradas.",
+    },
+    en: {
+      title: "payments-grpc-lab: money that moves exactly once",
+      desc: "The timeout is the hard part: idempotency in two layers, REST at the edge and gRPC at the core, deadlines, safe retries and a double-entry ledger.",
+    },
+  },
+  "market-events-go": {
+    pt: {
+      title: "market-events-go: posições que não contam duas vezes",
+      desc: "Eventos de mercado duplicados, outbox transacional e testes contra PostgreSQL, Kafka e S3 de verdade, em Go.",
+    },
+    en: {
+      title: "market-events-go: positions that never count twice",
+      desc: "Duplicate market events, a transactional outbox and tests against real PostgreSQL, Kafka and S3, in Go.",
+    },
+  },
+  "crypto-conversion-lab": {
+    pt: {
+      title: "crypto-conversion-lab: deixar um agente mover dinheiro com segurança",
+      desc: "Próxima série do calendário: cotações em Decimal, execução idempotente e avaliações de guardrails que tentam quebrar a mesa.",
+    },
+    en: {
+      title: "crypto-conversion-lab: letting an agent move money safely",
+      desc: "Next series on the calendar: Decimal quotes, idempotent execution and guardrail evals that try to break the desk.",
+    },
+  },
+};
+
+const COPY = {
+  pt: {
+    kicker: "Francisco Nardi Filho · Senior Software Engineer",
+    h1a: "Sistemas financeiros que fecham.",
+    h1b: "IA que pede aprovação antes de escrever.",
+    lead: "Sou Francisco Nardi Filho, engenheiro de software sênior. Construo backend, full-stack, cloud e IA aplicada para sistemas onde dinheiro e registros precisam bater: pagamentos, reconciliação, eventos de mercado e agentes com guardrails. Cada série publicada aqui vem com o código executável que a sustenta.",
+    ctaSeries: "Ler as séries",
+    ctaProjects: "Ver os projetos",
+    credLine: [
+      "12+ anos de engenharia",
+      "M.Sc. em Ciência da Computação, UNICAMP",
+      "ANBIMA C-Pro R e CPA",
+      "Remoto do Brasil, UTC-3, com boa sobreposição com as Américas",
+      "Cidadanias brasileira e italiana (UE)",
+    ],
+    paths: [
+      { t: "Leitor técnico", h: "Problema, desenho e código", d: "Séries em partes, cada uma nascida de um laboratório executável: o erro que ela evita, a decisão de desenho e os testes que provam.", go: "Começar pelas séries →", href: "#series" },
+      { t: "Recrutador", h: "Trajetória e credenciais", d: "Backend, full-stack, cloud e IA aplicada a sistemas financeiros, remoto do Brasil. O resumo completo está no CV.", go: "Ver o CV (EN) →", href: "/cv/enus.html" },
+      { t: "Cliente", h: "Um problema concreto", d: "Pagamentos que não podem duplicar, reconciliação que precisa fechar, agente de IA que não pode escrever sem aprovação.", go: "Como contratar →", href: "#contratacao" },
+    ],
+    seriesKicker: "Séries em destaque",
+    seriesSub: "Artigos em inglês, com o repositório ao lado",
+    allSeries: "Todas as séries →",
+    parts: (n: number) => `${n} partes`,
+    scheduledTag: "Programada",
+    from: "a partir de",
+    code: "código",
+    projectsKicker: "Projetos com prova",
+    projectsSub: "Demo, código e série, sempre nesta ordem",
+    githubOrg: "GitHub da NardiTech →",
+    problem: "Problema",
+    proof: "Prova",
+    demo: "demo",
+    series: "série",
+    projects: [
+      {
+        n: "01", area: "IA aplicada", name: "LedgerPilot",
+        problem: "Agente financeiro que lê, propõe e só escreve depois de aprovação humana registrada.",
+        proof: "Demo ao vivo sem conta, com dados de exemplo e o fluxo de aprovação antes da escrita.",
+        stack: "Python · agentes com guardrails · trilha de auditoria",
+        demo: "https://ledgerpilot.apps.grok.bot/preview",
+        code: "https://github.com/narditech/ledgerpilot",
+        seriesSlug: "ledgerpilot" as string | null,
+      },
+      {
+        n: "02", area: "Mercado de capitais", name: "trade-recon",
+        problem: "Reconciliar operações e posições ao centavo, com divergência explicável, não só detectada.",
+        proof: "Série em cinco partes, do problema de negócio à infraestrutura, com testes como especificação.",
+        stack: "Python · FastAPI · Kafka · PostgreSQL",
+        demo: null as string | null,
+        code: "https://github.com/narditech/trade-recon",
+        seriesSlug: "trade-recon",
+      },
+      {
+        n: "03", area: "Pagamentos", name: "payments-grpc-lab",
+        problem: "Transferência que dá timeout no cliente e mesmo assim precisa acontecer exatamente uma vez.",
+        proof: "Idempotência em duas camadas e ledger de partidas dobradas, com os limites honestos escritos.",
+        stack: "gRPC · Redis · ledger · retries seguros",
+        demo: null as string | null,
+        code: "https://github.com/narditech/payments-grpc-lab",
+        seriesSlug: "payments-grpc-lab",
+      },
+    ],
+    compact: [
+      { name: "market-events-go", d: "Eventos de mercado sem dupla contagem, outbox transacional em Go.", code: "https://github.com/narditech/market-events-go" },
+      { name: "markets-trade-verify", d: "Verificação de operações de mercado com trilha de auditoria.", code: "https://github.com/narditech/markets-trade-verify" },
+      { name: "lendloop", d: "Laboratório de crédito e ciclo de empréstimo.", code: "https://github.com/narditech/lendloop" },
+    ],
+    workKicker: "Como eu trabalho",
+    workSub: "Princípios que os laboratórios demonstram",
+    principles: [
+      { t: "Idempotência antes de retry", d: "Timeout não é falha, é incerteza. A operação carrega a própria chave e o sistema garante o efeito uma única vez, como no payments-grpc-lab." },
+      { t: "Trilha de auditoria por desenho", d: "Se dinheiro ou registro mudou, existe um porquê gravado junto: quem pediu, quem aprovou, o que foi escrito. Sem isso, reconciliação vira arqueologia." },
+      { t: "Falha como caso de teste", d: "Duplicidade, atraso, queda no meio da escrita: os modos de falha entram na suíte antes de entrarem em produção, contra banco e fila de verdade." },
+      { t: "IA propõe, humano aprova", d: "Agente lê e prepara; escrever em sistema financeiro exige aprovação humana registrada. É o desenho do LedgerPilot, não um slogan." },
+    ],
+    credKicker: "Credenciais e trajetória",
+    cvLink: "CV completo (EN) →",
+    credBio1: "é Senior Software Engineer, backend, full-stack, cloud e IA aplicada a sistemas financeiros. São mais de doze anos construindo sistemas onde um centavo fora do lugar é um defeito, não um arredondamento: pagamentos, reconciliação, eventos de mercado e assinatura digital.",
+    credBio2: "A NardiTech existe desde 2022 como a casa desse trabalho: consultoria remota a partir do Brasil, com boa sobreposição de horário com as Américas, e este site como fonte de conhecimento, onde cada afirmação vem com o código que a sustenta.",
+    domainsLabel: "Domínios de experiência:",
+    domains: "pagamentos e Pix, reconciliação e pós-negociação, derivativos e câmbio, assinatura digital, votação de acionistas e agentes de IA com guardrails para operações financeiras.",
+    credTitle: "Credenciais",
+    credList: [
+      "M.Sc. em Ciência da Computação, UNICAMP",
+      "ANBIMA C-Pro R e CPA",
+      "PSPO I",
+      "Português nativo · inglês avançado · espanhol intermediário · francês básico",
+      "Cidadanias brasileira e italiana (UE)",
+      "Remoto do Brasil, UTC-3",
+    ],
+    researchKicker: "Research",
+    researchTitle: "Pesquisa em publicação programada",
+    researchText: "As séries de pesquisa, sobre criptografia pós-quântica aplicada a pagamentos, seguem calendário próprio ao longo de janeiro de 2027. Os textos já estão acessíveis e as datas indicam a ordem de divulgação, sem esconder nada.",
+    researchGo: "Abrir o Research →",
+    hireKicker: "Contratação",
+    hireTitle: "Porta comercial, sem promessa vaga",
+    hireIntro: "Problemas que eu resolvo, com o mesmo desenho dos laboratórios publicados aqui:",
+    hireItems: [
+      "Pagamentos e transferências que não podem duplicar nem sumir no timeout.",
+      "Reconciliação e fechamento que precisam bater ao centavo, com divergência explicável.",
+      "Agentes de IA em operação financeira, com aprovação humana antes de qualquer escrita.",
+      "Backend e full-stack de sistemas financeiros, do núcleo de domínio à borda da API.",
+    ],
+    hireFormats: "Formatos: projeto com escopo fechado, alocação remota em time existente ou revisão de arquitetura de um sistema que já está no ar.",
+    hireCta: "Conversar sobre um projeto",
+    hireNote: "Conte o problema em poucas linhas: o que precisa fechar, onde dói hoje e qual o prazo real. Respondo com leitura honesta de viabilidade, não com proposta genérica.",
+  },
+  en: {
+    kicker: "Francisco Nardi Filho · Senior Software Engineer",
+    h1a: "Financial systems that balance.",
+    h1b: "AI that asks for approval before it writes.",
+    lead: "I am Francisco Nardi Filho, a senior software engineer. I build backend, full-stack, cloud and applied AI for systems where money and records have to match: payments, reconciliation, market events and agents with guardrails. Every series published here ships with the runnable code behind it.",
+    ctaSeries: "Read the series",
+    ctaProjects: "See the projects",
+    credLine: [
+      "12+ years in software engineering",
+      "M.Sc. in Computer Science, UNICAMP",
+      "ANBIMA C-Pro R and CPA certified",
+      "Remote from Brazil, UTC-3, strong overlap with the Americas",
+      "Brazilian and Italian (EU) citizenship",
+    ],
+    paths: [
+      { t: "Technical reader", h: "Problem, design and code", d: "Series in parts, each born from a runnable lab: the error it avoids, the design decision and the tests that prove it.", go: "Start with the series →", href: "#series" },
+      { t: "Recruiter", h: "Track record and credentials", d: "Backend, full-stack, cloud and applied AI for financial systems, remote from Brazil. The full summary is in the CV.", go: "See the CV →", href: "/cv/enus.html" },
+      { t: "Client", h: "A concrete problem", d: "Payments that must not duplicate, reconciliation that has to close, an AI agent that must not write without approval.", go: "How to hire →", href: "#contratacao" },
+    ],
+    seriesKicker: "Featured series",
+    seriesSub: "Articles in English, with the repository alongside",
+    allSeries: "All series →",
+    parts: (n: number) => `${n} parts`,
+    scheduledTag: "Scheduled",
+    from: "from",
+    code: "code",
+    projectsKicker: "Projects with proof",
+    projectsSub: "Demo, code and series, always in this order",
+    githubOrg: "NardiTech on GitHub →",
+    problem: "Problem",
+    proof: "Proof",
+    demo: "demo",
+    series: "series",
+    projects: [
+      {
+        n: "01", area: "Applied AI", name: "LedgerPilot",
+        problem: "A finance agent that reads, proposes and only writes after recorded human approval.",
+        proof: "Live demo with no account, sample data and the approval-before-write flow.",
+        stack: "Python · agents with guardrails · audit trail",
+        demo: "https://ledgerpilot.apps.grok.bot/preview",
+        code: "https://github.com/narditech/ledgerpilot",
+        seriesSlug: "ledgerpilot" as string | null,
+      },
+      {
+        n: "02", area: "Capital markets", name: "trade-recon",
+        problem: "Reconciling trades and positions to the cent, with breaks that are explainable, not just detected.",
+        proof: "A five-part series, from the business problem to the infrastructure, with tests as specification.",
+        stack: "Python · FastAPI · Kafka · PostgreSQL",
+        demo: null as string | null,
+        code: "https://github.com/narditech/trade-recon",
+        seriesSlug: "trade-recon",
+      },
+      {
+        n: "03", area: "Payments", name: "payments-grpc-lab",
+        problem: "A transfer that times out on the client and still has to happen exactly once.",
+        proof: "Idempotency in two layers and a double-entry ledger, with the honest limits written down.",
+        stack: "gRPC · Redis · ledger · safe retries",
+        demo: null as string | null,
+        code: "https://github.com/narditech/payments-grpc-lab",
+        seriesSlug: "payments-grpc-lab",
+      },
+    ],
+    compact: [
+      { name: "market-events-go", d: "Market events without double counting, transactional outbox in Go.", code: "https://github.com/narditech/market-events-go" },
+      { name: "markets-trade-verify", d: "Market trade verification with an audit trail.", code: "https://github.com/narditech/markets-trade-verify" },
+      { name: "lendloop", d: "Credit and loan-cycle lab.", code: "https://github.com/narditech/lendloop" },
+    ],
+    workKicker: "How I work",
+    workSub: "Principles the labs demonstrate",
+    principles: [
+      { t: "Idempotency before retry", d: "A timeout is not a failure, it is uncertainty. The operation carries its own key and the system guarantees the effect exactly once, as in payments-grpc-lab." },
+      { t: "Audit trail by design", d: "If money or a record changed, the why is recorded with it: who asked, who approved, what was written. Without that, reconciliation becomes archaeology." },
+      { t: "Failure as a test case", d: "Duplicates, delays, a crash mid-write: failure modes enter the suite before they enter production, against a real database and queue." },
+      { t: "AI proposes, a human approves", d: "The agent reads and prepares; writing to a financial system requires recorded human approval. That is the LedgerPilot design, not a slogan." },
+    ],
+    credKicker: "Credentials and track record",
+    cvLink: "Full CV →",
+    credBio1: "is a Senior Software Engineer: backend, full-stack, cloud and applied AI for financial systems. More than twelve years building systems where a cent out of place is a defect, not a rounding choice: payments, reconciliation, market events and digital signature.",
+    credBio2: "NardiTech has existed since 2022 as the home of this work: remote consulting from Brazil, with strong time-zone overlap with the Americas, and this site as a knowledge source where every claim ships with the code behind it.",
+    domainsLabel: "Domains of experience:",
+    domains: "payments and Pix, reconciliation and post-trade, derivatives and FX, digital signature, shareholder voting and AI agents with guardrails for financial operations.",
+    credTitle: "Credentials",
+    credList: [
+      "M.Sc. in Computer Science, UNICAMP",
+      "ANBIMA C-Pro R and CPA",
+      "PSPO I",
+      "Portuguese native · English advanced · Spanish intermediate · French basic",
+      "Brazilian and Italian (EU) citizenship",
+      "Remote from Brazil, UTC-3",
+    ],
+    researchKicker: "Research",
+    researchTitle: "Research on a scheduled calendar",
+    researchText: "The research series, on post-quantum cryptography applied to payments, follow their own calendar through January 2027. The texts are already accessible and the dates mark the disclosure order, with nothing hidden.",
+    researchGo: "Open Research →",
+    hireKicker: "Hiring",
+    hireTitle: "A commercial door, no vague promises",
+    hireIntro: "Problems I solve, with the same design as the labs published here:",
+    hireItems: [
+      "Payments and transfers that must not duplicate or vanish in a timeout.",
+      "Reconciliation and closing that have to match to the cent, with explainable breaks.",
+      "AI agents in financial operations, with human approval before any write.",
+      "Backend and full-stack for financial systems, from the domain core to the API edge.",
+    ],
+    hireFormats: "Formats: a fixed-scope project, remote allocation into an existing team, or an architecture review of a system already in production.",
+    hireCta: "Talk about a project",
+    hireNote: "Tell me the problem in a few lines: what has to close, where it hurts today and what the real deadline is. I reply with an honest read on feasibility, not a generic proposal.",
+  },
+} as const;
+
+function fmtRange(start: string, end: string, lang: Lang): string {
+  const fmt = (iso: string) =>
+    new Date(iso + "T12:00:00Z").toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {
+      day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+    });
+  return start === end ? fmt(start) : `${fmt(start)} – ${fmt(end)}`;
+}
+
+export default function Home({
+  featured,
+  nextScheduled,
+  seriesLinks,
+}: {
+  featured: SeriesItem[];
+  nextScheduled: SeriesItem | null;
+  seriesLinks: Record<string, string>;
+}) {
+  const { lang } = useLang();
+  const l: Lang = lang === "en" ? "en" : "pt";
+  const c = COPY[l];
+  const seriesCards = nextScheduled ? [...featured, nextScheduled] : featured;
+
   return (
     <main id="main">
       <section className="hero"><div className="w">
-        <p className="kicker">{t("badge")}</p>
-        <h1>{t("t1")} <em>{t("t2")}</em> {t("t3")}</h1>
-        <p className="lead">{t("desc")}</p>
+        <p className="kicker">{c.kicker}</p>
+        <h1>{c.h1a} <em>{c.h1b}</em></h1>
+        <p className="lead">{c.lead}</p>
         <div className="row">
-          <Link href="#contact" className="btn">{t("c1")} →</Link>
-          <Link href="#track-record" className="btn ghost">{t("c2")}</Link>
+          <Link href="#series" className="btn">{c.ctaSeries} →</Link>
+          <Link href="#projetos" className="btn ghost">{c.ctaProjects}</Link>
         </div>
-        <div className="stats">
-          {stats.map(([v, k]) => <div key={k}><b>{v}</b><span>{t(k)}</span></div>)}
-        </div>
+        <p className="cred-line">{c.credLine.join("  ·  ")}</p>
       </div></section>
 
-      {/* Writing surfaced prominently: existing article titles/summaries, no new copy */}
-      <section id="writing" className="alt"><div className="w">
-        <p className="kicker">Writing</p>
-        <h2>Articles</h2>
-        <div className="index">
-          {writing.map((a, i) => (
-            <Link key={a.slug} href={`/articles/${a.slug}/`} className="index-row">
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="meta-line" style={{ display: "block" }}>{a.series} · Part {a.part} · {a.date} · {a.readingMinutes} min read</span>
-                <h3>{a.title}</h3><p>{a.summary}</p>
-              </span>
-              <span className="side"><span className="go">Read →</span></span>
+      <section className="paths-section"><div className="w">
+        <div className="paths">
+          {c.paths.map((p) => (
+            <Link key={p.t} href={p.href} className="path-card">
+              <span className="meta-line">{p.t}</span>
+              <h3>{p.h}</h3>
+              <p>{p.d}</p>
+              <span className="go">{p.go}</span>
             </Link>
           ))}
         </div>
-        <p style={{ marginTop: "1.6rem" }}><Link href="/articles/" className="btn ghost">Articles →</Link>{" "}
-          <a href="/feed.xml" className="btn ghost">RSS</a></p>
       </div></section>
 
-      <section id="solutions"><div className="w">
-        <p className="kicker">{t("a0")}</p><h2>{t("a_t")}</h2><p className="sub">{t("a_s")}</p>
-        <div className="index">
-          {capabilities.map((c) => (
-            <article key={c.n} className="index-row">
-              <span className="num">{c.n}</span>
-              <span><h3>{t(c.t)}</h3><p>{t(c.d)}</p></span>
-              <span className="side stack-line">{c.stack.join("  ·  ")}</span>
-            </article>
-          ))}
+      <section id="series" className="alt"><div className="w">
+        <div className="section-head">
+          <div>
+            <p className="kicker">{c.seriesKicker}</p>
+            <h2>{c.seriesSub}</h2>
+          </div>
+          <Link href="/articles/" className="btn ghost">{c.allSeries}</Link>
         </div>
-      </div></section>
-
-      <section id="track-record" className="alt"><div className="w">
-        <p className="kicker">{t("k0")}</p><h2>{t("k_t")}</h2><p className="sub">{t("k_s")}</p>
         <div className="index">
-          {engagements.map((e, i) => (
-            <article key={e.t} className="index-row">
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span>
-                <span className="meta-line" style={{ display: "block" }}>
-                  {e.label ? t(e.label) : e.labelText} · <span className="conf">{t(e.meta)}</span>
-                </span>
-                <h3>{t(e.t)}</h3><p>{t(e.d)}</p>
-              </span>
-              <span className="side stack-line">{e.stack.join("  ·  ")}</span>
-            </article>
-          ))}
-        </div>
-      </div></section>
-
-      <section id="labs"><div className="w">
-        <p className="kicker">{t("p0")}</p><h2>{t("p_t")}</h2><p className="sub">{t("p_s")}</p>
-        <div className="index">
-          {labs.map((l, i) => {
-            const external = l.href.startsWith("http");
+          {seriesCards.map((s) => {
+            const copy = SERIES_COPY[s.series]?.[l];
             return (
-              <a key={l.href} href={l.href} className="index-row"
-                {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <article key={s.series} className="index-row">
+                <span className="num">{s.scheduled ? "→" : "§"}</span>
                 <span>
-                  <span className="meta-line" style={{ display: "block" }}>{l.label}</span>
-                  <h3>{t(l.t)}</h3><p>{t(l.d)}</p><span className="go">{t(l.go)}</span>
+                  <span className="meta-line" style={{ display: "block" }}>
+                    {c.parts(s.parts)} ·{" "}
+                    {s.scheduled ? `${c.from} ${fmtRange(s.start, s.start, l)}` : fmtRange(s.start, s.end, l)}
+                    {" "}<span className="lang-tag">EN</span>
+                    {s.scheduled && <span className="sched-tag">{c.scheduledTag}</span>}
+                  </span>
+                  <h3>
+                    <Link href={`/articles/${s.firstSlug}/`} className="series-title">
+                      {copy?.title ?? s.series}
+                    </Link>
+                  </h3>
+                  <p>{copy?.desc ?? s.summary}</p>
                 </span>
-                <span className="side stack-line">{l.stack.join("  ·  ")}</span>
-              </a>
+                <span className="side stack-line">
+                  {s.repo && (
+                    <a href={s.repo} target="_blank" rel="noopener noreferrer">
+                      {s.repo.replace("https://github.com/", "github.com/")} ↗
+                    </a>
+                  )}
+                </span>
+              </article>
             );
           })}
         </div>
       </div></section>
 
-      <section id="architecture" className="alt"><div className="w">
-        <p className="kicker">{t("t0")}</p><h2>{t("t_t")}</h2><p className="sub">{t("t_s")}</p>
-        <div className="cols">
-          {stackCols.map((c) => (
-            <div key={c.h} className="col"><h3>{t(c.h)}</h3>
-              <ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul></div>
+      <section id="projetos"><div className="w">
+        <div className="section-head">
+          <div>
+            <p className="kicker">{c.projectsKicker}</p>
+            <h2>{c.projectsSub}</h2>
+          </div>
+          <a href="https://github.com/narditech" target="_blank" rel="noopener noreferrer" className="btn ghost">
+            {c.githubOrg}
+          </a>
+        </div>
+        <div className="project-grid">
+          {c.projects.map((p) => {
+            const slug = p.seriesSlug ? seriesLinks[p.seriesSlug] : undefined;
+            return (
+              <article key={p.name} className="project-card">
+                <span className="meta-line">{p.n} · {p.area}</span>
+                <h3>{p.name}</h3>
+                <p><b>{c.problem}.</b> {p.problem}</p>
+                <p><b>{c.proof}.</b> {p.proof}</p>
+                <p className="stack-line">{p.stack}</p>
+                <p className="project-links">
+                  {p.demo && <a href={p.demo} target="_blank" rel="noopener noreferrer">{c.demo} ↗</a>}
+                  <a href={p.code} target="_blank" rel="noopener noreferrer">{c.code} ↗</a>
+                  <Link href={slug ? `/articles/${slug}/` : "/articles/"}>{c.series} →</Link>
+                </p>
+              </article>
+            );
+          })}
+        </div>
+        <div className="index compact-index">
+          {c.compact.map((p) => (
+            <a key={p.name} href={p.code} target="_blank" rel="noopener noreferrer" className="index-row compact-row">
+              <span className="num">·</span>
+              <span><h3>{p.name}</h3><p>{p.d}</p></span>
+              <span className="side"><span className="go">{c.code} →</span></span>
+            </a>
           ))}
         </div>
       </div></section>
 
-      <section id="leadership"><div className="w">
-        <div className="leader">
-          <p className="kicker">{t("l0")}</p>
-          <h2>Francisco José Nardi Filho</h2>
-          <p className="role">{t("l_r")}</p>
-          <p>{t("l_b")}</p>
-          <div className="cred"><span>{t("l_c1")}</span><span>{t("l_c2")}</span><span>{t("l_c3")}</span></div>
-        </div>
-      </div></section>
-
-      <section id="engagement" className="alt"><div className="w">
-        <p className="kicker">{t("em0")}</p><h2>{t("em_t")}</h2><p className="sub">{t("em_s")}</p>
-        <div className="index">
-          {model.map((m) => (
-            <article key={m.n} className="index-row">
-              <span className="num">{m.n}</span>
-              <span><h3>{t(m.t)}</h3><p>{t(m.d)}</p></span><span />
+      <section id="como-trabalho" className="alt"><div className="w">
+        <p className="kicker">{c.workKicker}</p>
+        <h2>{c.workSub}</h2>
+        <div className="principles">
+          {c.principles.map((p, i) => (
+            <article key={p.t} className="principle">
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{p.t}</h3>
+              <p>{p.d}</p>
             </article>
           ))}
         </div>
       </div></section>
 
-      <section id="contact"><div className="w">
-        <p className="kicker">{t("x0")}</p><h2>{t("x_t")}</h2><p className="sub">{t("x_s")}</p>
-        <div className="contact-grid">
-          <a href="mailto:francisco@narditech.com"><span><small>{t("x_e")}</small><b>francisco@narditech.com</b></span><span className="arrow">→</span></a>
-          <a href="https://linkedin.com/in/francisnardi" target="_blank" rel="noopener noreferrer"><span><small>{t("x_l")}</small><b>{t("x_v")}</b></span><span className="arrow">↗</span></a>
-          <a href="https://github.com/narditech" target="_blank" rel="noopener noreferrer"><span><small>{t("x_g")}</small><b>github.com/narditech</b></span><span className="arrow">↗</span></a>
-          <a href="https://calendly.com/narditech/30min" target="_blank" rel="noopener noreferrer"><span><small>{t("x_c")}</small><b>{t("x_cv")}</b></span><span className="arrow">↗</span></a>
+      <section id="trajetoria"><div className="w">
+        <div className="section-head">
+          <div>
+            <p className="kicker">{c.credKicker}</p>
+            <h2>Francisco Nardi Filho</h2>
+          </div>
+          <a href="/cv/enus.html" className="btn ghost">{c.cvLink}</a>
         </div>
+        <div className="cred-grid">
+          <div>
+            <p><b>Francisco Nardi Filho</b> {c.credBio1}</p>
+            <p>{c.credBio2}</p>
+            <p><b>{c.domainsLabel}</b> {c.domains}</p>
+          </div>
+          <div className="cred-box">
+            <h3>{c.credTitle}</h3>
+            <ul>
+              {c.credList.map((item) => <li key={item}>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div></section>
+
+      <section id="research" className="alt"><div className="w">
+        <p className="kicker">{c.researchKicker}</p>
+        <h2>{c.researchTitle}</h2>
+        <p className="sub">{c.researchText}</p>
+        {/* Absolute URL: the /research/ route lives on the published site
+            but is not part of this repo snapshot yet. */}
+        <a href="/research/" className="btn ghost">{c.researchGo}</a>
+      </div></section>
+
+      <section id="contratacao"><div className="w">
+        <p className="kicker">{c.hireKicker}</p>
+        <h2>{c.hireTitle}</h2>
+        <p className="sub">{c.hireIntro}</p>
+        <ul className="hire-list">
+          {c.hireItems.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <p className="hire-formats">{c.hireFormats}</p>
+        <div className="row">
+          <a href="mailto:francisco@narditech.com" className="btn">{c.hireCta} →</a>
+        </div>
+        <p className="hire-note">{c.hireNote}{" "}
+          <a href="mailto:francisco@narditech.com">francisco@narditech.com</a>
+        </p>
       </div></section>
     </main>
   );
