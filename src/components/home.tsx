@@ -1,4 +1,5 @@
 "use client";
+import { Fragment } from "react";
 import Link from "next/link";
 import { useLang } from "./chrome";
 
@@ -70,6 +71,15 @@ const SERIES_COPY: Record<string, Record<Lang, { title: string; desc: string }>>
   },
 };
 
+type Cred = string | { readonly t: string; readonly href: string };
+
+const OCI_ARCHITECT = "https://catalog-education.oracle.com/ords/certview/sharebadge?id=E4AAD60C11791E762BFAAA8E5E2DE4D5761AAA388B63FF1312F50F805ADEF732";
+const OCI_FOUNDATIONS = "https://catalog-education.oracle.com/ords/certview/sharebadge?id=FA59304715D83BFF3BD05A0D04895F14C4585C5ED33D2BBFF70FAA842325C468";
+
+function CredText({ item }: { item: Cred }) {
+  return typeof item === "string" ? <>{item}</> : <a href={item.href}>{item.t}</a>;
+}
+
 const COPY = {
   pt: {
     kicker: "Francisco Nardi Filho · Senior Software Engineer",
@@ -81,6 +91,8 @@ const COPY = {
     credLine: [
       "12+ anos de engenharia",
       "M.Sc. em Ciência da Computação, UNICAMP",
+      { t: "Oracle Cloud Architect Associate", href: OCI_ARCHITECT },
+      { t: "Oracle Cloud Foundations Associate", href: OCI_FOUNDATIONS },
       "ANBIMA C-Pro R e CPA",
       "Remoto do Brasil, UTC-3, com boa sobreposição com as Américas",
       "Cidadanias brasileira e italiana (UE)",
@@ -163,6 +175,8 @@ const COPY = {
     credTitle: "Credenciais",
     credList: [
       "M.Sc. em Ciência da Computação, UNICAMP",
+      { t: "Oracle Cloud Infrastructure Certified Architect Associate", href: OCI_ARCHITECT },
+      { t: "Oracle Cloud Infrastructure Certified Foundations Associate", href: OCI_FOUNDATIONS },
       "ANBIMA C-Pro R e CPA",
       "PSPO I",
       "Português nativo · inglês avançado · espanhol intermediário · francês básico",
@@ -196,6 +210,8 @@ const COPY = {
     credLine: [
       "12+ years in software engineering",
       "M.Sc. in Computer Science, UNICAMP",
+      { t: "Oracle Cloud Architect Associate", href: OCI_ARCHITECT },
+      { t: "Oracle Cloud Foundations Associate", href: OCI_FOUNDATIONS },
       "ANBIMA C-Pro R and CPA certified",
       "Remote from Brazil, UTC-3, strong overlap with the Americas",
       "Brazilian and Italian (EU) citizenship",
@@ -278,6 +294,8 @@ const COPY = {
     credTitle: "Credentials",
     credList: [
       "M.Sc. in Computer Science, UNICAMP",
+      { t: "Oracle Cloud Infrastructure Certified Architect Associate", href: OCI_ARCHITECT },
+      { t: "Oracle Cloud Infrastructure Certified Foundations Associate", href: OCI_FOUNDATIONS },
       "ANBIMA C-Pro R and CPA",
       "PSPO I",
       "Portuguese native · English advanced · Spanish intermediate · French basic",
@@ -335,7 +353,11 @@ export default function Home({
           <Link href="#series" className="btn">{c.ctaSeries} →</Link>
           <Link href="#projetos" className="btn ghost">{c.ctaProjects}</Link>
         </div>
-        <p className="cred-line">{c.credLine.join("  ·  ")}</p>
+        <p className="cred-line">
+          {c.credLine.map((item: Cred, i) => (
+            <Fragment key={i}>{i > 0 && "  ·  "}<CredText item={item} /></Fragment>
+          ))}
+        </p>
       </div></section>
 
       <section className="paths-section"><div className="w">
@@ -468,7 +490,7 @@ export default function Home({
           <div className="cred-box">
             <h3>{c.credTitle}</h3>
             <ul>
-              {c.credList.map((item) => <li key={item}>{item}</li>)}
+              {c.credList.map((item: Cred, i) => <li key={i}><CredText item={item} /></li>)}
             </ul>
           </div>
         </div>
