@@ -10,7 +10,7 @@ repo: https://github.com/narditech/pix-django-lab
 
 # Honest limits: from Pix simulation to production
 
-A reference implementation earns trust the same way an engineer does: by naming its limits before someone else finds them. This lab is production-*shaped* — the idempotency, outbox and infrastructure patterns are the ones I would use for real — but it is a simulation, and this closing article is about the distance between the two.
+A reference implementation earns trust the same way an engineer does: by naming its limits before someone else finds them. This lab is production-*shaped* — the idempotency, outbox and infrastructure patterns are the ones I would use for real — but it is a simulation, and this article is about the distance between the two.
 
 <figure class="dgm"><style>
 .dgm{margin:1.6rem 0;padding:1rem;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -43,6 +43,8 @@ A reference implementation earns trust the same way an engineer does: by naming 
 **Failure handling stops at the lab's boundary.** Idempotency keys never expire, so key retention is untested. The Service Bus queue dead-letters on expiration, but there is no dead-letter replay tooling, no alerting on outbox backlog, no on-call dashboard. Observability is the Log screen and the outbox `attempts`/`last_error` columns — charming, and insufficient. CI runs the tests on SQLite and PostgreSQL, not on SQL Server.
 
 **Update, December 25, 2026:** the first version of this article said that the Bicep template had only been compiled. Since then I have deployed it to a real Azure subscription, validated the lab end to end and deleted it the same day. I did not leave it online, because that cost makes no sense for a proof of concept. [Part 4](/articles/pix-django-lab-4-azure-shape-bicep/#one-day-on-azure) has the results. It was one run on one day: load, a Service Bus outage and several publisher replicas were not tested.
+
+**Update, December 27, 2026:** the lab has now also run on Oracle Cloud, for one day, and CI tests it against Oracle Database on every change. [Part 7](/articles/pix-django-lab-7-oracle-cloud-what-changed/) shows what had to change.
 
 ## Compensation and reconciliation: the grown-up topics
 

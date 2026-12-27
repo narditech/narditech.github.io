@@ -79,6 +79,8 @@ Not everything went well. My student subscription could not create a SQL server 
 
 At the end I deleted everything. This is a proof of concept, and keeping it online would cost money without proving anything new. I did not test load, a Service Bus outage, several publisher replicas, private networking or the front-end. The logs and the other screenshots are [in the repository](https://github.com/narditech/pix-django-lab/tree/main/docs/azure-validation-2026-12-25).
 
+**Update, December 27, 2026:** two days later, I ran the same lab on Oracle Cloud. [Part 7](/articles/pix-django-lab-7-oracle-cloud-what-changed/) shows what had to change.
+
 ## Why bother, for a lab?
 
 Because infrastructure declared as code is part of the production shape. Bicep makes the topology reviewable, repeatable and disposable — spin it up, break it, delete the resource group, redeploy. A payments design that only exists in a README is a hypothesis. One declared as a template, with identity instead of pasted secrets and its database dialect differences named, is closer to evidence — with the remaining distance named too.

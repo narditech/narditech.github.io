@@ -59,4 +59,4 @@ Amounts travel as strings and are summed in integer cents, never as JavaScript n
 
 Customers should see calm, simple states; nobody's grandmother needs an idempotency key on screen. Engineers, support and auditors need the opposite: the key, the replay marker, the outbox event, the moment Bob's side learned of the payment. Building the UI around that visibility turned debugging from log archaeology into looking at the screen — the same instinct behind good admin tooling in real systems. Show the mechanism to the people who operate it.
 
-*Next, and last: honest limits — what this lab is not, and the road from simulation to a real Pix integration.*
+*Next: honest limits — what this lab is not, and the road from simulation to a real Pix integration.*
