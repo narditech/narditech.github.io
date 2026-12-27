@@ -72,5 +72,11 @@ registered. The repository says so plainly, because a migration pattern
 you cannot distinguish from a delivery claim is marketing, not
 engineering.
 
+**Update, December 27, 2026:** the two Azure Functions, in Python and in
+C#, have now run on Azure, for one day, on one Azure SQL database.
+[Part 3](/articles/powerapps-pix-migration-3-two-languages-one-payment/)
+shows what passed and where the two languages did not agree. The canvas
+app and the connector are still a blueprint.
+
 *Next: the phased plan — inventory, pilot, waves, governance — for moving
 a whole portfolio without losing control.*

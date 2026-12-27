@@ -70,7 +70,13 @@ on. Low-code without this is shadow IT with better branding.
 
 ## Honest limits
 
-The lab behind this article is blueprints and tested reference rules, not
-a deployed tenant. The next proof step is building the four screens in a
-trial tenant and running the Alice/Bob/replay script inside Power Apps —
-and publishing what breaks. Until then: design, labeled as design.
+On the Microsoft 365 side, the lab behind this article is still a
+blueprint, not a deployed tenant. The next proof step there is building the
+four screens in a trial tenant and running the Alice/Bob/replay script
+inside Power Apps — and publishing what breaks. Until then: design, labeled
+as design.
+
+**Update, December 27, 2026:** the engineered side is no longer only a
+design. The payment functions, in Python and in C#, ran on Azure for one
+day, and [part 3](/articles/powerapps-pix-migration-3-two-languages-one-payment/)
+shows what passed and what did not agree.
