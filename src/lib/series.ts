@@ -37,6 +37,12 @@ export const ARTICLE_SERIES: SeriesMeta[] = [
     mostRead: true,
   },
   {
+    id: "million-requests-lab",
+    title: "A Million Requests on Three Clouds",
+    summary: "The same Go service on AWS, Azure and Google Cloud, a million requests on each, and a check that no accepted event was lost.",
+    tags: ["Go", "AWS Lambda + SQS + DynamoDB", "Azure Container Apps + Service Bus + Cosmos DB", "Google Cloud Run + Pub/Sub + Firestore"],
+  },
+  {
     id: "ledgerpilot",
     title: "LedgerPilot: AI Finance Copilot",
     summary: "A finance copilot that reads freely, asks before it writes, and keeps every tool call in a trace.",
